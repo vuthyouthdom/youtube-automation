@@ -1,0 +1,38 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Local Config & Secrets
+.env
+.env.*
+!.env.example
+
+# YouTube Research Caches & Downloads
+tools/yt.db
+tools/yt.db-*
+tools/watch/
+
+# Personal Channels & Video Workspaces (kept local per user)
+channels/*
+!channels/.gitkeep
+
+# Global Media Assets (users supply their own royalty-free BGM/SFX)
+assets/*
+!assets/bgm/
+!assets/sfx/
+assets/bgm/*
+!assets/bgm/.gitkeep
+assets/sfx/*
+!assets/sfx/.gitkeep

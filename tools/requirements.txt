@@ -1,0 +1,14 @@
+# Core YouTube Research (Phase 1)
+requests>=2.31.0
+youtube-transcript-api>=1.2.4
+yt-dlp
+
+# Audio Synthesis & Alignment (Phase 3)
+edge-tts
+faster-whisper
+numpy
+
+# Visual Rendering & Verification (Phase 4)
+pillow
+playwright
+matplotlib
