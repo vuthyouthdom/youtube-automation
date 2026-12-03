@@ -78,16 +78,20 @@ def format_inline_accents(text, accent_color):
 
 def build_text_punch(spec):
     lines = spec.get("lines", [])
-    size = spec.get("size", 112)
+    size = spec.get("size", 84)
     accent = spec.get("accent_color", "#EF4444")
     align = spec.get("align", "center")
+    handwritten = spec.get("handwritten", False)
+    font_family = '"Marker Felt", "Chalkboard SE", "Comic Sans MS", sans-serif' if handwritten else 'inherit'
+    weight = 500 if handwritten else 800
+    tracking = '0.02em' if handwritten else '-0.03em'
     css = f"""
-    .wrap {{ text-align: {align}; display: flex; flex-direction: column; gap: 18px; align-items: {"flex-start" if align == "left" else "center"}; max-width: 1600px; }}
-    .line {{ font-size: {size}px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; }}
+    .wrap {{ text-align: {align}; display: flex; flex-direction: column; gap: 18px; align-items: {"flex-start" if align == "left" else "center"}; max-width: 1560px; font-family: {font_family}; }}
+    .line {{ font-size: {size}px; font-weight: {weight}; letter-spacing: {tracking}; line-height: 1.15; }}
     .strike {{ position: relative; display: inline-block; }}
     .strike::after {{
       content: ""; position: absolute; left: -16px; right: -16px; top: 52%;
-      height: 14px; background: #EF4444; transform: rotate(-1.5deg); border-radius: 6px;
+      height: 10px; background: #EF4444; transform: rotate(-1.5deg); border-radius: 6px;
     }}
     """
     html_lines = []
@@ -106,11 +110,15 @@ def build_text_punch(spec):
 
 def build_meme_caption(spec):
     text = spec.get("text", "")
-    size = spec.get("size", 74)
+    size = spec.get("size", 58)
     accent = spec.get("accent_color", "#EF4444")
+    color = spec.get("color", "#5B4B8A")
+    handwritten = spec.get("handwritten", True)
+    font_family = '"Marker Felt", "Chalkboard SE", "Comic Sans MS", sans-serif' if handwritten else 'inherit'
+    weight = 500 if handwritten else 800
     css = f"""
-    body {{ align-items: flex-end; padding-bottom: 62px; }}
-    .cap {{ font-size: {size}px; font-weight: 800; letter-spacing: -0.02em; color: #111111; text-align: center; }}
+    body {{ align-items: flex-end; padding-bottom: 68px; }}
+    .cap {{ font-family: {font_family}; font-size: {size}px; font-weight: {weight}; letter-spacing: 0.02em; color: {color}; text-align: center; }}
     """
     return f'<div class="cap">{format_inline_accents(text, accent)}</div>', css
 
@@ -194,11 +202,12 @@ def build_youtube_player(spec):
 def build_book_cover(spec):
     query = spec.get("query", "The Way of the Superior Man David Deida")
     badge = spec.get("badge", "")
+    title_overlay = spec.get("title_overlay", "")
     data_uri = fetch_book_cover_b64(query)
     css = """
     .book-wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 28px; }
     .cover {
-      height: 700px; width: auto; border-radius: 10px 18px 18px 10px;
+      height: 620px; width: auto; border-radius: 10px 18px 18px 10px;
       box-shadow: -10px 24px 55px rgba(0,0,0,0.42), 0 0 0 1px rgba(0,0,0,0.12);
       transform: perspective(1200px) rotateY(-8deg);
     }
@@ -207,9 +216,15 @@ def build_book_cover(spec):
       padding: 14px 36px; border-radius: 999px; letter-spacing: 0.04em;
       box-shadow: 0 14px 30px rgba(0,0,0,0.22);
     }
+    .title-overlay {
+      font-family: "Marker Felt", "Chalkboard SE", "Comic Sans MS", sans-serif;
+      font-size: 48px; font-weight: 500; color: #111111; letter-spacing: 0.02em;
+      text-align: center; text-shadow: 0 2px 0 rgba(250,249,240,0.9);
+    }
     """
     badge_html = f'<div class="badge">{html.escape(badge)}</div>' if badge else ""
-    return f'<div class="book-wrap"><img class="cover" src="{data_uri}"/>{badge_html}</div>', css
+    overlay_html = f'<div class="title-overlay">{html.escape(title_overlay)}</div>' if title_overlay else ""
+    return f'<div class="book-wrap"><img class="cover" src="{data_uri}"/>{overlay_html}{badge_html}</div>', css
 
 
 def build_split_arrow(spec):
