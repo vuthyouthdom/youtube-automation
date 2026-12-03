@@ -56,4 +56,4 @@ Before presenting the script, verify and fix:
    - `script.md`: Full structured script with `[SCENE: ...]` cues and section headers.
    - `vo.txt`: Clean spoken-only voiceover text (all `[SCENE]` tags, headers, and markdown stripped—ready for TTS or mic recording).
 3. **Update Google Sheet (Optional — if `GOOGLE_SHEET_ID` is set in `.env`)**:
-   - Update the video's `Status` column in `<channel-slug>` from `Approved` $\to$ `Scripted`.
+   - Update the video's `Status` cell (Column `F`) in `<channel-slug>` from `Approved` $\to$ `Scripted` (and optionally refine `Title` in `D` or `Thumbnail Concept` in `E`).

@@ -51,8 +51,9 @@ youtube-automation/
 2. **Explicit Channel Selection & Scope Separation**: Always ask which `channels/<channel-slug>/` folder to target at the start of `/input` and `/script`. Both `/input` and `/script` read **`ABOUT.md` only** (purpose, direction, vision, mission, format, voice, POV, competitors). `BRAND.md` is strictly for **editing and visual guide only** (used in Phase 3+, never during ideation or scripting).
 3. **Master Google Sheet (Tab Per Channel — Optional)**:
    - Read `GOOGLE_SHEET_ID` from `.env` (see `.env.example`). If `GOOGLE_SHEET_ID` is unset or `gsheets` is not configured, skip Sheet sync and track video folders locally in `channels/<channel-slug>/videos/`.
-   - Each channel writes to its own tab matching its folder name (e.g., `channel-1`).
-   - **Standard Columns**: `Date | Title | Working Hook | Outlier Proof | Comment Gap | Narrator POV | Stakes | Human Story | Status | Folder`
+   - Each channel writes to its own tab matching its folder name (e.g., `at-your-edge`), plus a top-level `Channels` Overview tab summarizing counts across channels.
+   - **Standard Channel Columns (`A:K`)**: `# | Created | Pillar | Title | Thumbnail Concept | Status | Target Date | Duration | YouTube URL | 7d Views / CTR | Folder`
+   - **Valid `Status` Values (Column `F`)**: `Approved → Scripted → Audio Ready → Editing → Edited → Scheduled → Published → Dropped` (long `/input` research & Grill notes stay in `research.md`, not in the Sheet).
 4. **No Un-Grilled AI Slop**: Never save generic, un-opinionated ideas to Google Sheets. Every approved idea must pass the **Grill** (POV, Stakes, Human Story/Metaphor) and the **Review Card** confirmation, persisting `research.md` locally before `/script`.
 5. **Direct, Compact Responses**: Keep chat replies concise and visual (ASCII flowcharts/cards). Avoid raw markdown pipe tables in chat.
 6. **Self-Learning Dated Rules (`BRAND.md`)**: Whenever the user gives a visual, audio, caption, or editing correction (e.g., *"at 0:23 text was off-center"*), immediately append a dated rule (`- **[YYYY-MM-DD]**: ...`) under `## Self-Learning Rules (Dated)` in `channels/<channel-slug>/BRAND.md` so the mistake is never repeated.

@@ -70,4 +70,4 @@ cd "$ROOT/channels/<channel-slug>/videos/<video-slug>/audio"
 1. Report the original vs. tightened duration, word count, and any `transcribe.py` gap warnings.
 2. Ask the user to ear-check the first ~20 seconds of `voice_tight.wav` for hook delivery, pacing, and pronunciation:
    - If the user corrects pronunciation, pacing, rate, or pitch: update `vo.txt` / `BRAND.md` Section 5, append a dated rule under `BRAND.md` Section 8 (**Self-Learning Rules**), and re-run Steps 3–4.
-3. Once approved, if `GOOGLE_SHEET_ID` is set in `.env`, update the matching row's `Status` column in Master Google Sheet (tab `<channel-slug>`) from `Scripted` to **`Audio Ready`**.
+3. Once approved, if `GOOGLE_SHEET_ID` is set in `.env`, update the matching row's `Status` (Column `F`) from `Scripted` to **`Audio Ready`** and write the tightened audio **`Duration`** (Column `H`, e.g. `4:30`) in Master Google Sheet (tab `<channel-slug>`).

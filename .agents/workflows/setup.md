@@ -55,4 +55,4 @@ Remind the user to complete these before publishing Video #1 (prevents random-co
 - [ ] **Phone Verification** (`Intermediate Features` — unlocks custom thumbnails)
 - [ ] **Advanced Features** enabled (unlocks automated multilingual dubbing & higher upload limits)
 - [ ] **Audience Setting**: Explicitly set *"No, set this channel as not made for kids"*
-- [ ] **Master Google Sheet (Optional)**: If `GOOGLE_SHEET_ID` is set in `.env`, create tab `<channel-slug>` in that spreadsheet with standard columns.
+- [ ] **Master Google Sheet (Optional)**: If `GOOGLE_SHEET_ID` is set in `.env`, create tab `<channel-slug>` with the 11-column header (`# | Created | Pillar | Title | Thumbnail Concept | Status | Target Date | Duration | YouTube URL | 7d Views / CTR | Folder`), add Status/Pillar dropdown validation, and add a summary row to the `Channels` Overview tab.

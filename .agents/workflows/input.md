@@ -99,8 +99,8 @@ Synthesize the 5-stage research against `ABOUT.md` and present **3–5 concrete 
      - 4-Question Pre-Flight Gate answers
      - Reference Transcript Notes (15s congruence, *Therefore / But* causal beats, and **Timestamped Format Blueprint**)
      - The 3 Grill answers (`Narrator POV`, `Stakes`, `Human Story / Metaphor`)
-4. **Save via `gsheets` MCP (Optional — if `GOOGLE_SHEET_ID` is set in `.env`)**:
-   - Read `GOOGLE_SHEET_ID` from `.env`. If set, ensure a tab named `<channel-slug>` exists with header row:
-     `Date | Title | Working Hook | Outlier Proof | Comment Gap | Narrator POV | Stakes | Human Story | Status | Folder`
-   - Append the confirmed row(s) with `Folder` set to `channels/<channel-slug>/videos/<video-slug>/`.
+4. **Save via `gsheets` CLI (Optional — if `GOOGLE_SHEET_ID` is set in `.env`)**:
+   - Read `GOOGLE_SHEET_ID` from `.env`. If set, ensure a tab named `<channel-slug>` exists with the 11-column Channel Management header:
+     `# | Created | Pillar | Title | Thumbnail Concept | Status | Target Date | Duration | YouTube URL | 7d Views / CTR | Folder`
+   - Append the confirmed row (`<next_num>, YYYY-MM-DD, <Pillar>, <Title>, <Thumbnail Concept>, Approved, , , , , channels/<channel-slug>/videos/<video-slug>/`) — never put unescaped `|` characters inside `gsheets mutate append` cells (since `|` splits rows). All deep Grill/research notes stay inside `research.md`.
    - If `GOOGLE_SHEET_ID` is not configured, `research.md` serves as the local source of truth.
