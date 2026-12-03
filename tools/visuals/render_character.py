@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the 'Tired-but-Awake' Minimalist Everyman character sprites (`everyman_*.png`)."""
+"""Render pure hand-drawn Stick Man character library modeled on bB6sNC0-e1k & KyxYdicOzTg."""
 import os
 from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
@@ -9,205 +9,280 @@ os.makedirs(OUT_DIR, exist_ok=True)
 
 COMMON_DEFS = """
 <defs>
-  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-    <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#111111" flood-opacity="0.14"/>
+  <filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
-  <radialGradient id="phoneGlow" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.50"/>
-    <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
-  </radialGradient>
 </defs>
 """
 
-def messy_hair(cx=300, cy=148, tilt=0):
-    return f"""
-  <g transform="rotate({tilt} {cx} {cy+45})">
-    <path d="M{cx-58} {cy+24} C{cx-54} {cy-18}, {cx-16} {cy-30}, {cx} {cy-22}
-             C{cx+18} {cy-34}, {cx+54} {cy-18}, {cx+58} {cy+24}
-             C{cx+40} {cy+8}, {cx+16} {cy+12}, {cx+2} {cy+4}
-             C{cx-14} {cy+14}, {cx-40} {cy+8}, {cx-58} {cy+24} Z"
-          fill="#18181B" stroke="#111111" stroke-width="5.5" stroke-linejoin="round"/>
-    <path d="M{cx-20} {cy-22} Q{cx-8} {cy-36} {cx+6} {cy-22}" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
-  </g>
-"""
-
-POSES = {
-    "everyman_thinking": f"""
+STICK_POSES = {
+    "stick_pointing": f"""
 <svg viewBox="0 0 600 720" width="600" height="720" xmlns="http://www.w3.org/2000/svg">
   {COMMON_DEFS}
-  <g filter="url(#softShadow)">
-    <!-- Legs (plain relaxed pants) -->
-    <path d="M268 468 L256 648 L234 654" stroke="#111111" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <path d="M332 468 L344 648 L366 654" stroke="#111111" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <!-- Plain Loose Tee / Sweatshirt -->
-    <path d="M244 282 C228 336, 230 416, 240 470 L360 470 C370 416, 372 336, 356 282 Q300 300 244 282 Z"
-          fill="#FFFFFF" stroke="#111111" stroke-width="8" stroke-linejoin="round"/>
-    <path d="M268 286 Q300 308 332 286" fill="none" stroke="#111111" stroke-width="5.5" stroke-linecap="round"/>
-    <!-- Left arm relaxed -->
-    <path d="M242 296 C206 340, 208 398, 232 436" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
-    <!-- Right arm hand on chin -->
-    <path d="M358 296 C396 336, 386 284, 326 266" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
-    <circle cx="322" cy="264" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="5.5"/>
-    <!-- Head -->
-    <ellipse cx="300" cy="202" rx="60" ry="66" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
-    {messy_hair(300, 146, tilt=0)}
-    <!-- Honest tired-but-awake eyes + subtle eye bags -->
-    <line x1="270" y1="202" x2="292" y2="202" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="281" cy="206" r="4.5" fill="#111111"/>
-    <path d="M273 216 Q281 220 290 216" stroke="#71717A" stroke-width="3" stroke-linecap="round" fill="none"/>
-    <line x1="310" y1="202" x2="332" y2="202" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="321" cy="206" r="4.5" fill="#111111"/>
-    <path d="M312 216 Q321 220 329 216" stroke="#71717A" stroke-width="3" stroke-linecap="round" fill="none"/>
-    <path d="M268 186 Q282 178 294 185" stroke="#111111" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-    <path d="M308 188 Q320 185 332 188" stroke="#111111" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-    <path d="M288 238 Q304 235 316 240" stroke="#111111" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-  </g>
-  <!-- Subtle red question mark -->
-  <path d="M394 114 C394 92, 426 90, 426 112 C426 126, 410 132, 410 144" stroke="#EF4444" stroke-width="8" stroke-linecap="round" fill="none"/>
-  <circle cx="410" cy="160" r="5" fill="#EF4444"/>
-</svg>
-""",
-    "everyman_pointing": f"""
-<svg viewBox="0 0 600 720" width="600" height="720" xmlns="http://www.w3.org/2000/svg">
-  {COMMON_DEFS}
-  <g filter="url(#softShadow)">
-    <path d="M264 468 L244 648 L220 654" stroke="#111111" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <path d="M326 468 L346 648 L370 654" stroke="#111111" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <!-- Plain Tee -->
-    <path d="M238 282 C224 336, 228 416, 240 470 L356 470 C366 416, 366 336, 350 282 Q296 300 238 282 Z"
-          fill="#FFFFFF" stroke="#111111" stroke-width="8" stroke-linejoin="round"/>
-    <path d="M262 286 Q296 308 326 286" fill="none" stroke="#111111" stroke-width="5.5" stroke-linecap="round"/>
-    <!-- Left arm relaxed -->
-    <path d="M236 296 C200 344, 204 402, 224 440" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
-    <!-- Right arm pointing -->
-    <path d="M352 298 C410 306, 460 296, 512 288" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
-    <circle cx="516" cy="287" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="5.5"/>
-    <path d="M524 286 L548 283" stroke="#111111" stroke-width="8" stroke-linecap="round"/>
-    <!-- Head looking right -->
-    <ellipse cx="296" cy="202" rx="60" ry="66" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
-    {messy_hair(296, 146, tilt=3)}
-    <line x1="296" y1="202" x2="316" y2="202" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="308" cy="206" r="4.5" fill="#111111"/>
-    <path d="M298 216 Q306 220 315 216" stroke="#71717A" stroke-width="3" stroke-linecap="round" fill="none"/>
-    <line x1="330" y1="202" x2="348" y2="202" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="341" cy="206" r="4.5" fill="#111111"/>
-    <path d="M331 216 Q339 220 347 216" stroke="#71717A" stroke-width="3" stroke-linecap="round" fill="none"/>
-    <path d="M296 186 L316 190" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M330 186 L348 188" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M306 238 L334 238" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
+  <g filter="url(#handDrawn)" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="292" cy="196" rx="64" ry="66" stroke-width="5.5"/>
+    <circle cx="304" cy="192" r="4" fill="#111111" stroke="none"/>
+    <circle cx="336" cy="192" r="4" fill="#111111" stroke="none"/>
+    <path d="M296 222 Q318 236 338 220" stroke-width="4"/>
+    <path d="M292 262 C288 330, 286 390, 284 456" stroke-width="6"/>
+    <path d="M289 306 C244 350, 240 400, 250 440" stroke-width="5.5"/>
+    <path d="M291 306 C362 308, 428 298, 494 290" stroke-width="5.5"/>
+    <path d="M494 290 L516 287 M494 290 L508 302" stroke-width="4.5"/>
+    <path d="M284 456 C264 530, 248 595, 238 652" stroke-width="6"/>
+    <ellipse cx="228" cy="656" rx="14" ry="6" stroke-width="5"/>
+    <path d="M286 456 C312 530, 330 595, 344 652" stroke-width="6"/>
+    <ellipse cx="354" cy="656" rx="14" ry="6" stroke-width="5"/>
   </g>
 </svg>
 """,
-    "everyman_tired_phone": f"""
+    "stick_thinking": f"""
 <svg viewBox="0 0 600 720" width="600" height="720" xmlns="http://www.w3.org/2000/svg">
   {COMMON_DEFS}
-  <circle cx="390" cy="318" r="115" fill="url(#phoneGlow)"/>
-  <g filter="url(#softShadow)">
-    <!-- Bed/couch ledge -->
-    <rect x="130" y="478" width="340" height="30" rx="15" fill="#E4E4E7" stroke="#111111" stroke-width="7"/>
-    <!-- Sitting legs -->
-    <path d="M286 472 C346 472, 396 484, 412 596 L434 600" stroke="#111111" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <path d="M274 472 C320 488, 358 510, 374 596" stroke="#111111" stroke-width="15" stroke-linecap="round" fill="none"/>
-    <!-- Slouched Tee -->
-    <path d="M226 296 C210 356, 218 424, 238 474 L334 474 C342 420, 336 352, 314 296 Z"
-          fill="#FFFFFF" stroke="#111111" stroke-width="8" stroke-linejoin="round"/>
-    <!-- Arm holding glowing phone -->
-    <path d="M292 340 C332 372, 366 356, 384 330" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
-    <rect x="378" y="288" width="24" height="52" rx="6" transform="rotate(-14 390 314)" fill="#3B82F6" stroke="#111111" stroke-width="5.5"/>
-    <!-- Head tilted down -->
-    <ellipse cx="276" cy="222" rx="60" ry="64" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
-    {messy_hair(276, 168, tilt=8)}
-    <!-- Heavy tired eyes + eye bags -->
-    <line x1="278" y1="224" x2="298" y2="224" stroke="#111111" stroke-width="5.5" stroke-linecap="round"/>
-    <path d="M280 224 A7 7 0 0 0 296 224" fill="#111111"/>
-    <line x1="312" y1="224" x2="330" y2="224" stroke="#111111" stroke-width="5.5" stroke-linecap="round"/>
-    <path d="M313 224 A7 7 0 0 0 329 224" fill="#111111"/>
-    <path d="M279 237 Q288 242 297 237" stroke="#71717A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-    <path d="M312 237 Q321 242 329 237" stroke="#71717A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-    <path d="M290 258 Q304 252 318 258" stroke="#111111" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <g filter="url(#handDrawn)" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="300" cy="196" rx="64" ry="66" stroke-width="5.5"/>
+    <circle cx="282" cy="194" r="4" fill="#111111" stroke="none"/>
+    <circle cx="322" cy="194" r="4" fill="#111111" stroke="none"/>
+    <path d="M268 176 Q282 168 294 176" stroke-width="4"/>
+    <path d="M312 182 Q324 179 336 182" stroke-width="4"/>
+    <path d="M292 228 Q304 225 314 229" stroke-width="4"/>
+    <path d="M300 262 C298 330, 299 390, 300 456" stroke-width="6"/>
+    <path d="M299 306 C250 338, 246 382, 298 398" stroke-width="5.5"/>
+    <path d="M301 306 C362 338, 376 286, 326 264" stroke-width="5.5"/>
+    <path d="M299 456 C284 530, 272 595, 264 652" stroke-width="6"/>
+    <ellipse cx="254" cy="656" rx="14" ry="6" stroke-width="5"/>
+    <path d="M301 456 C318 530, 332 595, 340 652" stroke-width="6"/>
+    <ellipse cx="350" cy="656" rx="14" ry="6" stroke-width="5"/>
+    <path d="M388 122 C388 102, 416 100, 416 120 C416 134, 400 138, 400 150" stroke-width="5.5"/>
+    <circle cx="400" cy="164" r="3.5" fill="#111111" stroke="none"/>
   </g>
 </svg>
 """,
-    "everyman_locked_in": f"""
+    "stick_shrugging": f"""
 <svg viewBox="0 0 600 720" width="600" height="720" xmlns="http://www.w3.org/2000/svg">
   {COMMON_DEFS}
-  <g filter="url(#softShadow)">
-    <path d="M266 468 L244 648 L220 654" stroke="#111111" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <path d="M334 468 L356 648 L380 654" stroke="#111111" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <!-- Upright Tee -->
-    <path d="M242 280 C230 336, 232 416, 244 470 L356 470 C368 416, 370 336, 358 280 Q300 298 242 280 Z"
-          fill="#FFFFFF" stroke="#111111" stroke-width="8" stroke-linejoin="round"/>
-    <path d="M266 284 Q300 306 334 284" fill="none" stroke="#111111" stroke-width="5.5" stroke-linecap="round"/>
-    <!-- Grounded arms -->
-    <path d="M240 294 C198 338, 198 394, 224 426" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
-    <circle cx="226" cy="432" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="5.5"/>
-    <path d="M360 294 C402 338, 402 394, 376 426" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
-    <circle cx="374" cy="432" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="5.5"/>
-    <!-- Head -->
-    <ellipse cx="300" cy="200" rx="60" ry="66" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
-    {messy_hair(300, 144, tilt=0)}
-    <!-- Calm, focused eyes -->
-    <line x1="270" y1="196" x2="292" y2="200" stroke="#111111" stroke-width="5.5" stroke-linecap="round"/>
-    <circle cx="281" cy="204" r="4.5" fill="#111111"/>
-    <line x1="330" y1="196" x2="308" y2="200" stroke="#111111" stroke-width="5.5" stroke-linecap="round"/>
-    <circle cx="319" cy="204" r="4.5" fill="#111111"/>
-    <path d="M284 236 L316 236" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+  <g filter="url(#handDrawn)" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="300" cy="196" rx="64" ry="66" stroke-width="5.5"/>
+    <circle cx="282" cy="192" r="4" fill="#111111" stroke="none"/>
+    <circle cx="318" cy="192" r="4" fill="#111111" stroke="none"/>
+    <path d="M270 174 Q282 166 292 174 M308 174 Q318 166 330 174" stroke-width="4"/>
+    <path d="M288 228 Q300 222 312 228" stroke-width="4"/>
+    <path d="M300 262 L300 456" stroke-width="6"/>
+    <!-- Arms out in shrug -->
+    <path d="M298 312 C250 342, 206 332, 174 302" stroke-width="5.5"/>
+    <path d="M174 302 L156 298 M174 302 L166 286" stroke-width="4.5"/>
+    <path d="M302 312 C350 342, 394 332, 426 302" stroke-width="5.5"/>
+    <path d="M426 302 L444 298 M426 302 L434 286" stroke-width="4.5"/>
+    <!-- Legs -->
+    <path d="M299 456 L264 652" stroke-width="6"/>
+    <ellipse cx="254" cy="656" rx="14" ry="6" stroke-width="5"/>
+    <path d="M301 456 L336 652" stroke-width="6"/>
+    <ellipse cx="346" cy="656" rx="14" ry="6" stroke-width="5"/>
   </g>
 </svg>
 """,
-    "everyman_shocked": f"""
+    "stick_locked_in": f"""
 <svg viewBox="0 0 600 720" width="600" height="720" xmlns="http://www.w3.org/2000/svg">
   {COMMON_DEFS}
-  <g filter="url(#softShadow)">
-    <path d="M266 468 L248 648 L224 654" stroke="#111111" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <path d="M334 468 L352 648 L376 654" stroke="#111111" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <!-- Plain Tee -->
-    <path d="M242 282 C230 336, 232 416, 244 470 L356 470 C368 416, 370 336, 358 282 Q300 300 242 282 Z"
-          fill="#FFFFFF" stroke="#111111" stroke-width="8" stroke-linejoin="round"/>
-    <!-- Hands raised in realization -->
-    <path d="M240 296 C192 286, 186 240, 198 210" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
-    <circle cx="198" cy="204" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="5.5"/>
-    <path d="M360 296 C408 286, 414 240, 402 210" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
-    <circle cx="402" cy="204" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="5.5"/>
-    <!-- Head -->
-    <ellipse cx="300" cy="202" rx="60" ry="66" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
-    {messy_hair(300, 146, tilt=-3)}
-    <circle cx="280" cy="202" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="4.5"/>
-    <circle cx="280" cy="202" r="3.5" fill="#111111"/>
-    <circle cx="320" cy="202" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="4.5"/>
-    <circle cx="320" cy="202" r="3.5" fill="#111111"/>
-    <ellipse cx="300" cy="238" rx="10" ry="13" fill="#111111"/>
+  <g filter="url(#handDrawn)" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="300" cy="196" rx="64" ry="66" stroke-width="5.5"/>
+    <circle cx="280" cy="196" r="4.5" fill="#111111" stroke="none"/>
+    <circle cx="320" cy="196" r="4.5" fill="#111111" stroke="none"/>
+    <path d="M264 176 L292 186 M336 176 L308 186" stroke-width="5"/>
+    <path d="M284 230 L316 230" stroke-width="4.5"/>
+    <path d="M300 262 L300 456" stroke-width="6"/>
+    <path d="M298 304 C242 340, 232 388, 256 416" stroke-width="5.5"/>
+    <path d="M302 304 C358 340, 368 388, 344 416" stroke-width="5.5"/>
+    <path d="M298 456 C272 530, 250 595, 236 652" stroke-width="6"/>
+    <ellipse cx="226" cy="656" rx="14" ry="6" stroke-width="5"/>
+    <path d="M302 456 C328 530, 350 595, 364 652" stroke-width="6"/>
+    <ellipse cx="374" cy="656" rx="14" ry="6" stroke-width="5"/>
   </g>
-  <!-- Red exclamation -->
-  <path d="M416 106 L408 148" stroke="#EF4444" stroke-width="9" stroke-linecap="round"/>
-  <circle cx="405" cy="164" r="5.5" fill="#EF4444"/>
 </svg>
 """,
-    "everyman_at_edge": f"""
+    "stick_shocked": f"""
 <svg viewBox="0 0 600 720" width="600" height="720" xmlns="http://www.w3.org/2000/svg">
   {COMMON_DEFS}
-  <g filter="url(#softShadow)">
-    <!-- Cliff / Edge platform -->
-    <path d="M60 656 L360 656 L360 706" stroke="#111111" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <line x1="360" y1="656" x2="540" y2="656" stroke="#EF4444" stroke-width="6" stroke-dasharray="14 14" stroke-linecap="round"/>
-    <!-- Legs at the edge -->
-    <path d="M276 468 L262 650" stroke="#111111" stroke-width="15" stroke-linecap="round"/>
-    <path d="M324 468 L342 650" stroke="#111111" stroke-width="15" stroke-linecap="round"/>
-    <!-- Plain Tee leaning slightly forward -->
-    <path d="M254 282 C238 336, 240 416, 250 470 L350 470 C362 416, 366 336, 356 282 Q304 300 254 282 Z"
-          fill="#FFFFFF" stroke="#111111" stroke-width="8" stroke-linejoin="round"/>
-    <path d="M252 296 C214 336, 196 376, 184 404" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
-    <path d="M356 296 C386 336, 404 374, 412 404" stroke="#111111" stroke-width="14" stroke-linecap="round" fill="none"/>
-    <!-- Head looking ahead -->
-    <ellipse cx="312" cy="202" rx="60" ry="66" fill="#FFFFFF" stroke="#111111" stroke-width="8"/>
-    {messy_hair(312, 146, tilt=5)}
-    <line x1="312" y1="202" x2="332" y2="202" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="324" cy="206" r="4.5" fill="#111111"/>
-    <line x1="344" y1="202" x2="362" y2="202" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="355" cy="206" r="4.5" fill="#111111"/>
-    <path d="M312 186 L332 190" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M344 186 L362 188" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M322 238 L348 238" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
+  <g filter="url(#handDrawn)" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="300" cy="196" rx="64" ry="66" stroke-width="5.5"/>
+    <circle cx="280" cy="192" r="9" stroke-width="4.5"/>
+    <circle cx="280" cy="192" r="2.5" fill="#111111" stroke="none"/>
+    <circle cx="320" cy="192" r="9" stroke-width="4.5"/>
+    <circle cx="320" cy="192" r="2.5" fill="#111111" stroke="none"/>
+    <ellipse cx="300" cy="230" rx="10" ry="13" stroke-width="4.5"/>
+    <!-- Stress squiggles above head -->
+    <path d="M266 112 Q260 94 270 76 M300 108 Q294 90 304 72 M334 112 Q328 94 338 76" stroke-width="4"/>
+    <path d="M298 262 C292 330, 294 390, 300 456" stroke-width="6"/>
+    <path d="M298 306 C236 306, 212 260, 218 220" stroke-width="5.5"/>
+    <path d="M302 306 C364 306, 388 260, 382 220" stroke-width="5.5"/>
+    <path d="M298 456 C276 530, 260 595, 250 652" stroke-width="6"/>
+    <ellipse cx="240" cy="656" rx="14" ry="6" stroke-width="5"/>
+    <path d="M302 456 C324 530, 340 595, 350 652" stroke-width="6"/>
+    <ellipse cx="360" cy="656" rx="14" ry="6" stroke-width="5"/>
+  </g>
+</svg>
+""",
+    "stick_peeking": f"""
+<svg viewBox="0 0 600 720" width="600" height="720" xmlns="http://www.w3.org/2000/svg">
+  {COMMON_DEFS}
+  <g filter="url(#handDrawn)" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Vertical edge / chapter divider line -->
+    <line x1="340" y1="80" x2="340" y2="660" stroke-width="6"/>
+    <!-- Stick man peeking out to the right -->
+    <ellipse cx="294" cy="240" rx="58" ry="60" stroke-width="5.5"/>
+    <circle cx="308" cy="236" r="4" fill="#111111" stroke="none"/>
+    <circle cx="332" cy="236" r="4" fill="#111111" stroke="none"/>
+    <path d="M306 266 Q320 272 332 264" stroke-width="4"/>
+    <path d="M306 298 L338 468" stroke-width="6"/>
+    <!-- Hand gripping edge + pointing right -->
+    <path d="M312 326 L342 326" stroke-width="5.5"/>
+    <path d="M322 356 C368 352, 418 338, 466 328" stroke-width="5.5"/>
+    <path d="M338 468 L312 640" stroke-width="6"/>
+    <ellipse cx="304" cy="644" rx="14" ry="6" stroke-width="5"/>
+  </g>
+</svg>
+""",
+    "stick_tired_phone": f"""
+<svg viewBox="0 0 600 720" width="600" height="720" xmlns="http://www.w3.org/2000/svg">
+  {COMMON_DEFS}
+  <g filter="url(#handDrawn)" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M136 526 L448 526" stroke-width="5.5"/>
+    <ellipse cx="268" cy="242" rx="62" ry="64" stroke-width="5.5"/>
+    <line x1="274" y1="238" x2="292" y2="238" stroke-width="4.5"/>
+    <circle cx="283" cy="242" r="3.5" fill="#111111" stroke="none"/>
+    <line x1="306" y1="238" x2="322" y2="238" stroke-width="4.5"/>
+    <circle cx="314" cy="242" r="3.5" fill="#111111" stroke="none"/>
+    <path d="M286 272 Q302 264 316 272" stroke-width="4"/>
+    <path d="M262 306 C246 376, 248 446, 266 522" stroke-width="6"/>
+    <path d="M266 522 C316 520, 368 532, 388 618" stroke-width="6"/>
+    <ellipse cx="398" cy="622" rx="14" ry="6" stroke-width="5"/>
+    <path d="M266 522 C304 536, 344 554, 360 618" stroke-width="6"/>
+    <path d="M254 360 C306 390, 348 378, 374 352" stroke-width="5.5"/>
+    <rect x="372" y="318" width="20" height="42" rx="4" transform="rotate(-12 382 339)" stroke-width="5"/>
+  </g>
+</svg>
+""",
+    "stick_desk_grind": f"""
+<svg viewBox="0 0 600 720" width="600" height="720" xmlns="http://www.w3.org/2000/svg">
+  {COMMON_DEFS}
+  <g filter="url(#handDrawn)" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Desk + Monitor -->
+    <path d="M110 436 L340 436 M160 436 L160 644 M290 436 L290 644" stroke-width="5.5"/>
+    <path d="M174 282 L174 420 L196 420 L196 282 Z" stroke-width="5"/>
+    <line x1="185" y1="420" x2="185" y2="436" stroke-width="5"/>
+    <line x1="164" y1="436" x2="206" y2="436" stroke-width="5"/>
+    <!-- Screen glow/text lines -->
+    <line x1="212" y1="322" x2="246" y2="316" stroke-width="4"/>
+    <line x1="212" y1="346" x2="254" y2="346" stroke-width="4"/>
+    <line x1="212" y1="370" x2="244" y2="376" stroke-width="4"/>
+    <!-- Office Chair -->
+    <path d="M408 326 L418 486 L342 486" stroke-width="5.5"/>
+    <line x1="382" y1="486" x2="382" y2="626" stroke-width="5.5"/>
+    <path d="M342 636 L422 636" stroke-width="5"/>
+    <circle cx="348" cy="646" r="7" stroke-width="4"/>
+    <circle cx="416" cy="646" r="7" stroke-width="4"/>
+    <!-- Stick Man at desk -->
+    <ellipse cx="352" cy="248" rx="56" ry="58" stroke-width="5.5"/>
+    <circle cx="326" cy="244" r="4" fill="#111111" stroke="none"/>
+    <circle cx="356" cy="244" r="4" fill="#111111" stroke="none"/>
+    <path d="M316 226 L338 234 M368 226 L346 234" stroke-width="4.5"/>
+    <path d="M332 278 L356 278" stroke-width="4"/>
+    <path d="M356 306 C366 364, 368 424, 366 482" stroke-width="6"/>
+    <path d="M362 346 C318 380, 272 414, 240 434" stroke-width="5.5"/>
+    <path d="M366 482 L308 504 L306 620" stroke-width="6"/>
+  </g>
+</svg>
+""",
+    "stick_lying_bed": f"""
+<svg viewBox="0 0 600 720" width="600" height="720" xmlns="http://www.w3.org/2000/svg">
+  {COMMON_DEFS}
+  <g filter="url(#handDrawn)" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bed frame -->
+    <path d="M74 420 L74 584 M526 390 L526 584 M74 532 L526 532 M74 492 L526 492" stroke-width="6"/>
+    <!-- Blanket lump -->
+    <path d="M104 492 C140 426, 260 448, 364 440 L364 492" stroke-width="5.5"/>
+    <!-- Pillow -->
+    <ellipse cx="456" cy="466" rx="56" ry="22" stroke-width="5"/>
+    <!-- Head lying awake overthinking -->
+    <ellipse cx="426" cy="410" rx="56" ry="58" stroke-width="5.5"/>
+    <circle cx="408" cy="404" r="4" fill="#111111" stroke="none"/>
+    <circle cx="436" cy="404" r="4" fill="#111111" stroke="none"/>
+    <path d="M396 388 Q408 380 418 388 M426 388 Q438 380 448 388" stroke-width="4"/>
+    <path d="M406 436 Q422 428 436 436" stroke-width="4"/>
+    <!-- Thought bubble -->
+    <circle cx="354" cy="340" r="6" stroke-width="4"/>
+    <circle cx="332" cy="316" r="9" stroke-width="4"/>
+    <path d="M168 256 C132 256, 128 202, 162 192 C164 146, 224 142, 246 168 C274 146, 326 162, 320 202 C352 214, 344 264, 304 264 C282 282, 232 280, 214 266 C196 276, 174 268, 168 256 Z" stroke-width="5"/>
+  </g>
+</svg>
+""",
+    "stick_at_edge": f"""
+<svg viewBox="0 0 600 720" width="600" height="720" xmlns="http://www.w3.org/2000/svg">
+  {COMMON_DEFS}
+  <g filter="url(#handDrawn)" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 656 L356 656 L356 704" stroke-width="6.5"/>
+    <line x1="356" y1="656" x2="530" y2="656" stroke="#EF4444" stroke-width="5" stroke-dasharray="14 14"/>
+    <ellipse cx="312" cy="196" rx="64" ry="66" stroke-width="5.5"/>
+    <circle cx="326" cy="194" r="4" fill="#111111" stroke="none"/>
+    <circle cx="354" cy="194" r="4" fill="#111111" stroke="none"/>
+    <path d="M314 176 L340 184" stroke-width="4.5"/>
+    <path d="M324 228 L350 228" stroke-width="4.5"/>
+    <path d="M308 262 C298 330, 294 390, 292 456" stroke-width="6"/>
+    <path d="M302 306 C258 342, 232 378, 214 408" stroke-width="5.5"/>
+    <path d="M306 306 C344 344, 368 378, 382 408" stroke-width="5.5"/>
+    <path d="M292 456 C278 530, 270 595, 266 650" stroke-width="6"/>
+    <ellipse cx="276" cy="652" rx="14" ry="5" stroke-width="5"/>
+    <path d="M294 456 C316 530, 328 595, 334 650" stroke-width="6"/>
+    <ellipse cx="344" cy="652" rx="14" ry="5" stroke-width="5"/>
+  </g>
+</svg>
+""",
+    "stick_walking_away": f"""
+<svg viewBox="0 0 600 720" width="600" height="720" xmlns="http://www.w3.org/2000/svg">
+  {COMMON_DEFS}
+  <g filter="url(#handDrawn)" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="286" cy="198" rx="62" ry="64" stroke-width="5.5"/>
+    <!-- Sad / drained eyes -->
+    <circle cx="298" cy="196" r="4" fill="#111111" stroke="none"/>
+    <circle cx="326" cy="196" r="4" fill="#111111" stroke="none"/>
+    <path d="M288 180 L308 174 M318 174 L338 180" stroke-width="4"/>
+    <path d="M298 232 Q314 224 328 232" stroke-width="4"/>
+    <!-- Slouched walking torso -->
+    <path d="M286 262 C294 330, 300 390, 304 456" stroke-width="6"/>
+    <!-- Arm holding heavy briefcase -->
+    <path d="M294 312 L286 436" stroke-width="5.5"/>
+    <rect x="248" y="446" width="76" height="58" rx="6" fill="#18181B" stroke-width="5"/>
+    <path d="M272 446 L272 434 L300 434 L300 446" stroke-width="5"/>
+    <!-- Walking legs -->
+    <path d="M304 456 L264 650" stroke-width="6"/>
+    <ellipse cx="274" cy="654" rx="14" ry="6" stroke-width="5"/>
+    <path d="M304 456 L354 646" stroke-width="6"/>
+    <ellipse cx="364" cy="650" rx="14" ry="6" stroke-width="5"/>
+  </g>
+</svg>
+""",
+    "stick_brain_buddy": f"""
+<svg viewBox="0 0 600 720" width="600" height="720" xmlns="http://www.w3.org/2000/svg">
+  {COMMON_DEFS}
+  <g filter="url(#handDrawn)" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Little stick legs -->
+    <path d="M264 468 L256 592" stroke-width="6"/>
+    <ellipse cx="246" cy="596" rx="14" ry="6" stroke-width="5"/>
+    <path d="M336 468 L344 592" stroke-width="6"/>
+    <ellipse cx="354" cy="596" rx="14" ry="6" stroke-width="5"/>
+    <!-- Stick arms gesturing -->
+    <path d="M188 370 C142 356, 114 334, 92 314" stroke-width="5.5"/>
+    <path d="M412 370 C454 396, 466 430, 450 456" stroke-width="5.5"/>
+    <!-- Cute Pink Brain Body (modeled on bB6sNC0-e1k) -->
+    <path d="M174 368 C154 314, 194 252, 246 254 C264 226, 336 226, 354 254 C406 252, 446 314, 426 368 C440 426, 390 474, 338 468 C314 482, 286 482, 262 468 C210 474, 160 426, 174 368 Z"
+          fill="#F9A8D4" stroke="#9D174D" stroke-width="5.5"/>
+    <!-- Brain squiggles -->
+    <path d="M220 296 Q244 274 268 296 M324 292 Q352 272 378 298 M206 392 Q232 414 256 392 M344 398 Q368 418 394 394"
+          stroke="#DB2777" stroke-width="4"/>
+    <!-- Cute face on Brain -->
+    <circle cx="272" cy="348" r="5" fill="#111111" stroke="none"/>
+    <circle cx="328" cy="348" r="5" fill="#111111" stroke="none"/>
+    <path d="M288 368 Q300 380 312 368" stroke="#111111" stroke-width="4.5"/>
   </g>
 </svg>
 """,
@@ -216,31 +291,32 @@ POSES = {
 with sync_playwright() as p:
     browser = p.chromium.launch()
     page = browser.new_page(viewport={"width": 600, "height": 720}, device_scale_factor=2)
-    for name, svg in POSES.items():
+    for name, svg in STICK_POSES.items():
         html = f"<!DOCTYPE html><html><body style='margin:0;background:transparent;display:flex;align-items:center;justify-content:center;'>{svg}</body></html>"
         page.set_content(html)
         page.screenshot(path=os.path.join(OUT_DIR, f"{name}.png"), omit_background=True)
         print(f"Rendered {name}.png")
     browser.close()
 
-# Build 3x2 preview sheet on #FAF9F0
-sheet = Image.new("RGB", (2100, 1540), "#FAF9F0")
+# Build 4x3 preview sheet on #FAF9F0
+sheet = Image.new("RGB", (2600, 2280), "#FAF9F0")
 draw = ImageDraw.Draw(sheet)
 try:
-    fnt = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 34)
+    fnt = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 30)
 except Exception:
     fnt = ImageFont.load_default()
 
 positions = [
-    (50, 30), (750, 30), (1450, 30),
-    (50, 780), (750, 780), (1450, 780),
+    (30, 20), (670, 20), (1310, 20), (1950, 20),
+    (30, 770), (670, 770), (1310, 770), (1950, 770),
+    (30, 1520), (670, 1520), (1310, 1520), (1950, 1520),
 ]
-for (name, _), (px, py) in zip(POSES.items(), positions):
+for (name, _), (px, py) in zip(STICK_POSES.items(), positions):
     im = Image.open(os.path.join(OUT_DIR, f"{name}.png")).convert("RGBA").resize((600, 720), Image.LANCZOS)
     sheet.paste(im, (px, py), im)
-    label = name.replace("everyman_", "").replace("_", " ").upper()
-    draw.text((px + 180, py + 690), label, font=fnt, fill="#111111")
+    label = name.replace("stick_", "").replace("_", " ").upper()
+    draw.text((px + 165, py + 695), label, font=fnt, fill="#111111")
 
-sheet_path = os.path.join(OUT_DIR, "_everyman_preview_sheet.png")
+sheet_path = os.path.join(OUT_DIR, "_stick_preview_sheet.png")
 sheet.save(sheet_path)
 print(f"Saved preview sheet -> {sheet_path}")
