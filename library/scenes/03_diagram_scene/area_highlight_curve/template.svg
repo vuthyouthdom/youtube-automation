@@ -1,0 +1,12 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <text x="480" y="75" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="34" fill="{{ink}}" stroke="none" text-anchor="middle">The Learning Curve</text>
+    <path d="M 180 410 Q 250 185 385 225 L 385 410 Z" fill="{{glow}}" opacity="0.65" stroke="none"/>
+    <path d="M 385 225 Q 520 265 770 155 L 770 410 L 385 410 Z" fill="{{purple}}" opacity="0.2" stroke="none"/>
+    <polyline points="180,120 180,410 780,410" stroke-width="5"/>
+    <path d="M 180 410 Q 250 185 385 225 Q 520 265 770 155" stroke="{{purple}}" stroke-width="5"/>
+    <line x1="385" y1="150" x2="385" y2="410" stroke="{{ink}}" stroke-width="3" stroke-dasharray="10 8"/>
+    <text x="275" y="170" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="22" fill="{{accent}}" stroke="none" text-anchor="middle">steepest rise!</text>
+  </g>
+</svg>

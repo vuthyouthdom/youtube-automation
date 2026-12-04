@@ -1,0 +1,21 @@
+{
+  "scene_type": "paper_desk",
+  "style": "taped_cards_compare",
+  "description": "Two tilted vertical cards taped to the desk side-by-side with curved arrows and paper-cutout labels.",
+  "source_refs": [
+    "M_1IGXSQX_g/sheet_001",
+    "M_1IGXSQX_g/sheet_005"
+  ],
+  "layers": [
+    {"track": "V1", "role": "paper_desk_bg"},
+    {"track": "V2", "role": "left_card", "position": [760, 540]},
+    {"track": "V3", "role": "right_card", "position": [1160, 540], "delay_s": 0.25},
+    {"track": "V4", "role": "callout_arrows", "delay_s": 0.5}
+  ],
+  "sfx": [
+    {"file": "whoosh.wav", "offset_s": 0.0},
+    {"file": "pop.wav", "offset_s": 0.5}
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

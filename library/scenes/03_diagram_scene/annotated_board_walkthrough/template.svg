@@ -1,0 +1,17 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="200" y="65" width="400" height="400" rx="6" stroke-width="4" fill="{{bg}}"/>
+    <line x1="200" y1="165" x2="600" y2="165" stroke="{{muted}}" stroke-width="2"/>
+    <line x1="200" y1="265" x2="600" y2="265" stroke="{{muted}}" stroke-width="2"/>
+    <line x1="200" y1="365" x2="600" y2="365" stroke="{{muted}}" stroke-width="2"/>
+    <line x1="300" y1="65" x2="300" y2="465" stroke="{{muted}}" stroke-width="2"/>
+    <line x1="400" y1="65" x2="400" y2="465" stroke="{{muted}}" stroke-width="2"/>
+    <line x1="500" y1="65" x2="500" y2="465" stroke="{{muted}}" stroke-width="2"/>
+    <rect x="300" y="165" width="200" height="200" fill="{{accent}}" opacity="0.25" stroke="none"/>
+    <path d="M 350 410 L 350 230 L 335 248 M 350 230 L 365 248" stroke="{{accent}}" stroke-width="6"/>
+    <circle cx="450" cy="215" r="28" stroke="{{accent}}" stroke-width="5"/>
+    <text x="760" y="255" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="24" fill="{{ink}}" stroke="none" text-anchor="middle">straightforward</text>
+    <text x="760" y="290" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="24" fill="{{accent}}" stroke="none" text-anchor="middle">game plan</text>
+  </g>
+</svg>

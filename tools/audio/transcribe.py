@@ -6,9 +6,9 @@ from faster_whisper import WhisperModel
 # decode with ffmpeg (installed PyAV is too new for faster-whisper's own decoder)
 src = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', sys.argv[1], '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'],
                                    capture_output=True, check=True).stdout, np.float32)
-prompt = open(sys.argv[2], encoding='utf8').read()[:800] if len(sys.argv) > 2 else None
 model = WhisperModel('small.en', device='cpu', compute_type='int8')
-segs, _ = model.transcribe(src, word_timestamps=True, initial_prompt=prompt, vad_filter=False, beam_size=5)
+# Do not feed vo.txt opening lines as initial_prompt (Whisper may treat them as prior audio and skip 0..20s)
+segs, _ = model.transcribe(src, word_timestamps=True, condition_on_previous_text=False, vad_filter=False, beam_size=5)
 out = []
 for s in segs:
     ws = [{'w': w.word.strip(), 's': round(w.start, 3), 'e': round(w.end, 3)} for w in s.words if w.word.strip()]
@@ -16,6 +16,8 @@ for s in segs:
 json.dump(out, open('words.json', 'w', encoding='utf8'), indent=1)
 dur = len(src) / 16000.0
 print(len(out), 'segments,', sum(len(s['words']) for s in out), f'words ({dur:.1f}s audio)')
+if out and out[0]['start'] > 4.0:
+    print(f"  ! warning: {out[0]['start']:.1f}s leading gap (0.0s -> {out[0]['start']:.1f}s) -- Whisper may have skipped opening speech")
 for a, b in zip(out, out[1:]):
     gap = b['start'] - a['end']
     if gap > 4.0:

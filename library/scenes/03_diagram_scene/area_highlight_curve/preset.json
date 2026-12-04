@@ -1,0 +1,18 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "area_highlight_curve",
+  "description": "Line graph where a bright colored area fill pops under the key segment with an arrow and callout.",
+  "source_refs": [
+    "fyKwMeAQpnc/sheet_002"
+  ],
+  "layers": [
+    {"track": "V2", "role": "axes_and_curve", "position": [960, 540]},
+    {"track": "V3", "role": "highlighted_area_fill", "delay_s": 0.35},
+    {"track": "V4", "role": "callout_arrow_label", "delay_s": 0.6}
+  ],
+  "sfx": [
+    {"file": "pop.wav", "offset_s": 0.35}
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

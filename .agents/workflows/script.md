@@ -33,18 +33,17 @@ Draft according to `ABOUT.md`'s **Target Length**, **Narrator Persona/POV**, **S
 3. **Body Retention Engine**:
    - **Purge "And Then"**: Connect every beat with **Therefore** (consequence/context) and **But** (conflict/complication) loops.
    - **Scene-Level Grounding**: Anchor stories/examples in concrete scenes (Location, Action, Thought, Emotion, Dialogue) using the Grill's `Human Story`.
-   - **POV & Running Bits**: Weave in the narrator's unfiltered stance and recurring callbacks from `ABOUT.md`.
-4. **Inline Scene Markers (`≤15 Words` Beat Rule & 8 Scene Types / Styles)**:
-   - Tag visual beat shifts in `script.md` with **`[SCENE (<scene_type>/<style>): concrete scene/prop/action note]`** (or `[SCENE (<scene_type>): ...]`) every **10–15 spoken words (~3–6s)** using the global library (`library/catalog.json` / `docs/scene-architecture.md`):
-     - `stick_scene` (`environment_room`, `metaphor_action`, `mirror_self`, `crowd_audience`), `dialogue_scene` (`thought_bubble_clash`, `presenter_whiteboard`, `mentor_helper`), `diagram_scene` (`equation_compare`, `additive_bracket_list`, `chart_or_pie`, `hub_and_spokes`, `timeline_steps`, `blurred_box_zoom`), `inset_reaction` (`shrug_plus_float`, `presenter_plus_card`, `thought_bubble_meme`, `ken_burns_archival`, `screen_recording_zoom`), `meme_cutaway` (`centered_framed`, `blurred_broll_overlay`, `labeled_meme`), `text_punch` (`blunt_center`, `additive_word_build`, `sticky_header_stage`, `callout_pointer`), `chapter_card` (`hero_prop_card`, `signpost_card`, `held_sign_card`, `minimal_text_card`), `red_x_slam` (`slam_over_scene`, `strikethrough_text`, `thought_bubble_crossed`).
-   - Describe **what happens inside the full scene** (never just a talking-head character expression or a split left/right layout; leave exact hex colors/fonts for `BRAND.md`).
+   - **POV, Humor & Running Bits**: Weave in the narrator's stance, recurring bits, and comedic tone from `ABOUT.md`. Where `ABOUT.md` specifies sarcasm/humor (~30% cadence), alternate 2–3 serious setup beats with a dry deadpan undercut, absurd hyperbole, or satirical roast — and use `...` / `—` punctuation for comedic TTS pause timing.
+4. **Inline Scene Markers (`≤15 Words` Beat Rule)**:
+   - Tag visual beat shifts in `script.md` with **`[SCENE (<type>): concrete meme/photo/text cue]`** every **10–15 spoken words (~2–4s)** matching the channel's visual archetype (`BRAND.md`, e.g., `text_punch`, `meme_card`, `meme_full`, `book_cover`, `red_x`, or scene library types if stick-figure).
+   - Keep visual cues punchy and specific (never generic filler cues; leave exact hex/fonts to `BRAND.md`).
 
 ---
 
 ## Step 4: Retention & Anti-Slop Quality Gates
 Before presenting the script, verify and fix:
 - [ ] **Jagged Edge Check**: Spoken lines vary dynamically (2–5 word punches, 8–14 word context, 20–35+ word crescendos).
-- [ ] **Single-Friend Register**: Conversational text-message syntax, never broadcast/lecture prose.
+- [ ] **Single-Friend Register & Humor Cadence**: Conversational text-message syntax, zero broadcast/lecture prose, and matches `ABOUT.md`'s humor/sarcasm rhythm (~30% undercuts/roasts with clean beat punctuation).
 - [ ] **Banned AI Slop Purge**: Zero occurrences of banned phrases listed in `ABOUT.md`.
 - [ ] **Word Count Target**: Matches `ABOUT.md` Target Length (`~150 wpm`).
 - [ ] **Visual Beat Cadence**: Every `[SCENE]` block stays at **≤15–20 spoken words** (or splits into two `[SCENE]` beats).

@@ -1,0 +1,21 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="110" y="65" width="350" height="190" rx="6" stroke-width="3" fill="{{muted}}" opacity="0.25"/>
+    <rect x="255" y="55" width="60" height="18" fill="{{glow}}" opacity="0.55" stroke="none"/>
+    <text x="140" y="235" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="22" fill="{{ink}}" stroke="none">1. story</text>
+    <path d="M 380 120 L 402 145 L 438 95" stroke="{{purple}}" stroke-width="6"/>
+
+    <rect x="500" y="65" width="350" height="190" rx="6" stroke-width="3" fill="{{bg}}"/>
+    <rect x="645" y="55" width="60" height="18" fill="{{glow}}" opacity="0.55" stroke="none"/>
+    <text x="530" y="235" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="22" fill="{{accent}}" stroke="none">2. animation</text>
+
+    <rect x="110" y="285" width="350" height="190" rx="6" stroke-width="3" fill="{{bg}}"/>
+    <rect x="255" y="275" width="60" height="18" fill="{{glow}}" opacity="0.55" stroke="none"/>
+    <text x="140" y="455" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="22" fill="{{ink}}" stroke="none">3. voice</text>
+
+    <rect x="500" y="285" width="350" height="190" rx="6" stroke-width="3" fill="{{bg}}"/>
+    <rect x="645" y="275" width="60" height="18" fill="{{glow}}" opacity="0.55" stroke="none"/>
+    <text x="530" y="455" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="22" fill="{{ink}}" stroke="none">4. edit</text>
+  </g>
+</svg>

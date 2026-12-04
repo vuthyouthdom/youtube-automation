@@ -1,0 +1,18 @@
+{
+  "scene_type": "paper_desk",
+  "style": "bar_multiplier",
+  "description": "Two horizontal comparison bars with direct value labels and a bold multiplier callout (e.g. 4x).",
+  "source_refs": [
+    "M_1IGXSQX_g/sheet_001"
+  ],
+  "layers": [
+    {"track": "V1", "role": "paper_desk_bg"},
+    {"track": "V2", "role": "comparison_bars", "position": [860, 540]},
+    {"track": "V4", "role": "multiplier_callout", "delay_s": 0.45}
+  ],
+  "sfx": [
+    {"file": "pop.wav", "offset_s": 0.45}
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

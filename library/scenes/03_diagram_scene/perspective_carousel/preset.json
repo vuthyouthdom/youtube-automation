@@ -1,0 +1,17 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "perspective_carousel",
+  "description": "Horizontal row of topic cards sliding along a step progress track (Trick 1 -> Trick 2 -> Trick 3).",
+  "source_refs": [
+    "BEOGncyhwNo/sheet_001"
+  ],
+  "layers": [
+    {"track": "V2", "role": "topic_cards_row", "position": [960, 480]},
+    {"track": "V3", "role": "progress_track", "position": [960, 740], "delay_s": 0.25}
+  ],
+  "sfx": [
+    {"file": "whoosh.wav", "offset_s": 0.0}
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

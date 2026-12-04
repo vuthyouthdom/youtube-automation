@@ -1,0 +1,13 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "drawn_cycle_loop",
+  "description": "4-node circular habit or dopamine loop with curved colored arrows showing self-reinforcing behavior (fyKwMeAQpnc).",
+  "source_refs": ["fyKwMeAQpnc/sheet_002"],
+  "layers": [
+    {"track": "V2", "role": "cycle_svg", "position": [960, 540], "motion": {"scale_drift": [98, 102]}},
+    {"track": "V4", "role": "cycle_header", "position": [960, 110], "delay_s": 0.2}
+  ],
+  "sfx": [{"file": "pop.wav", "offset_s": 0.0}],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

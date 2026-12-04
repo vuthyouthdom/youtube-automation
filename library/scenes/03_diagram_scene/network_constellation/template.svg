@@ -1,0 +1,17 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="290" y="65" width="380" height="360" rx="14" fill="{{ink}}" stroke="none"/>
+    <line x1="480" y1="245" x2="380" y2="165" stroke="{{muted}}" stroke-width="2"/>
+    <line x1="480" y1="245" x2="585" y2="175" stroke="{{muted}}" stroke-width="2"/>
+    <line x1="480" y1="245" x2="365" y2="305" stroke="{{muted}}" stroke-width="2"/>
+    <line x1="480" y1="245" x2="575" y2="320" stroke="{{muted}}" stroke-width="2"/>
+    <line x1="380" y1="165" x2="585" y2="175" stroke="{{purple}}" stroke-width="2"/>
+    <circle cx="480" cy="245" r="10" fill="{{glow}}" stroke="none"/>
+    <circle cx="380" cy="165" r="7" fill="{{bg}}" stroke="none"/>
+    <circle cx="585" cy="175" r="7" fill="{{bg}}" stroke="none"/>
+    <circle cx="365" cy="305" r="7" fill="{{bg}}" stroke="none"/>
+    <circle cx="575" cy="320" r="7" fill="{{bg}}" stroke="none"/>
+    <text x="480" y="475" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="24" fill="{{ink}}" stroke="none" text-anchor="middle">joins all maps into one web</text>
+  </g>
+</svg>

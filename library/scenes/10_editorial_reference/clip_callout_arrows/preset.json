@@ -1,0 +1,13 @@
+{
+  "scene_type": "editorial_reference",
+  "style": "clip_callout_arrows",
+  "description": "Live movie, talk-show, or interview clip overlaid with red dashed tracking lines, pointing arrows, target circles, or Red X markers (ZrNhJ5YtUdg + 0p_881Nwoo4).",
+  "source_refs": ["ZrNhJ5YtUdg/sheet_001", "0p_881Nwoo4/sheet_001"],
+  "layers": [
+    {"track": "V2", "role": "live_movie_clip", "position": [960, 540]},
+    {"track": "V4", "role": "dashed_callout_overlay", "position": [960, 540], "delay_s": 0.25}
+  ],
+  "sfx": [{"file": "pop.wav", "offset_s": 0.25}],
+  "easing": "cubic_ease_out",
+  "bridge": "vibration_flash_bridge"
+}

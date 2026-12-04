@@ -17,17 +17,17 @@ youtube-automation/
 │       ├── audio.md           # Phase 3: /audio (vo.txt + BRAND.md → edge-tts → transcribe + tighten)
 │       └── edit.md            # Phase 4: /edit (Batched 30–40s visuals + live FilmCraft timeline assembly)
 ├── docs/
-│   ├── editing-foundation.md  # Master 4-pillar glossary + 8-type × 32-style editing matrix
-│   ├── scene-architecture.md  # Quick-reference 8-type × 32-style architecture & positions (from tools/watch/)
+│   ├── editing-foundation.md  # Master 4-pillar glossary + 10-type × 68-style editing matrix
+│   ├── scene-architecture.md  # Quick-reference 10-type × 68-style architecture & positions (from tools/watch/)
 │   └── template/
 │       ├── ABOUT.md           # Reusable channel ABOUT template
 │       └── BRAND.md           # Reusable channel BRAND template (editing & visual guide)
-├── library/                   # Global Scene & Style Component Library (8 types × 32 styles + 26 SVG props)
+├── library/                   # Global Scene & Style Component Library (10 types × 68 styles + 26 SVG props)
 │   ├── catalog.json           # Machine-readable registry of all scene types, styles, and props
-│   ├── _catalog_sheet.png     # Visual contact sheet of all 29 style previews
+│   ├── _catalog_sheet.png     # Visual contact sheet of all style previews
 │   ├── themes/                # Palette tokens (stick_cream.json, stick_blue.json, dark_cutout.json)
 │   ├── props/                 # Theme-tokenized SVG props (rooms/, fitness_life/, mind_devices/, markup/)
-│   └── scenes/                # 01_stick_scene..08_red_x_slam/<style>/ (preset.json, template.svg, preview.png)
+│   └── scenes/                # 01_stick_scene..10_editorial_reference/<style>/ (preset.json, template.svg, preview.png)
 ├── channels/
 │   └── <channel-slug>/        # e.g., channel-1/
 │       ├── ABOUT.md           # Purpose, direction, vision, mission, format, voice, POV, competitors (/input + /script)
@@ -41,7 +41,7 @@ youtube-automation/
 │               ├── audio/      # Phase 3 audio outputs (voice.mp3, voice_tight.wav, words_tight.json, cuts.json)
 │               ├── visuals/    # Phase 4 batched visual assets + manifest.json
 │               └── edit/       # Phase 4 FilmCraft project
-├── assets/                    # Global shared media assets (bgm/, sfx/) fallback
+├── assets/                    # Global shared media assets (memes/, refs/, clips/, bgm/, sfx/) fallback
 └── tools/
     ├── yt.py                  # Unified YouTube CLI (outliers, search, suggest, transcript, comments, watch)
     ├── yt.db                  # Local SQLite cache (videos, transcripts, comments)

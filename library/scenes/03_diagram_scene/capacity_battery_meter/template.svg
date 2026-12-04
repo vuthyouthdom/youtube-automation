@@ -1,0 +1,21 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <text x="480" y="95" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="30" fill="{{ink}}" stroke="none" text-anchor="middle">central governor theory</text>
+    <rect x="130" y="235" width="670" height="145" rx="12" stroke-width="5" fill="{{bg}}"/>
+    <rect x="800" y="280" width="26" height="55" rx="4" stroke-width="4" fill="{{ink}}"/>
+    <rect x="150" y="255" width="52" height="105" rx="4" fill="{{accent}}" stroke-width="3"/>
+    <rect x="214" y="255" width="52" height="105" rx="4" fill="{{accent}}" stroke-width="3"/>
+    <rect x="278" y="255" width="52" height="105" rx="4" fill="{{accent}}" stroke-width="3"/>
+    <rect x="342" y="255" width="52" height="105" rx="4" fill="{{accent}}" stroke-width="3"/>
+    <rect x="406" y="255" width="52" height="105" rx="4" fill="{{muted}}" opacity="0.25" stroke-width="3"/>
+    <rect x="470" y="255" width="52" height="105" rx="4" fill="{{muted}}" opacity="0.25" stroke-width="3"/>
+    <rect x="534" y="255" width="52" height="105" rx="4" fill="{{muted}}" opacity="0.25" stroke-width="3"/>
+    <rect x="598" y="255" width="52" height="105" rx="4" fill="{{muted}}" opacity="0.25" stroke-width="3"/>
+    <rect x="662" y="255" width="52" height="105" rx="4" fill="{{muted}}" opacity="0.25" stroke-width="3"/>
+    <rect x="726" y="255" width="52" height="105" rx="4" fill="{{muted}}" opacity="0.25" stroke-width="3"/>
+    <polygon points="385,135 415,135 432,152 432,182 415,199 385,199 368,182 368,152" fill="{{accent}}" stroke-width="3"/>
+    <text x="400" y="175" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="18" fill="{{bg}}" stroke="none" text-anchor="middle">STOP</text>
+    <text x="595" y="425" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="24" fill="{{ink}}" stroke="none" text-anchor="middle">60% STILL UNUSED</text>
+  </g>
+</svg>

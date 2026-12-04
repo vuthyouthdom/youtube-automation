@@ -1,0 +1,13 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "drawn_pyramid_zones",
+  "description": "Hand-drawn 5-tier ascending effort or tolerance pyramid with color-coded zones and vertical arrow (fyKwMeAQpnc).",
+  "source_refs": ["fyKwMeAQpnc/sheet_002"],
+  "layers": [
+    {"track": "V2", "role": "pyramid_svg", "position": [960, 540], "motion": {"scale_drift": [98, 102]}},
+    {"track": "V4", "role": "zone_callout", "position": [960, 110], "delay_s": 0.35}
+  ],
+  "sfx": [{"file": "pop.wav", "offset_s": 0.0}],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

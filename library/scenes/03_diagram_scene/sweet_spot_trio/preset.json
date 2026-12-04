@@ -1,0 +1,19 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "sweet_spot_trio",
+  "description": "Two extreme warning cards on left and right, followed by a larger green hero card popping into the center.",
+  "source_refs": [
+    "fyKwMeAQpnc/sheet_015"
+  ],
+  "layers": [
+    {"track": "V2", "role": "extreme_left_card", "position": [440, 540]},
+    {"track": "V3", "role": "extreme_right_card", "position": [1480, 540], "delay_s": 0.25},
+    {"track": "V4", "role": "center_sweet_spot_card", "position": [960, 540], "delay_s": 0.6}
+  ],
+  "sfx": [
+    {"file": "pop.wav", "offset_s": 0.25},
+    {"file": "thud.wav", "offset_s": 0.6}
+  ],
+  "easing": "overshoot_pop",
+  "bridge": "directional_blur_pop"
+}

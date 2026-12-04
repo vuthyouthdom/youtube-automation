@@ -1,0 +1,13 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-12 560 270)">
+      <rect x="420" y="65" width="260" height="420" rx="28" stroke-width="5" fill="{{ink}}"/>
+      <rect x="438" y="95" width="224" height="360" rx="16" fill="{{purple}}" opacity="0.35" stroke="none"/>
+      <text x="550" y="185" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="52" fill="{{bg}}" stroke="none" text-anchor="middle">12:15</text>
+      <rect x="485" y="295" width="130" height="54" rx="12" fill="{{glow}}" stroke="{{bg}}" stroke-width="3"/>
+      <text x="550" y="330" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="24" fill="{{ink}}" stroke="none" text-anchor="middle">Snooze</text>
+    </g>
+    <path d="M 140 310 L 340 245 Q 375 235 395 255 Q 410 275 370 295 L 470 315 Q 505 325 495 348 Q 485 365 440 355 L 320 355 L 140 410 Z" fill="{{bg}}" stroke-width="5"/>
+  </g>
+</svg>

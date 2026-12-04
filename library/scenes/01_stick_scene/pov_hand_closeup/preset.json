@@ -1,0 +1,19 @@
+{
+  "scene_type": "stick_scene",
+  "style": "pov_hand_closeup",
+  "description": "First-person gloved hand interacting with a hero prop (phone Snooze, card terminal) before pulling back to room.",
+  "source_refs": [
+    "fyKwMeAQpnc/sheet_005",
+    "fyKwMeAQpnc/sheet_012"
+  ],
+  "layers": [
+    {"track": "V1", "role": "bg_surface"},
+    {"track": "V2", "role": "hero_prop_closeup", "position": [960, 540]},
+    {"track": "V3", "role": "pov_hand_action", "delay_s": 0.2}
+  ],
+  "sfx": [
+    {"file": "pop.wav", "offset_s": 0.2}
+  ],
+  "easing": "overshoot_pop",
+  "bridge": "directional_blur_pop"
+}

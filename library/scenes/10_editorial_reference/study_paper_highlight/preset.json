@@ -1,0 +1,13 @@
+{
+  "scene_type": "editorial_reference",
+  "style": "study_paper_highlight",
+  "description": "Blurred academic paper, article, or dashboard screenshot framed cleanly with a bright emerald or crimson highlighter strip across the key claim (fyKwMeAQpnc + ZrNhJ5YtUdg).",
+  "source_refs": ["fyKwMeAQpnc/sheet_001", "ZrNhJ5YtUdg/sheet_002"],
+  "layers": [
+    {"track": "V3", "role": "highlighted_capture", "position": [960, 500], "motion": {"scale_drift": [100, 105]}},
+    {"track": "V4", "role": "highlighter_badge", "position": [960, 500], "delay_s": 0.2}
+  ],
+  "sfx": [{"file": "pop.wav", "offset_s": 0.2}],
+  "easing": "cubic_ease_out",
+  "bridge": "blur_to_crisp_pop"
+}

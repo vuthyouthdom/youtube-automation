@@ -1,0 +1,13 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <text x="480" y="55" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="22" fill="{{ink}}" stroke="none" text-anchor="middle">Game plan unlocked</text>
+    <rect x="290" y="68" width="380" height="10" rx="5" fill="{{purple}}" stroke="none"/>
+    <rect x="250" y="105" width="460" height="175" rx="6" stroke-width="4" fill="{{glow}}" opacity="0.22"/>
+    <circle cx="430" cy="235" r="24" stroke="{{accent}}" stroke-width="5"/>
+    <circle cx="530" cy="235" r="24" stroke="{{accent}}" stroke-width="5"/>
+    <text x="480" y="175" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="22" fill="{{ink}}" stroke="none" text-anchor="middle">ZOOMED DETAIL</text>
+    <rect x="330" y="305" width="300" height="205" rx="6" stroke-width="4" fill="{{bg}}"/>
+    <text x="480" y="415" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="22" fill="{{muted}}" stroke="none" text-anchor="middle">FULL BOARD</text>
+  </g>
+</svg>

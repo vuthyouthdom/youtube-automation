@@ -1,0 +1,18 @@
+{
+  "scene_type": "inset_reaction",
+  "style": "live_video_markup",
+  "description": "Dashed spotlight circles, posture lines, and red arrows drawn directly over a live video or interview clip.",
+  "source_refs": [
+    "ZrNhJ5YtUdg/sheet_005"
+  ],
+  "layers": [
+    {"track": "V1", "role": "live_video_clip"},
+    {"track": "V4", "role": "dashed_spotlight_circle", "delay_s": 0.25},
+    {"track": "V5", "role": "posture_line_and_arrow", "delay_s": 0.5}
+  ],
+  "sfx": [
+    {"file": "pop.wav", "offset_s": 0.25}
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

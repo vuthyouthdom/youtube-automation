@@ -1,0 +1,18 @@
+{
+  "scene_type": "paper_desk",
+  "style": "index_card_hero",
+  "description": "Ruled index card on warm paper desk with a red angled stamp tag and bold central headline.",
+  "source_refs": [
+    "M_1IGXSQX_g/sheet_002"
+  ],
+  "layers": [
+    {"track": "V1", "role": "paper_desk_bg"},
+    {"track": "V2", "role": "ruled_index_card", "position": [960, 540]},
+    {"track": "V4", "role": "stamp_badge", "delay_s": 0.3}
+  ],
+  "sfx": [
+    {"file": "thud.wav", "offset_s": 0.3}
+  ],
+  "easing": "overshoot_pop",
+  "bridge": "blur_to_crisp_pop"
+}

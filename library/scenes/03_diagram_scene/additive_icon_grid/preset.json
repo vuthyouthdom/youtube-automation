@@ -1,0 +1,20 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "additive_icon_grid",
+  "description": "2x3 or 2x5 grid of small hand-drawn icons with short captions underneath, popping in sequentially.",
+  "source_refs": [
+    "fyKwMeAQpnc/sheet_005",
+    "fyKwMeAQpnc/sheet_010"
+  ],
+  "layers": [
+    {"track": "V1", "role": "paper_canvas"},
+    {"track": "V2", "role": "icon_row_1", "delay_s": 0.0},
+    {"track": "V3", "role": "icon_row_2", "delay_s": 0.5}
+  ],
+  "sfx": [
+    {"file": "pop.wav", "offset_s": 0.0},
+    {"file": "pop.wav", "offset_s": 0.5}
+  ],
+  "easing": "overshoot_pop",
+  "bridge": "directional_blur_pop"
+}

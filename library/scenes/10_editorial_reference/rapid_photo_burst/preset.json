@@ -1,0 +1,15 @@
+{
+  "scene_type": "editorial_reference",
+  "style": "rapid_photo_burst",
+  "description": "2 to 3 real reference images or movie stills rapid-cutting every 0.45-0.85s over cream or dark mood with clean audio pops (2sHqutl8Pmk + ZrNhJ5YtUdg).",
+  "source_refs": ["2sHqutl8Pmk/sheet_002", "ZrNhJ5YtUdg/sheet_002"],
+  "layers": [
+    {"track": "V3", "role": "burst_shot_1", "position": [960, 490]},
+    {"track": "V3", "role": "burst_shot_2", "position": [960, 490], "delay_s": 0.55},
+    {"track": "V3", "role": "burst_shot_3", "position": [960, 490], "delay_s": 1.1},
+    {"track": "V4", "role": "bottom_takeaway", "position": [960, 965]}
+  ],
+  "sfx": [{"file": "pop.wav", "offset_s": 0.0}, {"file": "pop.wav", "offset_s": 0.55}, {"file": "pop.wav", "offset_s": 1.1}],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

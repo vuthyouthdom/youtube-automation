@@ -1,0 +1,17 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "podium_ranking",
+  "description": "Three tiered pedestals (tallest center, shorter sides) with avatar or item cards on top.",
+  "source_refs": [
+    "BEOGncyhwNo/sheet_001"
+  ],
+  "layers": [
+    {"track": "V2", "role": "pedestals", "position": [960, 620]},
+    {"track": "V3", "role": "top_cards", "delay_s": 0.35}
+  ],
+  "sfx": [
+    {"file": "pop.wav", "offset_s": 0.35}
+  ],
+  "easing": "overshoot_pop",
+  "bridge": "directional_blur_pop"
+}

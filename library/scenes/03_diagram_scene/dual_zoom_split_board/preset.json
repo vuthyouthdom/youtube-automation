@@ -1,0 +1,19 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "dual_zoom_split_board",
+  "description": "Full overview board at bottom paired with a zoomed-in detail crop stacked above it, plus red target circles and top progress bar.",
+  "source_refs": [
+    "0p_881Nwoo4/sheet_003"
+  ],
+  "layers": [
+    {"track": "V1", "role": "dark_canvas"},
+    {"track": "V2", "role": "overview_board_bottom", "position": [960, 760]},
+    {"track": "V3", "role": "zoomed_detail_top", "position": [960, 340], "delay_s": 0.25},
+    {"track": "V4", "role": "progress_bar_and_targets", "delay_s": 0.45}
+  ],
+  "sfx": [
+    {"file": "pop.wav", "offset_s": 0.25}
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

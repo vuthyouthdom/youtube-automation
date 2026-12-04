@@ -1,0 +1,18 @@
+{
+  "scene_type": "chapter_card",
+  "style": "lock_reveal_card",
+  "description": "Bold chapter number on left with blurred title on right; padlock unlocks/pops off as title unblurs crisp.",
+  "source_refs": [
+    "fyKwMeAQpnc/sheet_012"
+  ],
+  "layers": [
+    {"track": "V1", "role": "clean_canvas"},
+    {"track": "V2", "role": "chapter_num_and_blurred_title", "position": [960, 540]},
+    {"track": "V3", "role": "padlock_unlock_reveal", "delay_s": 0.3}
+  ],
+  "sfx": [
+    {"file": "pop.wav", "offset_s": 0.3}
+  ],
+  "easing": "overshoot_pop",
+  "bridge": "blur_to_crisp_pop"
+}

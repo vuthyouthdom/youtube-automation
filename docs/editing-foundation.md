@@ -1,6 +1,6 @@
 # Faceless YouTube Editing Foundation (`docs/editing-foundation.md`)
 
-> Clean reference foundation synthesized from **9 studied YouTube videos** (`MGXwxwYMgfU`, `bB6sNC0-e1k`, `KyxYdicOzTg`, `ex1YT5C5Fvw`, `hCSHuvDejGA`, `Qg1nFGl-YZc`, `8atK0pF4oJY`, `BEOGncyhwNo`, `ciAywjey0cY`), `r/NewTubers` faceless editing consensus, GitHub component-registry patterns (`snapcn`, `remotion-scenes`, `rough-notation`), and verified FilmCraft MCP capabilities.
+> Clean reference foundation synthesized from **14+ studied YouTube videos** (`MGXwxwYMgfU`, `bB6sNC0-e1k`, `KyxYdicOzTg`, `ex1YT5C5Fvw`, `hCSHuvDejGA`, `Qg1nFGl-YZc`, `8atK0pF4oJY`, `BEOGncyhwNo`, `M_1IGXSQX_g`, `Fdc1E0VjbZc`, `2sHqutl8Pmk`, `fyKwMeAQpnc`, `0p_881Nwoo4`, `ZrNhJ5YtUdg`, `ciAywjey0cY`), `r/NewTubers` faceless editing consensus, GitHub component-registry patterns, and verified FilmCraft MCP capabilities.
 
 ---
 
@@ -59,9 +59,9 @@
 
 ---
 
-## 3. Complete 8 Scene Types × 32 Styles Matrix (Across All 4 Pillars)
+## 3. Complete 10 Scene Types × 68 Styles Matrix (Across All 4 Pillars)
 
-> Browse visual previews in `library/_catalog_sheet.png` or run `.venv/bin/python tools/visuals/library_tool.py list`.
+> Browse visual previews in `library/_catalog_sheet.png`, run `.venv/bin/python tools/visuals/library_tool.py list`, or see [`docs/scene-architecture.md`](scene-architecture.md) for the complete 10-type × 68-style directory.
 
 ### 1. `stick_scene` — Full-Stage Character + Environment / Metaphor
 *Replaces static expression-only poses. Hold steady per beat (`1.5–4s`, zero `0.35s` boil/blink jitter).*
@@ -136,3 +136,10 @@
 | **`slam_over_scene`** | `V2/V3` rejected subject (`0.0s`) → `V5` giant `#EF4444` X directly over it (`+0.4s`) | `cubic_ease_out` (`84 → 104`, `0.12s`) + optional `camera_shake` (`0.15s`) | Hand-drawn `#EF4444` X (`red_x`) centered on subject | `1.2–2.5s`; `thud.wav` at `+0.4s` + **BGM mute** |
 | **`strikethrough_text`** | `V4` belief phrase (`[960,540]`) → `V5` horizontal red marker slash (`+0.35s`) | Fast `directional_blur` wipe or `cubic_ease_out` pop | `#EF4444` 10px tilted stroke across phrase | `1.5–2.5s`; `thud.wav` at `+0.35s` |
 | **`thought_bubble_crossed`** | `V1` → `V2` char + thought cloud w/ rejected icon → `V5` X inside bubble (`+0.45s`) | `cubic_ease_out` pop (`84 → 100`) on bubble X | `#EF4444` X sized strictly inside thought cloud | `2.0–3.5s`; `thud.wav` at `+0.45s` |
+
+### 9. `paper_desk` — Tactile Paper Desk, Taped Cards & Progress Boards (`M_1IGXSQX_g`)
+`quadrant_progress_board`, `index_card_hero`, `bar_multiplier`, `range_spectrum`, `taped_cards_compare`, `filmstrip_waveform` (plus `render_shot.py` support).
+
+### 10. `editorial_reference` & Expanded Variants (`2sHqutl8Pmk`, `fyKwMeAQpnc`, `0p_881Nwoo4`, `ZrNhJ5YtUdg`)
+- **`editorial_reference`**: `split_card_reference`, `rapid_photo_burst`, `clip_callout_arrows`, `study_paper_highlight`.
+- **Additional new styles**: `pov_hand_closeup` (`stick_scene`); `additive_icon_grid`, `annotated_board_walkthrough`, `area_highlight_curve`, `capacity_battery_meter`, `conspiracy_board`, `drawn_calendar_grid`, `drawn_cycle_loop`, `drawn_pyramid_zones`, `dual_zoom_split_board`, `glitch_chart_reveal`, `icon_counter_compare`, `network_constellation`, `perspective_carousel`, `podium_ranking`, `study_bar_chart`, `sweet_spot_trio` (`diagram_scene`); `editorial_split_card`, `gaze_cone_markup`, `headline_stack_blur`, `layered_cutout_stage`, `live_video_markup`, `trio_cutout_eye_bar` (`inset_reaction`); `dark_caption_meme` (`meme_cutaway`); `kinetic_color_block` (`text_punch`); `lock_reveal_card` (`chapter_card`).

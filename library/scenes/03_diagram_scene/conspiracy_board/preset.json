@@ -1,0 +1,19 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "conspiracy_board",
+  "description": "Corkboard with pinned photo/polaroid cards connected by red pushpins and red string lines.",
+  "source_refs": [
+    "BEOGncyhwNo/sheet_001"
+  ],
+  "layers": [
+    {"track": "V1", "role": "corkboard_bg"},
+    {"track": "V2", "role": "pinned_cards", "position": [960, 540]},
+    {"track": "V3", "role": "red_strings", "delay_s": 0.35}
+  ],
+  "sfx": [
+    {"file": "whoosh.wav", "offset_s": 0.0},
+    {"file": "pop.wav", "offset_s": 0.35}
+  ],
+  "easing": "overshoot_pop",
+  "bridge": "directional_blur_pop"
+}

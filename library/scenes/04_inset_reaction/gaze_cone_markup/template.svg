@@ -1,0 +1,11 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="60" y="45" width="840" height="450" rx="12" stroke-width="3" fill="{{muted}}" opacity="0.18"/>
+    <circle cx="670" cy="215" r="45" stroke-width="4" fill="{{bg}}"/>
+    <line x1="615" y1="205" x2="355" y2="125" stroke="{{accent}}" stroke-width="6" stroke-dasharray="16 10"/>
+    <line x1="615" y1="230" x2="355" y2="305" stroke="{{accent}}" stroke-width="6" stroke-dasharray="16 10"/>
+    <path d="M 355 375 L 440 355 L 420 342 M 440 355 L 425 372" stroke="{{accent}}" stroke-width="5"/>
+    <text x="245" y="385" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="22" fill="{{ink}}" stroke="none" text-anchor="middle">Body Cue</text>
+  </g>
+</svg>

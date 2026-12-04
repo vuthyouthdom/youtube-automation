@@ -1,0 +1,8 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="960" height="540" fill="#FAF9F0"/>
+  <rect x="135" y="74" width="380" height="250" rx="18" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="4"/>
+  <rect x="290" y="124" width="380" height="250" rx="18" fill="#64748B" stroke="#FFFFFF" stroke-width="4"/>
+  <rect x="445" y="174" width="380" height="250" rx="18" fill="#1E293B" stroke="#FFFFFF" stroke-width="4"/>
+  <text x="635" y="305" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" text-anchor="middle">SHOT 1 -> SHOT 2 -> SHOT 3</text>
+  <text x="480" y="478" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#111111" text-anchor="middle">3x Rapid Cut Burst (0.55s each)</text>
+</svg>

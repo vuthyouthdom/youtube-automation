@@ -1,0 +1,10 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="60" y="45" width="840" height="450" rx="12" stroke-width="3" fill="{{muted}}" opacity="0.18"/>
+    <circle cx="290" cy="285" r="145" stroke="{{glow}}" stroke-width="5" stroke-dasharray="14 10"/>
+    <line x1="600" y1="360" x2="770" y2="210" stroke="{{accent}}" stroke-width="6" stroke-dasharray="14 10"/>
+    <path d="M 520 440 L 420 440 L 442 424 M 420 440 L 442 456" stroke="{{accent}}" stroke-width="6"/>
+    <text x="480" y="95" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="22" fill="{{ink}}" stroke="none" text-anchor="middle">[LIVE VIDEO + VECTOR MARKUP OVERLAY]</text>
+  </g>
+</svg>

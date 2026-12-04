@@ -1,0 +1,18 @@
+{
+  "scene_type": "paper_desk",
+  "style": "range_spectrum",
+  "description": "Horizontal range/spectrum axis with min/max endpoints, a tilted highlight tag, and handwritten annotation.",
+  "source_refs": [
+    "M_1IGXSQX_g/sheet_001"
+  ],
+  "layers": [
+    {"track": "V1", "role": "paper_desk_bg"},
+    {"track": "V2", "role": "spectrum_axis", "position": [960, 580]},
+    {"track": "V4", "role": "midpoint_tag", "delay_s": 0.4}
+  ],
+  "sfx": [
+    {"file": "pop.wav", "offset_s": 0.4}
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

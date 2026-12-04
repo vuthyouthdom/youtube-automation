@@ -1,0 +1,19 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "capacity_battery_meter",
+  "description": "Segmented battery or capacity bar with a STOP threshold marker and unused-capacity callout.",
+  "source_refs": [
+    "fyKwMeAQpnc/sheet_007"
+  ],
+  "layers": [
+    {"track": "V1", "role": "clean_canvas"},
+    {"track": "V2", "role": "segmented_battery_bar", "position": [960, 560]},
+    {"track": "V3", "role": "stop_threshold_badge", "delay_s": 0.35},
+    {"track": "V4", "role": "unused_capacity_label", "delay_s": 0.65}
+  ],
+  "sfx": [
+    {"file": "thud.wav", "offset_s": 0.35}
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

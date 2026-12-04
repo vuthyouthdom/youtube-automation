@@ -7,10 +7,10 @@ description: Batched visual collection + live FilmCraft timeline assembly (30–
 > **Scope**: Combine visual collection/generation and timeline assembly into one **batch-by-batch loop (~30–40s per batch)** using **FilmCraft** (`filmcraft` MCP in live bridge mode) so every batch can be scrubbed and corrected live before moving to the next.
 
 ```
-[1. Select Channel & Video] ──► [2. Full manifest.json (~30–40s batches)] ──► [3. Init FilmCraft + VO + BGM]
-                                                                                          │
-                                                                                          ▼
-[5. Final Polish & Sheet = Edited] ◄── (All Batches Done) ── [4. Batch Loop: Collect Visuals → Assemble → Live Review/Fix]
+[1. Select Channel & Video] ──► [2. manifest.json] ──► [2.5 Propose Visual/Meme Shopping List (User Gate)]
+                                                                       │
+                                                                       ▼
+[5. Final Polish & Sheet] ◄── [4. Batch Loop (~30–40s): Assemble → Live Review] ◄── [3. Init FilmCraft + VO]
 ```
 
 ---
@@ -36,15 +36,33 @@ description: Batched visual collection + live FilmCraft timeline assembly (30–
      --script ../script.md --words ../audio/words_tight.json --out manifest.json --batch-seconds 35
    ```
 2. Route every scene's `source_type` in `manifest.json` using the **8 Full-Stage Scene Types** (`docs/scene-architecture.md`) and this source priority tree:
-   1. **`asset`**: Exact character asset or reaction meme MP4 already exists in `channels/<slug>/assets/` (priority) or global `assets/` (fallback). Used for `meme_cutaway` (`60–65%` centered) and `inset_reaction` (`30–40%` tucked near gesture).
-   2. **`scene_svg`**: Check `library/catalog.json` (`library_tool.py list/search`) and compose from `library/scenes/<type>/<style>/` + `library/props/` (`library_tool.py compose` or `render_scene.py --theme <theme>`) into `1920x1080` transparent PNGs. **Always inspect rendered scene PNGs via `read_file` before placing.**
-   3. **`programmatic`**: Handwritten/clean `text_punch`, `additive_text`, `stat_counter`, `book_cover`, `red_x`, or `split_arrow` → render via `tools/visuals/render_shot.py` in `BRAND.md` hex colors (`1920x1080`). *(Never use AI image gen for text/numbers.)*
-   4. **`screenshot`**: Real webpage, article, tweet, or app UI → capture `1920x1080` via `tools/visuals/snap.py` (Playwright default) or `browser` subagent.
-   5. **`archival`**: Real history, people, maps, or vintage footage → fetch via `tools/visuals/archival.py` (Wikimedia Commons / NASA; skip CC-NC) and log attribution in `visuals/credits.md`.
-   6. **`ai_image`**: Custom 2D illustration/scene → generate `16:9` via `image-generator` subagent using `BRAND.md` Style DNA. **Skip `ai_image` if `BRAND.md` bans AI illustrations** — route to `scene_svg`, `programmatic`, or `asset` instead.
-   7. **`motion_card`**: Pure kinetic text/callout scene (`text_punch` centered at `[960, 540]`).
+   1. **`asset`**: Exact meme/photo/clip already exists in global `assets/memes/`, `assets/refs/`, or `assets/clips/` (check channel `assets/` first for SFX/BGM).
+   2. **`scene_svg` / `drawn_graph`**: Check `library/catalog.json` (`library_tool.py list/search`) or render parametric diagrams (`split_card`, `drawn_pyramid`, `drawn_cycle`, `drawn_calendar`, `study_bar_chart`, `clip_overlay`) via `tools/visuals/render_shot.py`. **Always inspect rendered PNGs via `read_file` before placing.**
+   3. **`programmatic` / `align_text`**: Clean `text_punch`, `additive_text`, `stat_counter`, `book_cover`, `red_x`, or audio-locked word builds via `tools/visuals/align_text.py --words ../audio/words_tight.json`. *(Never use AI image gen for text/numbers.)*
+   4. **`screenshot` / `capture_ui`**: Real webpage, study, article, or dashboard → `tools/visuals/capture_ui.py --highlight "<phrase>" --blur-surround` (or `snap.py` / `browser` subagent) saved into global `assets/refs/`.
+   5. **`archival` / `stock_burst`**: Real history, athletes, places, or 2–3 fast-pace photo bursts → `tools/visuals/stock_media.py` (Openverse + Wikimedia) or `archival.py`, saved into global `assets/refs/`.
+   6. **`movie_clip` / `clip_cut`**: Short 1–8s fair-use movie/talk-show/interview cut → `tools/visuals/clip_cut.py` (`yt-dlp --download-sections` + black-bar crop) into global `assets/clips/`, paired with `clip_overlay` dashed callouts where helpful.
+   7. **`motion_card`**: Pure kinetic text/callout scene (`text_punch` / `align_text`).
    8. **`manual`**: Proprietary screen recording or custom footage only the user has.
 3. If `GOOGLE_SHEET_ID` is set in `.env`, update Master Google Sheet `Status` → **`Editing`** (if not already `Editing`).
+
+---
+
+## Step 2.5: Visual / Meme Shopping List (`visuals/asset_brief.md` — Mandatory Gate Before Editing)
+> **Purpose**: Propose exact meme, Wojak/Pepe, reaction GIF/clip, or image slots upfront so the user can manually curate the best visual jokes before timeline editing begins.
+
+1. **Auto-Match Existing Library First**: Recursively scan global `assets/memes/` and map already-available memes/Wojaks/clips to scenes in `manifest.json`.
+2. **Generate `visuals/asset_brief.md`**: List every scene across the video grouped by batch (`start_s → end_s`, spoken line, recommended composition: `meme_card`, `meme_full`, `text_punch`, `book_cover`), flagging:
+   - **`[MATCHED]`**: Existing asset filename in `assets/memes/` + whether it fits cleanly or could be upgraded.
+   - **`[NEEDED]`**: Missing manual meme/Wojak/Pepe slots, with **2–3 exact search keywords/vibes** (e.g., `"Doomer Wojak staring ceiling 1am"`, `"Patrick Bateman nodding meme"`, `"SpongeBob panicking"`) and global destination path `assets/memes/<descriptive_name>.<ext>`.
+3. **Parallel Multi-Agent Browser Sourcing (`Propose -> Parallel Fan-Out -> You Pick`)**:
+   - **Never hunt multiple slots sequentially in a single browser tab** — split `[NEEDED]` slots across **parallel `browser` subagents (`Model: "flash"`, 1 subagent per slot)** so each agent finishes in 1–2 minutes.
+   - Each slot agent pulls from **zero-login sources first** (keep Pinterest strictly optional):
+     1. **Wikimedia Commons / Wikipedia** (`tools/visuals/archival.py`) & **Pexels / Unsplash** for real scene photos, objects, locations, and historical art/portraits.
+     2. **Tenor / GIPHY / Imgflip / Know Your Meme** for reaction memes, GIFs/MP4s (return direct `https://media.tenor.com/.../*.mp4` CDN URLs after visual check so parent downloads via `curl`), and Wojaks/Pepes.
+     3. **Pinterest** *(optional fallback only)* when a specific mood/Wojak isn't found on open sources (pause if login prompts; never bypass).
+   - Stage downloaded candidates into `visuals/_candidates/`, generate/inspect a visual contact sheet (`read_file`), and let the user pick winners or skip slots (auto-filled from `assets/memes/` or `text_punch`).
+   - Save approved assets **only into global folders** (`assets/memes/`, `assets/refs/`, `assets/clips/`) — never `channels/<slug>/assets/memes/` — before running Step 3 / Step 4.
 
 ---
 

@@ -1,0 +1,21 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "annotated_board_walkthrough",
+  "description": "Centered game, map, or grid board on a dark canvas with live red arrows, zone highlights, target circles, and margin callouts.",
+  "source_refs": [
+    "0p_881Nwoo4/sheet_001",
+    "0p_881Nwoo4/sheet_005",
+    "0p_881Nwoo4/sheet_010"
+  ],
+  "layers": [
+    {"track": "V1", "role": "dark_canvas"},
+    {"track": "V2", "role": "board_or_grid", "position": [860, 540]},
+    {"track": "V4", "role": "vector_arrows_and_highlights", "delay_s": 0.25},
+    {"track": "V5", "role": "margin_callout_text", "position": [1540, 540], "delay_s": 0.45}
+  ],
+  "sfx": [
+    {"file": "pop.wav", "offset_s": 0.25}
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

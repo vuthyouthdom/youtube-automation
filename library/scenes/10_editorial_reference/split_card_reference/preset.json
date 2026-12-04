@@ -1,0 +1,14 @@
+{
+  "scene_type": "editorial_reference",
+  "style": "split_card_reference",
+  "description": "50/50 editorial split pairing a rounded real photo, archival portrait, or book cover with bold stacked sans copy on Cream, Navy, or Dark mood (2sHqutl8Pmk).",
+  "source_refs": ["2sHqutl8Pmk/sheet_001", "2sHqutl8Pmk/sheet_002"],
+  "layers": [
+    {"track": "V1", "role": "mood_canvas", "position": [960, 540]},
+    {"track": "V3", "role": "rounded_ref_card", "position": [540, 540], "motion": {"scale_drift": [100, 105]}},
+    {"track": "V4", "role": "stacked_copy", "position": [1320, 540], "delay_s": 0.12}
+  ],
+  "sfx": [{"file": "whoosh.wav", "offset_s": 0.0}],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

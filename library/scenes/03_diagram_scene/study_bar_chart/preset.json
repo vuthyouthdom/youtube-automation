@@ -1,0 +1,12 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "study_bar_chart",
+  "description": "Clean empirical horizontal bar chart where top insight rows highlight in crimson (ZrNhJ5YtUdg study chart).",
+  "source_refs": ["ZrNhJ5YtUdg/sheet_001"],
+  "layers": [
+    {"track": "V2", "role": "chart_card", "position": [960, 540], "motion": {"scale_drift": [100, 104]}}
+  ],
+  "sfx": [{"file": "pop.wav", "offset_s": 0.0}],
+  "easing": "cubic_ease_out",
+  "bridge": "blur_to_crisp_pop"
+}

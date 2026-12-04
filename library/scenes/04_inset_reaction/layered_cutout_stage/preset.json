@@ -1,0 +1,20 @@
+{
+  "scene_type": "inset_reaction",
+  "style": "layered_cutout_stage",
+  "description": "2.5D archival room or painting backdrop where multiple foreground character cutouts pop in sequentially.",
+  "source_refs": [
+    "ZrNhJ5YtUdg/sheet_015"
+  ],
+  "layers": [
+    {"track": "V1", "role": "archival_room_backdrop"},
+    {"track": "V2", "role": "hero_cutout_center", "position": [960, 600]},
+    {"track": "V3", "role": "secondary_cutout_right", "position": [1320, 620], "delay_s": 0.4},
+    {"track": "V4", "role": "tertiary_cutout_left", "position": [560, 620], "delay_s": 0.8}
+  ],
+  "sfx": [
+    {"file": "pop.wav", "offset_s": 0.4},
+    {"file": "pop.wav", "offset_s": 0.8}
+  ],
+  "easing": "overshoot_pop",
+  "bridge": "blur_to_crisp_pop"
+}

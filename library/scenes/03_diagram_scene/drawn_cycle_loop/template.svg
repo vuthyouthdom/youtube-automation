@@ -1,0 +1,24 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-weight="700">
+    <text x="480" y="76" font-size="32" fill="{{ink}}" text-anchor="middle" text-decoration="underline">THE DOPAMINE TRAP LOOP</text>
+    <!-- Curved Arrows -->
+    <g fill="none" stroke="{{accent}}" stroke-width="5" stroke-linecap="round">
+      <path d="M625 148 Q708 175 732 242"/>
+      <polyline points="715,233 734,246 743,225"/>
+      <path d="M728 332 Q695 402 608 426"/>
+      <polyline points="622,409 604,427 628,436"/>
+      <path d="M352 426 Q268 402 238 332"/>
+      <polyline points="228,352 236,328 256,343"/>
+      <path d="M238 242 Q265 175 340 148"/>
+      <polyline points="324,137 344,147 329,164"/>
+    </g>
+    <!-- 4 Nodes -->
+    <g text-anchor="middle" font-size="22" fill="{{ink}}">
+      <text x="480" y="148">Watch someone else's</text><text x="480" y="176">Year Five highlight</text>
+      <text x="740" y="282">Brain gets a</text><text x="740" y="310">free reward hit</text>
+      <text x="480" y="424">Feel tired + avoid</text><text x="480" y="452">starting Day One</text>
+      <text x="220" y="282">Open the feed</text><text x="220" y="310">again at 1 AM</text>
+    </g>
+  </g>
+</svg>

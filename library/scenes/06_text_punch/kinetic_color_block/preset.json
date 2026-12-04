@@ -1,0 +1,20 @@
+{
+  "scene_type": "text_punch",
+  "style": "kinetic_color_block",
+  "description": "Alternating solid editorial color canvas (charcoal, navy, burgundy, cream) with bold sans-serif punch text and micro-word scatter.",
+  "source_refs": [
+    "2sHqutl8Pmk/sheet_001",
+    "2sHqutl8Pmk/sheet_005",
+    "2sHqutl8Pmk/sheet_010"
+  ],
+  "layers": [
+    {"track": "V1", "role": "solid_editorial_canvas"},
+    {"track": "V3", "role": "micro_lead_words", "delay_s": 0.0},
+    {"track": "V4", "role": "hero_punch_word", "position": [960, 540], "delay_s": 0.25}
+  ],
+  "sfx": [
+    {"file": "thud.wav", "offset_s": 0.25}
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "vibration_flash_bridge"
+}

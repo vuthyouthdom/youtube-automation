@@ -1,0 +1,10 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="960" height="540" fill="#18181B"/>
+  <circle cx="480" cy="255" r="95" fill="none" stroke="#52525B" stroke-width="3"/>
+  <text x="480" y="262" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#A1A1AA" text-anchor="middle">MOVIE / INTERVIEW CLIP</text>
+  <!-- Red dashed tracking lines + bold arrow -->
+  <line x1="210" y1="150" x2="365" y2="215" stroke="#EF4444" stroke-width="7" stroke-dasharray="14 10"/>
+  <line x1="210" y1="215" x2="360" y2="255" stroke="#EF4444" stroke-width="7" stroke-dasharray="14 10"/>
+  <path d="M760 390 L605 320" stroke="#EF4444" stroke-width="9" stroke-linecap="round"/>
+  <polyline points="634,306 598,316 616,348" fill="none" stroke="#EF4444" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

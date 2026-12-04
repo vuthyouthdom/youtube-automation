@@ -1,0 +1,22 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="140" y="95" width="90" height="70" rx="8" stroke-width="4" fill="{{glow}}" opacity="0.35"/>
+    <text x="185" y="195" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="18" fill="{{ink}}" stroke="none" text-anchor="middle">item 1</text>
+
+    <circle cx="480" cy="130" r="36" stroke-width="4" fill="{{purple}}" opacity="0.25"/>
+    <text x="480" y="195" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="18" fill="{{ink}}" stroke="none" text-anchor="middle">item 2</text>
+
+    <polygon points="775,92 815,165 735,165" stroke-width="4" fill="{{accent}}" opacity="0.25"/>
+    <text x="775" y="195" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="18" fill="{{ink}}" stroke="none" text-anchor="middle">item 3</text>
+
+    <rect x="140" y="295" width="90" height="70" rx="8" stroke-width="4" fill="{{purple}}" opacity="0.25"/>
+    <text x="185" y="395" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="18" fill="{{ink}}" stroke="none" text-anchor="middle">item 4</text>
+
+    <circle cx="480" cy="330" r="36" stroke-width="4" fill="{{glow}}" opacity="0.35"/>
+    <text x="480" y="395" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="18" fill="{{ink}}" stroke="none" text-anchor="middle">item 5</text>
+
+    <rect x="730" y="295" width="90" height="70" rx="8" stroke-width="4" fill="{{accent}}" opacity="0.25"/>
+    <text x="775" y="395" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="18" fill="{{ink}}" stroke="none" text-anchor="middle">item 6</text>
+  </g>
+</svg>

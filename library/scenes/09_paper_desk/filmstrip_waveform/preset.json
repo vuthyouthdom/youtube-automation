@@ -1,0 +1,18 @@
+{
+  "scene_type": "paper_desk",
+  "style": "filmstrip_waveform",
+  "description": "Numbered sequence filmstrip slots stacked above an audio waveform strip to show editing/assembly.",
+  "source_refs": [
+    "M_1IGXSQX_g/sheet_004"
+  ],
+  "layers": [
+    {"track": "V1", "role": "paper_desk_bg"},
+    {"track": "V2", "role": "filmstrip_track", "position": [960, 440]},
+    {"track": "V3", "role": "waveform_track", "position": [960, 680], "delay_s": 0.35}
+  ],
+  "sfx": [
+    {"file": "pop.wav", "offset_s": 0.35}
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

@@ -1,0 +1,10 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="960" height="540" fill="#232D47"/>
+  <rect x="70" y="95" width="440" height="350" rx="22" fill="#334155" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+  <text x="290" y="276" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#94A3B8" text-anchor="middle">REAL PHOTO / BOOK / STUDY</text>
+  <g font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF">
+    <text x="560" y="232">Your brain wires</text>
+    <text x="560" y="278" fill="#E6B84C">every repeated</text>
+    <text x="560" y="324">shortcut in bed.</text>
+  </g>
+</svg>

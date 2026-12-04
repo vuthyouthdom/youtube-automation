@@ -1,0 +1,10 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <text x="200" y="305" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="115" fill="{{glow}}" stroke="{{ink}}" stroke-width="3" text-anchor="middle">4</text>
+    <text x="580" y="285" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="40" fill="{{muted}}" stroke="none" text-anchor="middle">Dual-Process Theory</text>
+    <path d="M 465 255 L 465 232 A 22 22 0 0 1 509 232 L 509 255" stroke-width="5"/>
+    <rect x="453" y="255" width="68" height="54" rx="8" stroke-width="4" fill="{{glow}}"/>
+    <circle cx="487" cy="282" r="6" fill="{{ink}}" stroke="none"/>
+  </g>
+</svg>

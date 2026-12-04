@@ -1,0 +1,19 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "icon_counter_compare",
+  "description": "Row-by-row quantity comparison using custom numbered silhouette icons (e.g. MEN: 1-2 vs WOMEN: 1-2-3).",
+  "source_refs": [
+    "ZrNhJ5YtUdg/sheet_001"
+  ],
+  "layers": [
+    {"track": "V1", "role": "solid_dark_canvas"},
+    {"track": "V2", "role": "row_a_icons", "position": [960, 400]},
+    {"track": "V3", "role": "row_b_icons", "position": [960, 660], "delay_s": 0.4}
+  ],
+  "sfx": [
+    {"file": "pop.wav", "offset_s": 0.0},
+    {"file": "pop.wav", "offset_s": 0.4}
+  ],
+  "easing": "overshoot_pop",
+  "bridge": "directional_blur_pop"
+}

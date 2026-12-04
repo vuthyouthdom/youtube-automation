@@ -1,0 +1,28 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="170" y="55" width="620" height="430" rx="10" stroke-width="4" fill="{{glow}}" opacity="0.22"/>
+    <g transform="rotate(-6 310 155)">
+      <rect x="230" y="90" width="160" height="130" rx="4" stroke-width="3" fill="{{bg}}"/>
+    </g>
+    <g transform="rotate(5 650 155)">
+      <rect x="570" y="90" width="160" height="130" rx="4" stroke-width="3" fill="{{bg}}"/>
+    </g>
+    <g transform="rotate(3 310 385)">
+      <rect x="230" y="320" width="160" height="130" rx="4" stroke-width="3" fill="{{bg}}"/>
+    </g>
+    <g transform="rotate(-4 650 385)">
+      <rect x="570" y="320" width="160" height="130" rx="4" stroke-width="3" fill="{{bg}}"/>
+    </g>
+    <rect x="380" y="165" width="200" height="210" rx="6" stroke-width="4" fill="{{bg}}"/>
+    <line x1="310" y1="110" x2="480" y2="185" stroke="{{accent}}" stroke-width="4"/>
+    <line x1="650" y1="110" x2="480" y2="185" stroke="{{accent}}" stroke-width="4"/>
+    <line x1="310" y1="340" x2="480" y2="185" stroke="{{accent}}" stroke-width="4"/>
+    <line x1="650" y1="340" x2="480" y2="185" stroke="{{accent}}" stroke-width="4"/>
+    <circle cx="480" cy="185" r="10" fill="{{accent}}" stroke="none"/>
+    <circle cx="310" cy="110" r="8" fill="{{accent}}" stroke="none"/>
+    <circle cx="650" cy="110" r="8" fill="{{accent}}" stroke="none"/>
+    <circle cx="310" cy="340" r="8" fill="{{accent}}" stroke="none"/>
+    <circle cx="650" cy="340" r="8" fill="{{accent}}" stroke="none"/>
+  </g>
+</svg>

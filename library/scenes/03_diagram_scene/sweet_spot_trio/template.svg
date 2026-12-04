@@ -1,0 +1,14 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="85" y="160" width="210" height="220" rx="8" stroke-width="4" fill="{{accent}}" opacity="0.28"/>
+    <text x="190" y="260" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="22" fill="{{accent}}" stroke="none" text-anchor="middle">EXTREME A</text>
+
+    <rect x="665" y="160" width="210" height="220" rx="8" stroke-width="4" fill="{{accent}}" opacity="0.28"/>
+    <text x="770" y="260" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="22" fill="{{accent}}" stroke="none" text-anchor="middle">EXTREME B</text>
+
+    <rect x="330" y="115" width="300" height="310" rx="10" stroke-width="5" fill="{{glow}}" opacity="0.45"/>
+    <text x="480" y="255" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="26" fill="{{ink}}" stroke="none" text-anchor="middle">YOU WANT</text>
+    <text x="480" y="295" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="26" fill="{{ink}}" stroke="none" text-anchor="middle">TO BE HERE</text>
+  </g>
+</svg>

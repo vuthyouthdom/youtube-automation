@@ -1,0 +1,17 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-1.5 480 270)">
+      <rect x="170" y="110" width="620" height="330" rx="6" stroke-width="4" fill="{{bg}}"/>
+      <line x1="170" y1="185" x2="790" y2="185" stroke="{{accent}}" stroke-width="2.5"/>
+      <line x1="170" y1="245" x2="790" y2="245" stroke="{{muted}}" stroke-width="1.5"/>
+      <line x1="170" y1="305" x2="790" y2="305" stroke="{{muted}}" stroke-width="1.5"/>
+      <line x1="170" y1="365" x2="790" y2="365" stroke="{{muted}}" stroke-width="1.5"/>
+      <text x="480" y="285" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="38" fill="{{ink}}" stroke="none" text-anchor="middle">{{CARD_TITLE}}</text>
+    </g>
+    <g transform="rotate(-8 245 110)">
+      <rect x="180" y="82" width="130" height="54" rx="4" fill="{{accent}}" stroke="none"/>
+      <text x="245" y="118" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="28" fill="{{bg}}" stroke="none" text-anchor="middle">TRUE</text>
+    </g>
+  </g>
+</svg>

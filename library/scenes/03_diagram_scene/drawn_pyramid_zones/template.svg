@@ -1,0 +1,22 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" stroke="{{ink}}" stroke-width="3.5" stroke-linejoin="round" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-weight="700">
+    <!-- Vertical axis arrow -->
+    <path d="M210 470 L210 78" fill="none" stroke-width="4.5"/>
+    <polyline points="196,98 210,72 224,98" fill="none" stroke-width="4.5"/>
+    <text x="176" y="275" font-size="22" fill="{{ink}}" stroke="none" text-anchor="middle" transform="rotate(-90 176 275)">EFFORT TOLERANCE</text>
+    <!-- 5 Tiers -->
+    <polygon points="415,80 565,80 585,152 395,152" fill="#EF4444"/>
+    <polygon points="395,152 585,152 612,228 368,228" fill="#F97316"/>
+    <polygon points="368,228 612,228 640,304 340,304" fill="#FBBF24"/>
+    <polygon points="340,304 640,304 668,382 312,382" fill="#FDE68A"/>
+    <polygon points="312,382 668,382 698,464 282,464" fill="#93C5FD"/>
+    <g stroke="none" text-anchor="middle" fill="#111111">
+      <text x="490" y="114" font-size="16" fill="#FFFFFF">ZONE 5</text><text x="490" y="136" font-size="15" fill="#FFFFFF">FULL LOCK-IN</text>
+      <text x="490" y="188" font-size="18">ZONE 4</text><text x="490" y="212" font-size="16">HIGH FRICTION</text>
+      <text x="490" y="264" font-size="18">ZONE 3</text><text x="490" y="288" font-size="16">STEADY OUTPUT</text>
+      <text x="490" y="342" font-size="18">ZONE 2</text><text x="490" y="366" font-size="16">WARM-UP</text>
+      <text x="490" y="420" font-size="18">ZONE 1</text><text x="490" y="446" font-size="16">EASY COMFORT</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="160" y1="300" x2="800" y2="300" stroke-width="5"/>
+    <line x1="160" y1="278" x2="160" y2="322" stroke-width="5"/>
+    <line x1="480" y1="282" x2="480" y2="318" stroke-width="4"/>
+    <line x1="800" y1="278" x2="800" y2="322" stroke-width="5"/>
+    <text x="160" y="365" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="30" fill="{{ink}}" stroke="none" text-anchor="middle">3¢</text>
+    <text x="800" y="365" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="30" fill="{{ink}}" stroke="none" text-anchor="middle">44¢</text>
+    <g transform="rotate(-4 480 230)">
+      <rect x="415" y="198" width="130" height="60" rx="6" fill="{{accent}}" stroke="none"/>
+      <text x="480" y="238" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="32" fill="{{bg}}" stroke="none" text-anchor="middle">20¢</text>
+    </g>
+    <text x="480" y="368" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="24" fill="{{purple}}" stroke="none" text-anchor="middle">middle value?</text>
+  </g>
+</svg>

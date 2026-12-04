@@ -1,0 +1,21 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Inter, Helvetica Neue, Arial, sans-serif">
+    <rect x="90" y="46" width="780" height="448" rx="18" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2"/>
+    <text x="480" y="96" font-size="24" font-weight="800" fill="#111111" text-anchor="middle">Perceived Progress vs. Actual Output</text>
+    <!-- Highlighted top bars -->
+    <g font-size="16" font-weight="700" fill="#111111" text-anchor="end">
+      <text x="310" y="156" fill="#8B1A1A">Watching 2hr reels</text>
+      <text x="310" y="206" fill="#8B1A1A">Buying productivity app</text>
+      <text x="310" y="256">Writing 10-step plan</text>
+      <text x="310" y="306">Saving 40 bookmarks</text>
+      <text x="310" y="356">20 min ugly draft</text>
+      <text x="310" y="406">1 boring workout</text>
+    </g>
+    <rect x="326" y="138" width="460" height="24" rx="4" fill="rgba(239,68,68,0.28)" stroke="#EF4444" stroke-width="2"/>
+    <rect x="326" y="188" width="390" height="24" rx="4" fill="rgba(239,68,68,0.28)" stroke="#EF4444" stroke-width="2"/>
+    <rect x="326" y="238" width="310" height="24" rx="4" fill="#64748B"/>
+    <rect x="326" y="288" width="245" height="24" rx="4" fill="#64748B"/>
+    <rect x="326" y="338" width="130" height="24" rx="4" fill="#94A3B8"/>
+    <rect x="326" y="388" width="90" height="24" rx="4" fill="#94A3B8"/>
+  </g>
+</svg>

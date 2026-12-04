@@ -1,0 +1,18 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "network_constellation",
+  "description": "Dark square card showing a glowing node-and-edge constellation / knowledge web with side or bottom copy.",
+  "source_refs": [
+    "2sHqutl8Pmk/sheet_015"
+  ],
+  "layers": [
+    {"track": "V1", "role": "solid_editorial_canvas"},
+    {"track": "V2", "role": "constellation_card", "position": [960, 480]},
+    {"track": "V4", "role": "caption_copy", "delay_s": 0.3}
+  ],
+  "sfx": [
+    {"file": "whoosh.wav", "offset_s": 0.0}
+  ],
+  "easing": "gentle_bezier_drift",
+  "bridge": "directional_blur_pop"
+}

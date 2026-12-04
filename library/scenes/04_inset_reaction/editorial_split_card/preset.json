@@ -1,0 +1,20 @@
+{
+  "scene_type": "inset_reaction",
+  "style": "editorial_split_card",
+  "description": "Clean left-aligned editorial text paired with a rounded-corner archival, film, or 3D visual card on the right.",
+  "source_refs": [
+    "2sHqutl8Pmk/sheet_001",
+    "2sHqutl8Pmk/sheet_005",
+    "2sHqutl8Pmk/sheet_015"
+  ],
+  "layers": [
+    {"track": "V1", "role": "solid_editorial_canvas"},
+    {"track": "V2", "role": "rounded_media_card", "position": [1260, 540]},
+    {"track": "V4", "role": "editorial_copy", "position": [440, 540], "delay_s": 0.15}
+  ],
+  "sfx": [
+    {"file": "whoosh.wav", "offset_s": 0.0}
+  ],
+  "easing": "gentle_bezier_drift",
+  "bridge": "directional_blur_pop"
+}

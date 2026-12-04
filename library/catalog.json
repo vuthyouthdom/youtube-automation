@@ -1,5 +1,5 @@
 {
-  "scene_count": 32,
+  "scene_count": 68,
   "prop_count": 26,
   "props": [
     "fitness_life/barbell",
@@ -180,6 +180,39 @@
       ]
     },
     {
+      "scene_type": "stick_scene",
+      "style": "pov_hand_closeup",
+      "folder": "library/scenes/01_stick_scene/pov_hand_closeup",
+      "description": "First-person gloved hand interacting with a hero prop (phone Snooze, card terminal) before pulling back to room.",
+      "easing": "overshoot_pop",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "fyKwMeAQpnc/sheet_005",
+        "fyKwMeAQpnc/sheet_012"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "bg_surface"
+        },
+        {
+          "track": "V2",
+          "role": "hero_prop_closeup",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "pov_hand_action",
+          "delay_s": 0.2
+        }
+      ]
+    },
+    {
       "scene_type": "dialogue_scene",
       "style": "mentor_helper",
       "folder": "library/scenes/02_dialogue_scene/mentor_helper",
@@ -296,6 +329,112 @@
     },
     {
       "scene_type": "diagram_scene",
+      "style": "additive_icon_grid",
+      "folder": "library/scenes/03_diagram_scene/additive_icon_grid",
+      "description": "2x3 or 2x5 grid of small hand-drawn icons with short captions underneath, popping in sequentially.",
+      "easing": "overshoot_pop",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "fyKwMeAQpnc/sheet_005",
+        "fyKwMeAQpnc/sheet_010"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "paper_canvas"
+        },
+        {
+          "track": "V2",
+          "role": "icon_row_1",
+          "delay_s": 0.0
+        },
+        {
+          "track": "V3",
+          "role": "icon_row_2",
+          "delay_s": 0.5
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "annotated_board_walkthrough",
+      "folder": "library/scenes/03_diagram_scene/annotated_board_walkthrough",
+      "description": "Centered game, map, or grid board on a dark canvas with live red arrows, zone highlights, target circles, and margin callouts.",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "0p_881Nwoo4/sheet_001",
+        "0p_881Nwoo4/sheet_005",
+        "0p_881Nwoo4/sheet_010"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "dark_canvas"
+        },
+        {
+          "track": "V2",
+          "role": "board_or_grid",
+          "position": [
+            860,
+            540
+          ]
+        },
+        {
+          "track": "V4",
+          "role": "vector_arrows_and_highlights",
+          "delay_s": 0.25
+        },
+        {
+          "track": "V5",
+          "role": "margin_callout_text",
+          "position": [
+            1540,
+            540
+          ],
+          "delay_s": 0.45
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "area_highlight_curve",
+      "folder": "library/scenes/03_diagram_scene/area_highlight_curve",
+      "description": "Line graph where a bright colored area fill pops under the key segment with an arrow and callout.",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "fyKwMeAQpnc/sheet_002"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "axes_and_curve",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "highlighted_area_fill",
+          "delay_s": 0.35
+        },
+        {
+          "track": "V4",
+          "role": "callout_arrow_label",
+          "delay_s": 0.6
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
       "style": "blurred_box_zoom",
       "folder": "library/scenes/03_diagram_scene/blurred_box_zoom",
       "description": "Flowchart of blurred boxes connected by arrows; camera zooms into one box as its text snaps crisp (ciAywjey0cY).",
@@ -346,6 +485,43 @@
     },
     {
       "scene_type": "diagram_scene",
+      "style": "capacity_battery_meter",
+      "folder": "library/scenes/03_diagram_scene/capacity_battery_meter",
+      "description": "Segmented battery or capacity bar with a STOP threshold marker and unused-capacity callout.",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "fyKwMeAQpnc/sheet_007"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "clean_canvas"
+        },
+        {
+          "track": "V2",
+          "role": "segmented_battery_bar",
+          "position": [
+            960,
+            560
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "stop_threshold_badge",
+          "delay_s": 0.35
+        },
+        {
+          "track": "V4",
+          "role": "unused_capacity_label",
+          "delay_s": 0.65
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
       "style": "chart_or_pie",
       "folder": "library/scenes/03_diagram_scene/chart_or_pie",
       "description": "Hand-drawn rising streak bars, downward control curve, or 80/20 pie diagram next to character.",
@@ -372,6 +548,184 @@
               103
             ]
           }
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "conspiracy_board",
+      "folder": "library/scenes/03_diagram_scene/conspiracy_board",
+      "description": "Corkboard with pinned photo/polaroid cards connected by red pushpins and red string lines.",
+      "easing": "overshoot_pop",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "BEOGncyhwNo/sheet_001"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "corkboard_bg"
+        },
+        {
+          "track": "V2",
+          "role": "pinned_cards",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "red_strings",
+          "delay_s": 0.35
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "drawn_calendar_grid",
+      "folder": "library/scenes/03_diagram_scene/drawn_calendar_grid",
+      "description": "Hand-drawn 30-day monthly calendar with red highlighted habit/miss boxes and annotations (fyKwMeAQpnc).",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "fyKwMeAQpnc/sheet_001"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "calendar_svg",
+          "position": [
+            960,
+            540
+          ],
+          "motion": {
+            "scale_drift": [
+              98,
+              102
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "drawn_cycle_loop",
+      "folder": "library/scenes/03_diagram_scene/drawn_cycle_loop",
+      "description": "4-node circular habit or dopamine loop with curved colored arrows showing self-reinforcing behavior (fyKwMeAQpnc).",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "fyKwMeAQpnc/sheet_002"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "cycle_svg",
+          "position": [
+            960,
+            540
+          ],
+          "motion": {
+            "scale_drift": [
+              98,
+              102
+            ]
+          }
+        },
+        {
+          "track": "V4",
+          "role": "cycle_header",
+          "position": [
+            960,
+            110
+          ],
+          "delay_s": 0.2
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "drawn_pyramid_zones",
+      "folder": "library/scenes/03_diagram_scene/drawn_pyramid_zones",
+      "description": "Hand-drawn 5-tier ascending effort or tolerance pyramid with color-coded zones and vertical arrow (fyKwMeAQpnc).",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "fyKwMeAQpnc/sheet_002"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "pyramid_svg",
+          "position": [
+            960,
+            540
+          ],
+          "motion": {
+            "scale_drift": [
+              98,
+              102
+            ]
+          }
+        },
+        {
+          "track": "V4",
+          "role": "zone_callout",
+          "position": [
+            960,
+            110
+          ],
+          "delay_s": 0.35
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "dual_zoom_split_board",
+      "folder": "library/scenes/03_diagram_scene/dual_zoom_split_board",
+      "description": "Full overview board at bottom paired with a zoomed-in detail crop stacked above it, plus red target circles and top progress bar.",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "0p_881Nwoo4/sheet_003"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "dark_canvas"
+        },
+        {
+          "track": "V2",
+          "role": "overview_board_bottom",
+          "position": [
+            960,
+            760
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "zoomed_detail_top",
+          "position": [
+            960,
+            340
+          ],
+          "delay_s": 0.25
+        },
+        {
+          "track": "V4",
+          "role": "progress_bar_and_targets",
+          "delay_s": 0.45
         }
       ]
     },
@@ -411,6 +765,38 @@
     },
     {
       "scene_type": "diagram_scene",
+      "style": "glitch_chart_reveal",
+      "folder": "library/scenes/03_diagram_scene/glitch_chart_reveal",
+      "description": "Pie or donut chart entering via horizontal RGB/slice glitch before snapping crisp on a dark canvas.",
+      "easing": "overshoot_pop",
+      "bridge": "vibration_flash_bridge",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "ZrNhJ5YtUdg/sheet_003"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "solid_dark_canvas"
+        },
+        {
+          "track": "V2",
+          "role": "pie_or_donut_chart",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V4",
+          "role": "slice_labels",
+          "delay_s": 0.25
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
       "style": "hub_and_spokes",
       "folder": "library/scenes/03_diagram_scene/hub_and_spokes",
       "description": "Central hero prop shooting hand-drawn arrows outward to 3 distinct outcomes or habits.",
@@ -445,6 +831,204 @@
     },
     {
       "scene_type": "diagram_scene",
+      "style": "icon_counter_compare",
+      "folder": "library/scenes/03_diagram_scene/icon_counter_compare",
+      "description": "Row-by-row quantity comparison using custom numbered silhouette icons (e.g. MEN: 1-2 vs WOMEN: 1-2-3).",
+      "easing": "overshoot_pop",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "ZrNhJ5YtUdg/sheet_001"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "solid_dark_canvas"
+        },
+        {
+          "track": "V2",
+          "role": "row_a_icons",
+          "position": [
+            960,
+            400
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "row_b_icons",
+          "position": [
+            960,
+            660
+          ],
+          "delay_s": 0.4
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "network_constellation",
+      "folder": "library/scenes/03_diagram_scene/network_constellation",
+      "description": "Dark square card showing a glowing node-and-edge constellation / knowledge web with side or bottom copy.",
+      "easing": "gentle_bezier_drift",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "2sHqutl8Pmk/sheet_015"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "solid_editorial_canvas"
+        },
+        {
+          "track": "V2",
+          "role": "constellation_card",
+          "position": [
+            960,
+            480
+          ]
+        },
+        {
+          "track": "V4",
+          "role": "caption_copy",
+          "delay_s": 0.3
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "perspective_carousel",
+      "folder": "library/scenes/03_diagram_scene/perspective_carousel",
+      "description": "Horizontal row of topic cards sliding along a step progress track (Trick 1 -> Trick 2 -> Trick 3).",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "BEOGncyhwNo/sheet_001"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "topic_cards_row",
+          "position": [
+            960,
+            480
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "progress_track",
+          "position": [
+            960,
+            740
+          ],
+          "delay_s": 0.25
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "podium_ranking",
+      "folder": "library/scenes/03_diagram_scene/podium_ranking",
+      "description": "Three tiered pedestals (tallest center, shorter sides) with avatar or item cards on top.",
+      "easing": "overshoot_pop",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "BEOGncyhwNo/sheet_001"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "pedestals",
+          "position": [
+            960,
+            620
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "top_cards",
+          "delay_s": 0.35
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "study_bar_chart",
+      "folder": "library/scenes/03_diagram_scene/study_bar_chart",
+      "description": "Clean empirical horizontal bar chart where top insight rows highlight in crimson (ZrNhJ5YtUdg study chart).",
+      "easing": "cubic_ease_out",
+      "bridge": "blur_to_crisp_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "ZrNhJ5YtUdg/sheet_001"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "chart_card",
+          "position": [
+            960,
+            540
+          ],
+          "motion": {
+            "scale_drift": [
+              100,
+              104
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "sweet_spot_trio",
+      "folder": "library/scenes/03_diagram_scene/sweet_spot_trio",
+      "description": "Two extreme warning cards on left and right, followed by a larger green hero card popping into the center.",
+      "easing": "overshoot_pop",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "fyKwMeAQpnc/sheet_015"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "extreme_left_card",
+          "position": [
+            440,
+            540
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "extreme_right_card",
+          "position": [
+            1480,
+            540
+          ],
+          "delay_s": 0.25
+        },
+        {
+          "track": "V4",
+          "role": "center_sweet_spot_card",
+          "position": [
+            960,
+            540
+          ],
+          "delay_s": 0.6
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
       "style": "timeline_steps",
       "folder": "library/scenes/03_diagram_scene/timeline_steps",
       "description": "Horizontal progression cards (DAY 1 -> DAY 2 -> DAY 3 or AGE 20 -> 24 -> 28) linked by arrows.",
@@ -474,6 +1058,105 @@
           "track": "V4",
           "role": "step_3",
           "delay_s": 0.8
+        }
+      ]
+    },
+    {
+      "scene_type": "inset_reaction",
+      "style": "editorial_split_card",
+      "folder": "library/scenes/04_inset_reaction/editorial_split_card",
+      "description": "Clean left-aligned editorial text paired with a rounded-corner archival, film, or 3D visual card on the right.",
+      "easing": "gentle_bezier_drift",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "2sHqutl8Pmk/sheet_001",
+        "2sHqutl8Pmk/sheet_005",
+        "2sHqutl8Pmk/sheet_015"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "solid_editorial_canvas"
+        },
+        {
+          "track": "V2",
+          "role": "rounded_media_card",
+          "position": [
+            1260,
+            540
+          ]
+        },
+        {
+          "track": "V4",
+          "role": "editorial_copy",
+          "position": [
+            440,
+            540
+          ],
+          "delay_s": 0.15
+        }
+      ]
+    },
+    {
+      "scene_type": "inset_reaction",
+      "style": "gaze_cone_markup",
+      "folder": "library/scenes/04_inset_reaction/gaze_cone_markup",
+      "description": "Diverging dashed red sightline rays from a subject's eyes plus pointer arrows and body-language labels over live video.",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "ZrNhJ5YtUdg/sheet_003"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "live_video_clip"
+        },
+        {
+          "track": "V4",
+          "role": "dashed_gaze_cone_rays",
+          "delay_s": 0.25
+        },
+        {
+          "track": "V5",
+          "role": "pointer_arrows_and_labels",
+          "delay_s": 0.5
+        }
+      ]
+    },
+    {
+      "scene_type": "inset_reaction",
+      "style": "headline_stack_blur",
+      "folder": "library/scenes/04_inset_reaction/headline_stack_blur",
+      "description": "3-4 tilted white article headlines stack rapidly over a darkened photo, then blur out as crisp punch text pops on top.",
+      "easing": "cubic_ease_out",
+      "bridge": "blur_to_crisp_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "ZrNhJ5YtUdg/sheet_008"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "darkened_photo_bg"
+        },
+        {
+          "track": "V2",
+          "role": "headline_clippings_stack",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V5",
+          "role": "crisp_foreground_punch",
+          "delay_s": 0.55
         }
       ]
     },
@@ -530,6 +1213,80 @@
             960,
             895
           ]
+        }
+      ]
+    },
+    {
+      "scene_type": "inset_reaction",
+      "style": "layered_cutout_stage",
+      "folder": "library/scenes/04_inset_reaction/layered_cutout_stage",
+      "description": "2.5D archival room or painting backdrop where multiple foreground character cutouts pop in sequentially.",
+      "easing": "overshoot_pop",
+      "bridge": "blur_to_crisp_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "ZrNhJ5YtUdg/sheet_015"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "archival_room_backdrop"
+        },
+        {
+          "track": "V2",
+          "role": "hero_cutout_center",
+          "position": [
+            960,
+            600
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "secondary_cutout_right",
+          "position": [
+            1320,
+            620
+          ],
+          "delay_s": 0.4
+        },
+        {
+          "track": "V4",
+          "role": "tertiary_cutout_left",
+          "position": [
+            560,
+            620
+          ],
+          "delay_s": 0.8
+        }
+      ]
+    },
+    {
+      "scene_type": "inset_reaction",
+      "style": "live_video_markup",
+      "folder": "library/scenes/04_inset_reaction/live_video_markup",
+      "description": "Dashed spotlight circles, posture lines, and red arrows drawn directly over a live video or interview clip.",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "ZrNhJ5YtUdg/sheet_005"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "live_video_clip"
+        },
+        {
+          "track": "V4",
+          "role": "dashed_spotlight_circle",
+          "delay_s": 0.25
+        },
+        {
+          "track": "V5",
+          "role": "posture_line_and_arrow",
+          "delay_s": 0.5
         }
       ]
     },
@@ -703,6 +1460,46 @@
       ]
     },
     {
+      "scene_type": "inset_reaction",
+      "style": "trio_cutout_eye_bar",
+      "folder": "library/scenes/04_inset_reaction/trio_cutout_eye_bar",
+      "description": "Three person cutouts lined up on a dark canvas (center hero in front) with a tilted neon label bar across the center subject's eyes.",
+      "easing": "overshoot_pop",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "ZrNhJ5YtUdg/sheet_008"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "solid_dark_canvas"
+        },
+        {
+          "track": "V2",
+          "role": "side_cutouts",
+          "position": [
+            960,
+            620
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "center_hero_cutout",
+          "position": [
+            960,
+            560
+          ]
+        },
+        {
+          "track": "V4",
+          "role": "tilted_eye_label_bar",
+          "delay_s": 0.35
+        }
+      ]
+    },
+    {
       "scene_type": "meme_cutaway",
       "style": "blurred_broll_overlay",
       "folder": "library/scenes/05_meme_cutaway/blurred_broll_overlay",
@@ -783,6 +1580,39 @@
             895
           ],
           "scale": 85
+        }
+      ]
+    },
+    {
+      "scene_type": "meme_cutaway",
+      "style": "dark_caption_meme",
+      "folder": "library/scenes/05_meme_cutaway/dark_caption_meme",
+      "description": "Full-frame reaction or meme clip darkened with a heavy vignette and bold white centered text on top.",
+      "easing": "cubic_ease_out",
+      "bridge": "vibration_flash_bridge",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "Fdc1E0VjbZc/sheet_003",
+        "Fdc1E0VjbZc/sheet_005"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "full_frame_meme_darkened",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V4",
+          "role": "centered_bold_caption",
+          "position": [
+            960,
+            540
+          ],
+          "delay_s": 0.1
         }
       ]
     },
@@ -909,6 +1739,41 @@
     },
     {
       "scene_type": "text_punch",
+      "style": "kinetic_color_block",
+      "folder": "library/scenes/06_text_punch/kinetic_color_block",
+      "description": "Alternating solid editorial color canvas (charcoal, navy, burgundy, cream) with bold sans-serif punch text and micro-word scatter.",
+      "easing": "cubic_ease_out",
+      "bridge": "vibration_flash_bridge",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "2sHqutl8Pmk/sheet_001",
+        "2sHqutl8Pmk/sheet_005",
+        "2sHqutl8Pmk/sheet_010"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "solid_editorial_canvas"
+        },
+        {
+          "track": "V3",
+          "role": "micro_lead_words",
+          "delay_s": 0.0
+        },
+        {
+          "track": "V4",
+          "role": "hero_punch_word",
+          "position": [
+            960,
+            540
+          ],
+          "delay_s": 0.25
+        }
+      ]
+    },
+    {
+      "scene_type": "text_punch",
       "style": "sticky_header_stage",
       "folder": "library/scenes/06_text_punch/sticky_header_stage",
       "description": "Persistent small top-center heading anchoring 2-3 quick mini-scenes swapping underneath.",
@@ -990,6 +1855,38 @@
               100
             ]
           }
+        }
+      ]
+    },
+    {
+      "scene_type": "chapter_card",
+      "style": "lock_reveal_card",
+      "folder": "library/scenes/07_chapter_card/lock_reveal_card",
+      "description": "Bold chapter number on left with blurred title on right; padlock unlocks/pops off as title unblurs crisp.",
+      "easing": "overshoot_pop",
+      "bridge": "blur_to_crisp_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "fyKwMeAQpnc/sheet_012"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "clean_canvas"
+        },
+        {
+          "track": "V2",
+          "role": "chapter_num_and_blurred_title",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "padlock_unlock_reveal",
+          "delay_s": 0.3
         }
       ]
     },
@@ -1134,6 +2031,383 @@
           "track": "V5",
           "role": "red_x_bubble",
           "delay_s": 0.45
+        }
+      ]
+    },
+    {
+      "scene_type": "paper_desk",
+      "style": "bar_multiplier",
+      "folder": "library/scenes/09_paper_desk/bar_multiplier",
+      "description": "Two horizontal comparison bars with direct value labels and a bold multiplier callout (e.g. 4x).",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "M_1IGXSQX_g/sheet_001"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "paper_desk_bg"
+        },
+        {
+          "track": "V2",
+          "role": "comparison_bars",
+          "position": [
+            860,
+            540
+          ]
+        },
+        {
+          "track": "V4",
+          "role": "multiplier_callout",
+          "delay_s": 0.45
+        }
+      ]
+    },
+    {
+      "scene_type": "paper_desk",
+      "style": "filmstrip_waveform",
+      "folder": "library/scenes/09_paper_desk/filmstrip_waveform",
+      "description": "Numbered sequence filmstrip slots stacked above an audio waveform strip to show editing/assembly.",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "M_1IGXSQX_g/sheet_004"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "paper_desk_bg"
+        },
+        {
+          "track": "V2",
+          "role": "filmstrip_track",
+          "position": [
+            960,
+            440
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "waveform_track",
+          "position": [
+            960,
+            680
+          ],
+          "delay_s": 0.35
+        }
+      ]
+    },
+    {
+      "scene_type": "paper_desk",
+      "style": "index_card_hero",
+      "folder": "library/scenes/09_paper_desk/index_card_hero",
+      "description": "Ruled index card on warm paper desk with a red angled stamp tag and bold central headline.",
+      "easing": "overshoot_pop",
+      "bridge": "blur_to_crisp_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "M_1IGXSQX_g/sheet_002"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "paper_desk_bg"
+        },
+        {
+          "track": "V2",
+          "role": "ruled_index_card",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V4",
+          "role": "stamp_badge",
+          "delay_s": 0.3
+        }
+      ]
+    },
+    {
+      "scene_type": "paper_desk",
+      "style": "quadrant_progress_board",
+      "folder": "library/scenes/09_paper_desk/quadrant_progress_board",
+      "description": "2x2 grid of taped paper cards (1..4) where completed steps dim out and receive a bold checkmark.",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "M_1IGXSQX_g/sheet_001",
+        "M_1IGXSQX_g/sheet_004",
+        "M_1IGXSQX_g/sheet_005"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "paper_desk_bg"
+        },
+        {
+          "track": "V2",
+          "role": "quadrant_cards",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V4",
+          "role": "step_checkmarks",
+          "delay_s": 0.45
+        }
+      ]
+    },
+    {
+      "scene_type": "paper_desk",
+      "style": "range_spectrum",
+      "folder": "library/scenes/09_paper_desk/range_spectrum",
+      "description": "Horizontal range/spectrum axis with min/max endpoints, a tilted highlight tag, and handwritten annotation.",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "M_1IGXSQX_g/sheet_001"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "paper_desk_bg"
+        },
+        {
+          "track": "V2",
+          "role": "spectrum_axis",
+          "position": [
+            960,
+            580
+          ]
+        },
+        {
+          "track": "V4",
+          "role": "midpoint_tag",
+          "delay_s": 0.4
+        }
+      ]
+    },
+    {
+      "scene_type": "paper_desk",
+      "style": "taped_cards_compare",
+      "folder": "library/scenes/09_paper_desk/taped_cards_compare",
+      "description": "Two tilted vertical cards taped to the desk side-by-side with curved arrows and paper-cutout labels.",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "M_1IGXSQX_g/sheet_001",
+        "M_1IGXSQX_g/sheet_005"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "paper_desk_bg"
+        },
+        {
+          "track": "V2",
+          "role": "left_card",
+          "position": [
+            760,
+            540
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "right_card",
+          "position": [
+            1160,
+            540
+          ],
+          "delay_s": 0.25
+        },
+        {
+          "track": "V4",
+          "role": "callout_arrows",
+          "delay_s": 0.5
+        }
+      ]
+    },
+    {
+      "scene_type": "editorial_reference",
+      "style": "clip_callout_arrows",
+      "folder": "library/scenes/10_editorial_reference/clip_callout_arrows",
+      "description": "Live movie, talk-show, or interview clip overlaid with red dashed tracking lines, pointing arrows, target circles, or Red X markers (ZrNhJ5YtUdg + 0p_881Nwoo4).",
+      "easing": "cubic_ease_out",
+      "bridge": "vibration_flash_bridge",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "ZrNhJ5YtUdg/sheet_001",
+        "0p_881Nwoo4/sheet_001"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "live_movie_clip",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V4",
+          "role": "dashed_callout_overlay",
+          "position": [
+            960,
+            540
+          ],
+          "delay_s": 0.25
+        }
+      ]
+    },
+    {
+      "scene_type": "editorial_reference",
+      "style": "rapid_photo_burst",
+      "folder": "library/scenes/10_editorial_reference/rapid_photo_burst",
+      "description": "2 to 3 real reference images or movie stills rapid-cutting every 0.45-0.85s over cream or dark mood with clean audio pops (2sHqutl8Pmk + ZrNhJ5YtUdg).",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "2sHqutl8Pmk/sheet_002",
+        "ZrNhJ5YtUdg/sheet_002"
+      ],
+      "layers": [
+        {
+          "track": "V3",
+          "role": "burst_shot_1",
+          "position": [
+            960,
+            490
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "burst_shot_2",
+          "position": [
+            960,
+            490
+          ],
+          "delay_s": 0.55
+        },
+        {
+          "track": "V3",
+          "role": "burst_shot_3",
+          "position": [
+            960,
+            490
+          ],
+          "delay_s": 1.1
+        },
+        {
+          "track": "V4",
+          "role": "bottom_takeaway",
+          "position": [
+            960,
+            965
+          ]
+        }
+      ]
+    },
+    {
+      "scene_type": "editorial_reference",
+      "style": "split_card_reference",
+      "folder": "library/scenes/10_editorial_reference/split_card_reference",
+      "description": "50/50 editorial split pairing a rounded real photo, archival portrait, or book cover with bold stacked sans copy on Cream, Navy, or Dark mood (2sHqutl8Pmk).",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "2sHqutl8Pmk/sheet_001",
+        "2sHqutl8Pmk/sheet_002"
+      ],
+      "layers": [
+        {
+          "track": "V1",
+          "role": "mood_canvas",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "rounded_ref_card",
+          "position": [
+            540,
+            540
+          ],
+          "motion": {
+            "scale_drift": [
+              100,
+              105
+            ]
+          }
+        },
+        {
+          "track": "V4",
+          "role": "stacked_copy",
+          "position": [
+            1320,
+            540
+          ],
+          "delay_s": 0.12
+        }
+      ]
+    },
+    {
+      "scene_type": "editorial_reference",
+      "style": "study_paper_highlight",
+      "folder": "library/scenes/10_editorial_reference/study_paper_highlight",
+      "description": "Blurred academic paper, article, or dashboard screenshot framed cleanly with a bright emerald or crimson highlighter strip across the key claim (fyKwMeAQpnc + ZrNhJ5YtUdg).",
+      "easing": "cubic_ease_out",
+      "bridge": "blur_to_crisp_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "fyKwMeAQpnc/sheet_001",
+        "ZrNhJ5YtUdg/sheet_002"
+      ],
+      "layers": [
+        {
+          "track": "V3",
+          "role": "highlighted_capture",
+          "position": [
+            960,
+            500
+          ],
+          "motion": {
+            "scale_drift": [
+              100,
+              105
+            ]
+          }
+        },
+        {
+          "track": "V4",
+          "role": "highlighter_badge",
+          "position": [
+            960,
+            500
+          ],
+          "delay_s": 0.2
         }
       ]
     }

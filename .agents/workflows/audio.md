@@ -26,9 +26,21 @@ description: Generate TTS voiceover, word-level timestamps, and tightened normal
 
 ---
 
-## Step 3: Synthesize Voiceover (`edge-tts`)
-Run `edge-tts` using the `.venv` binary (from the repository root) and the channel's `BRAND.md` voice settings:
+## Step 3: Synthesize Voiceover (`kokoro` or `edge-tts`)
+Check the channel's `BRAND.md` Section 5 for the configured TTS engine and voice settings:
 
+- **If `Kokoro-82M`** (e.g. `am_liam`, `speed: 1.08`):
+```bash
+ROOT="$(pwd)"
+cd "$ROOT/channels/<channel-slug>/videos/<video-slug>/audio"
+"$ROOT/.venv/bin/python" "$ROOT/tools/audio/kokoro_tts.py" \
+  --voice "<Kokoro Voice>" \
+  --speed "<Speed>" \
+  --file ../vo.txt \
+  --out voice.mp3
+```
+
+- **If `Edge-TTS`**:
 ```bash
 ROOT="$(pwd)"
 cd "$ROOT/channels/<channel-slug>/videos/<video-slug>/audio"

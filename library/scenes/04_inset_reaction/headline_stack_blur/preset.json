@@ -1,0 +1,19 @@
+{
+  "scene_type": "inset_reaction",
+  "style": "headline_stack_blur",
+  "description": "3-4 tilted white article headlines stack rapidly over a darkened photo, then blur out as crisp punch text pops on top.",
+  "source_refs": [
+    "ZrNhJ5YtUdg/sheet_008"
+  ],
+  "layers": [
+    {"track": "V1", "role": "darkened_photo_bg"},
+    {"track": "V2", "role": "headline_clippings_stack", "position": [960, 540]},
+    {"track": "V5", "role": "crisp_foreground_punch", "delay_s": 0.55}
+  ],
+  "sfx": [
+    {"file": "pop.wav", "offset_s": 0.15},
+    {"file": "thud.wav", "offset_s": 0.55}
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "blur_to_crisp_pop"
+}

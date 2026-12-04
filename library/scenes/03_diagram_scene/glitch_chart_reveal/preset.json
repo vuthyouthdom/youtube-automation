@@ -1,0 +1,18 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "glitch_chart_reveal",
+  "description": "Pie or donut chart entering via horizontal RGB/slice glitch before snapping crisp on a dark canvas.",
+  "source_refs": [
+    "ZrNhJ5YtUdg/sheet_003"
+  ],
+  "layers": [
+    {"track": "V1", "role": "solid_dark_canvas"},
+    {"track": "V2", "role": "pie_or_donut_chart", "position": [960, 540]},
+    {"track": "V4", "role": "slice_labels", "delay_s": 0.25}
+  ],
+  "sfx": [
+    {"file": "whoosh.wav", "offset_s": 0.0}
+  ],
+  "easing": "overshoot_pop",
+  "bridge": "vibration_flash_bridge"
+}

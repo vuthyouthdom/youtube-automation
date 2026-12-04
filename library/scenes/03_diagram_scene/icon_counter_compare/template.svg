@@ -1,0 +1,18 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <text x="140" y="210" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="38" fill="{{purple}}" stroke="none">GROUP A:</text>
+    <rect x="340" y="160" width="68" height="72" rx="12" stroke-width="4" fill="{{bg}}"/>
+    <text x="374" y="208" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="30" fill="{{purple}}" stroke="none" text-anchor="middle">1</text>
+    <rect x="430" y="160" width="68" height="72" rx="12" stroke-width="4" fill="{{bg}}"/>
+    <text x="464" y="208" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="30" fill="{{purple}}" stroke="none" text-anchor="middle">2</text>
+
+    <text x="140" y="340" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="38" fill="{{accent}}" stroke="none">GROUP B:</text>
+    <rect x="340" y="290" width="68" height="72" rx="12" stroke-width="4" fill="{{bg}}"/>
+    <text x="374" y="338" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="30" fill="{{accent}}" stroke="none" text-anchor="middle">1</text>
+    <rect x="430" y="290" width="68" height="72" rx="12" stroke-width="4" fill="{{bg}}"/>
+    <text x="464" y="338" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="30" fill="{{accent}}" stroke="none" text-anchor="middle">2</text>
+    <rect x="520" y="290" width="68" height="72" rx="12" stroke-width="4" fill="{{bg}}"/>
+    <text x="554" y="338" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="30" fill="{{accent}}" stroke="none" text-anchor="middle">3</text>
+  </g>
+</svg>

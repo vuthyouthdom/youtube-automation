@@ -1,0 +1,16 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="40" y="30" width="880" height="480" rx="12" fill="{{ink}}" opacity="0.72" stroke="none"/>
+    <g transform="rotate(-4 480 125)">
+      <rect x="130" y="75" width="700" height="90" rx="6" fill="{{bg}}" opacity="0.35" stroke="none"/>
+    </g>
+    <g transform="rotate(2.5 480 265)">
+      <rect x="120" y="215" width="720" height="95" rx="6" fill="{{bg}}" opacity="0.35" stroke="none"/>
+    </g>
+    <g transform="rotate(-2 480 400)">
+      <rect x="140" y="355" width="680" height="80" rx="6" fill="{{bg}}" opacity="0.35" stroke="none"/>
+    </g>
+    <text x="480" y="282" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="48" fill="{{bg}}" stroke="none" text-anchor="middle">The theme is</text>
+  </g>
+</svg>

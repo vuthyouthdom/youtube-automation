@@ -33,10 +33,9 @@ Separate background, full-stage base scene, foreground memes/props, text/labels,
    - **Standard Cubic Pop**: `0.00s`: `scale = 88.0` → `+0.15s`: `scale = 102.0` (`easeOut`).
    - **Overshoot Pop (`overshoot_pop`)**: `0.00s`: `scale = 70` → `0.23s`: `scale = 110` → `0.39s`: `scale = 100` (`easeOut`).
    - **Focal-Point Continuity**: Anchor the primary focal point consistently across consecutive cuts (Rule of Thirds / Center-Point) and preserve intentional **Space / Breathing Room** on story beats (`ciAywjey0cY`).
-3. **Full-Focus Centered Meme Cutaway (`meme_cutaway` on `V3`)**:
-   - Place centered at `[960, 470]` (no lingering stickman on screen); apply `drop_shadow`.
-   - `base_scale = (0.62 * 1080 / native_height) * 100`.
-   - `0.00s`: `scale = base_scale` → near end: `scale = base_scale + 6`.
+3. **Full-Focus Centered Meme Card & Full-Bleed Meme Cutaway (`meme_cutaway` / `meme_full` on `V3`)**:
+   - **Centered Meme Card** (`Fdc1E0VjbZc` / cream border): place centered at `[960, 540]` (or `[960, 470]` if `meme_caption` sits underneath) at `58–68%` height (`base_scale = (0.62 * 1080 / native_height) * 100`) with `drop_shadow` (and subtle `scale -> scale + 5` drift).
+   - **Full-Bleed Meme (`meme_full`)**: scale to full-bleed 16:9 cover `(max(1920/w, 1080/h))*100` so the reaction/Wojak/Pepe fills the frame cleanly; optionally add bold white `text_punch` with `shadow: true` on `V4`.
 4. **Inset Photo/Meme (`inset_reaction` on `V3`)**:
    - Place `V2` character slightly off-center (`x ≈ 740`) and tuck `V3` photo/meme (`30–40%` height, `drop_shadow`) right inside the gesture space (`x ≈ 1220, y ≈ 360`) so both read as one unified thought.
 5. **Additive Beat Build (3-Step Layering)**:

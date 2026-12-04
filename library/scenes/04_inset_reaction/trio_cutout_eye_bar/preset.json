@@ -1,0 +1,19 @@
+{
+  "scene_type": "inset_reaction",
+  "style": "trio_cutout_eye_bar",
+  "description": "Three person cutouts lined up on a dark canvas (center hero in front) with a tilted neon label bar across the center subject's eyes.",
+  "source_refs": [
+    "ZrNhJ5YtUdg/sheet_008"
+  ],
+  "layers": [
+    {"track": "V1", "role": "solid_dark_canvas"},
+    {"track": "V2", "role": "side_cutouts", "position": [960, 620]},
+    {"track": "V3", "role": "center_hero_cutout", "position": [960, 560]},
+    {"track": "V4", "role": "tilted_eye_label_bar", "delay_s": 0.35}
+  ],
+  "sfx": [
+    {"file": "thud.wav", "offset_s": 0.35}
+  ],
+  "easing": "overshoot_pop",
+  "bridge": "directional_blur_pop"
+}

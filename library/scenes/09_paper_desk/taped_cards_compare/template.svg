@@ -1,0 +1,19 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-3 355 270)">
+      <rect x="245" y="75" width="220" height="390" rx="8" stroke-width="4" fill="{{bg}}"/>
+      <rect x="325" y="62" width="60" height="20" fill="{{glow}}" opacity="0.6" stroke="none"/>
+      <text x="355" y="280" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="26" fill="{{muted}}" stroke="none" text-anchor="middle">CARD A</text>
+    </g>
+    <g transform="rotate(2.5 605 270)">
+      <rect x="495" y="75" width="220" height="390" rx="8" stroke-width="4" fill="{{bg}}"/>
+      <rect x="575" y="62" width="60" height="20" fill="{{glow}}" opacity="0.6" stroke="none"/>
+      <text x="605" y="280" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="26" fill="{{muted}}" stroke="none" text-anchor="middle">CARD B</text>
+    </g>
+    <path d="M 185 330 Q 175 265 225 250" stroke="{{accent}}" stroke-width="4"/>
+    <text x="140" y="370" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="22" fill="{{ink}}" stroke="none" text-anchor="middle">Option A</text>
+    <path d="M 775 330 Q 785 265 735 250" stroke="{{accent}}" stroke-width="4"/>
+    <text x="820" y="370" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="22" fill="{{ink}}" stroke="none" text-anchor="middle">Option B</text>
+  </g>
+</svg>

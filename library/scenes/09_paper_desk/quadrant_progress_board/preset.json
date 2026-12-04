@@ -1,0 +1,20 @@
+{
+  "scene_type": "paper_desk",
+  "style": "quadrant_progress_board",
+  "description": "2x2 grid of taped paper cards (1..4) where completed steps dim out and receive a bold checkmark.",
+  "source_refs": [
+    "M_1IGXSQX_g/sheet_001",
+    "M_1IGXSQX_g/sheet_004",
+    "M_1IGXSQX_g/sheet_005"
+  ],
+  "layers": [
+    {"track": "V1", "role": "paper_desk_bg"},
+    {"track": "V2", "role": "quadrant_cards", "position": [960, 540]},
+    {"track": "V4", "role": "step_checkmarks", "delay_s": 0.45}
+  ],
+  "sfx": [
+    {"file": "pop.wav", "offset_s": 0.45}
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

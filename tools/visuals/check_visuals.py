@@ -15,6 +15,8 @@ def resolve_asset(base_dir, entry_name):
         Path(base_dir) / os.path.basename(name),
         Path(base_dir) / name,
         REPO_ROOT / "assets" / "memes" / os.path.basename(name),
+        REPO_ROOT / "assets" / "refs" / os.path.basename(name),
+        REPO_ROOT / "assets" / "clips" / os.path.basename(name),
         REPO_ROOT / name,
     ]
     # Also allow channel assets/<category>/<name>
@@ -30,6 +32,22 @@ def resolve_asset(base_dir, entry_name):
     for c in candidates:
         if c.exists() and c.is_file():
             return str(c)
+    # Fallback recursive search inside channel/global memes folders
+    target_name = os.path.basename(name)
+    meme_roots = [
+        REPO_ROOT / "assets" / "memes",
+        REPO_ROOT / "assets" / "refs",
+        REPO_ROOT / "assets" / "clips",
+    ]
+    if "channels" in parts:
+        idx = parts.index("channels")
+        if idx + 1 < len(parts):
+            meme_roots.insert(0, Path(*parts[: idx + 2]) / "assets" / "memes")
+    for root in meme_roots:
+        if root.exists():
+            for match in root.rglob(target_name):
+                if match.is_file():
+                    return str(match)
     return None
 
 

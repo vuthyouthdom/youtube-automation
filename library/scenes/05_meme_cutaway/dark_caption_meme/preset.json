@@ -1,0 +1,18 @@
+{
+  "scene_type": "meme_cutaway",
+  "style": "dark_caption_meme",
+  "description": "Full-frame reaction or meme clip darkened with a heavy vignette and bold white centered text on top.",
+  "source_refs": [
+    "Fdc1E0VjbZc/sheet_003",
+    "Fdc1E0VjbZc/sheet_005"
+  ],
+  "layers": [
+    {"track": "V1", "role": "full_frame_meme_darkened", "position": [960, 540]},
+    {"track": "V4", "role": "centered_bold_caption", "position": [960, 540], "delay_s": 0.1}
+  ],
+  "sfx": [
+    {"file": "thud.wav", "offset_s": 0.0}
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "vibration_flash_bridge"
+}

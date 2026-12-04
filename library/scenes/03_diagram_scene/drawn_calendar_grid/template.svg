@@ -1,0 +1,26 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" font-family="Inter, Helvetica Neue, Arial, sans-serif">
+    <text x="480" y="76" font-size="30" font-weight="800" fill="{{ink}}" text-anchor="middle">MONTH OF "TOMORROW"</text>
+    <g stroke="{{ink}}" stroke-width="2.5" fill="#FFFFFF">
+      <rect x="130" y="110" width="700" height="360"/>
+      <!-- Vertical grid lines (7 cols) -->
+      <path d="M230 110 V470 M330 110 V470 M430 110 V470 M530 110 V470 M630 110 V470 M730 110 V470" fill="none"/>
+      <!-- Horizontal grid lines (5 rows) -->
+      <path d="M130 182 H830 M130 254 H830 M130 326 H830 M130 398 H830" fill="none"/>
+    </g>
+    <!-- Highlighted day boxes -->
+    <g fill="rgba(239,68,68,0.12)" stroke="#EF4444" stroke-width="3">
+      <rect x="234" y="114" width="92" height="64"/>
+      <rect x="534" y="114" width="92" height="64"/>
+      <rect x="134" y="186" width="92" height="64"/>
+      <rect x="434" y="258" width="92" height="64"/>
+    </g>
+    <g fill="#8B1A1A" font-size="16" font-weight="800" text-anchor="middle">
+      <text x="280" y="144">new</text><text x="280" y="164">plan</text>
+      <text x="580" y="144">reset</text><text x="580" y="164">day 1</text>
+      <text x="180" y="216">scroll</text><text x="180" y="236">break</text>
+      <text x="480" y="288">start</text><text x="480" y="308">Monday</text>
+    </g>
+  </g>
+</svg>
