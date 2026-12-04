@@ -1,0 +1,17 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+        {{prop:rooms/moon_window@680,55,1.0}}
+        {{prop:rooms/bed@130,275,1.0}}
+        {{prop:rooms/nightstand_clock@600,295,1.0}}
+        <ellipse cx="480" cy="316" rx="36" ry="38" stroke-width="4.5" fill="{{bg}}"/>
+        <circle cx="468" cy="306" r="3" fill="{{ink}}" stroke="none"/>
+        <circle cx="490" cy="306" r="3" fill="{{ink}}" stroke="none"/>
+        <path d="M468 330 Q480 326 490 330" stroke-width="3"/>
+        <path d="M446 346 C428 298, 418 250, 424 210" stroke-width="4"/>
+        {{prop:mind_devices/smartphone_glow@390,145,0.95}}
+        <text x="340" y="98" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="34" fill="{{purple}}" stroke="none" text-anchor="middle">1:14 AM • ENVIRONMENT ROOM</text>
+    
+  </g>
+</svg>

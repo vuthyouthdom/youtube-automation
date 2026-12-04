@@ -1,0 +1,10 @@
+<svg viewBox="0 0 380 200" width="380" height="200" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M36 68 L344 68 C362 68, 368 84, 364 114 L364 168 L16 168 L16 114 C12 84, 18 68, 36 68 Z" stroke-width="4.5"/>
+    <path d="M44 128 L336 128 M56 68 L56 128 M324 68 L324 128" stroke-width="3.5"/>
+    <path d="M46 168 L46 186 M334 168 L334 186" stroke-width="4.5"/>
+    <rect x="290" y="156" width="26" height="14" rx="2" transform="rotate(-18 303 163)" stroke="{{muted}}" stroke-width="2.5"/>
+    <circle cx="90" cy="176" r="8" stroke="{{muted}}" stroke-width="2.5"/>
+  </g>
+</svg>

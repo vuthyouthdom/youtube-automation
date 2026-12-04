@@ -1,0 +1,36 @@
+{
+  "scene_type": "dialogue_scene",
+  "style": "thought_bubble_clash",
+  "description": "Two figures facing off with alternating thought clouds (comfort excuse vs reality check).",
+  "source_refs": [
+    "ex1YT5C5Fvw/sheet_002",
+    "bB6sNC0-e1k/sheet_010"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "dialogue_svg",
+      "position": [
+        960,
+        540
+      ]
+    },
+    {
+      "track": "V4",
+      "role": "bubble_b",
+      "delay_s": 0.9
+    }
+  ],
+  "sfx": [
+    {
+      "file": "pop.wav",
+      "offset_s": 0.0
+    },
+    {
+      "file": "pop.wav",
+      "offset_s": 0.9
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

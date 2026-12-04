@@ -35,14 +35,15 @@ description: Batched visual collection + live FilmCraft timeline assembly (30–
      "$ROOT/tools/visuals/manifest.py" \
      --script ../script.md --words ../audio/words_tight.json --out manifest.json --batch-seconds 35
    ```
-2. Route every scene's `source_type` in `manifest.json` using this priority tree:
-   1. **`asset`**: Exact character cutout, icon, or reaction clip already exists in `channels/<slug>/assets/` (priority) or global `assets/` (fallback).
-   2. **`programmatic`**: 2D stick-figure sketches, charts, diagrams, stats, or comparisons → render via Python (`matplotlib` / `Pillow` / SVG) in `BRAND.md` hex colors (`1920x1080`). *(Never use AI image gen for text/numbers.)*
-   3. **`screenshot`**: Real webpage, article, tweet, or app UI → capture `1920x1080` via `tools/visuals/snap.py` (Playwright default) or `browser` subagent.
-   4. **`archival`**: Real history, people, maps, or vintage footage → fetch via `tools/visuals/archival.py` (Wikimedia Commons / NASA; skip CC-NC) and log attribution in `visuals/credits.md`.
-   5. **`ai_image`**: Custom 2D illustration/scene → generate `16:9` via `image-generator` subagent using `BRAND.md` Style DNA. **Skip `ai_image` if `BRAND.md` bans AI illustrations** — route to `programmatic`, `asset`, or `motion_card` instead.
-   6. **`motion_card`**: Pure kinetic text/callout scene (e.g., 1–5 word punch cards on `BRAND.md` background) → rendered directly as FilmCraft text/title clips.
-   7. **`manual`**: Proprietary screen recording or custom footage only the user has.
+2. Route every scene's `source_type` in `manifest.json` using the **8 Full-Stage Scene Types** (`docs/scene-architecture.md`) and this source priority tree:
+   1. **`asset`**: Exact character asset or reaction meme MP4 already exists in `channels/<slug>/assets/` (priority) or global `assets/` (fallback). Used for `meme_cutaway` (`60–65%` centered) and `inset_reaction` (`30–40%` tucked near gesture).
+   2. **`scene_svg`**: Check `library/catalog.json` (`library_tool.py list/search`) and compose from `library/scenes/<type>/<style>/` + `library/props/` (`library_tool.py compose` or `render_scene.py --theme <theme>`) into `1920x1080` transparent PNGs. **Always inspect rendered scene PNGs via `read_file` before placing.**
+   3. **`programmatic`**: Handwritten/clean `text_punch`, `additive_text`, `stat_counter`, `book_cover`, `red_x`, or `split_arrow` → render via `tools/visuals/render_shot.py` in `BRAND.md` hex colors (`1920x1080`). *(Never use AI image gen for text/numbers.)*
+   4. **`screenshot`**: Real webpage, article, tweet, or app UI → capture `1920x1080` via `tools/visuals/snap.py` (Playwright default) or `browser` subagent.
+   5. **`archival`**: Real history, people, maps, or vintage footage → fetch via `tools/visuals/archival.py` (Wikimedia Commons / NASA; skip CC-NC) and log attribution in `visuals/credits.md`.
+   6. **`ai_image`**: Custom 2D illustration/scene → generate `16:9` via `image-generator` subagent using `BRAND.md` Style DNA. **Skip `ai_image` if `BRAND.md` bans AI illustrations** — route to `scene_svg`, `programmatic`, or `asset` instead.
+   7. **`motion_card`**: Pure kinetic text/callout scene (`text_punch` centered at `[960, 540]`).
+   8. **`manual`**: Proprietary screen recording or custom footage only the user has.
 3. If `GOOGLE_SHEET_ID` is set in `.env`, update Master Google Sheet `Status` → **`Editing`** (if not already `Editing`).
 
 ---
@@ -62,12 +63,12 @@ Process one `batch` at a time (`Batch 1`, `Batch 2`, ...), skipping batches alre
    - Run `check_visuals.py` or verify every non-`motion_card` file in the batch exists and is `1920x1080` (or valid aspect).
 2. **Import & Assemble Batch in FilmCraft (5-Layer Staggered `V2`–`V5` + `A2`)**:
    - `media_import` the batch's newly created transparent PNGs / raw meme MP4s.
-   - `command_batch` to place staggered layers on the timeline synced to `words_tight.json`:
-     - **`V2` (Base Scene / Backdrop / Left Anchor)**: Persistent left anchors (`x: 520`), blurred B-roll backdrops (`gaussian_blur`), or `split_arrow` bases (`0.0s`).
-     - **`V3` (Foreground Media)**: `60%` framed reaction MP4s (`drop_shadow`), UI cards (`ui_*`), real book covers (`book_cover`), `stat_counter`, and right-side swaps (`x: 1320`).
-     - **`V4` (Additive Text / Captions / Labels)**: Word-by-word `additive_text` (`0.16–0.4s` word steps), strict 2-color `text_punch` PNGs, and `meme_caption` underlays (`+0.3–0.6s`).
-     - **`V5` (Markup & Impact Overlays)**: Hand-drawn `red_x` slam (`+0.4–0.8s`), chapter resets.
-     - **FilmCraft Motion & Effects**: Apply `drop_shadow`, `gaussian_blur` (`22 → 0` pop), `motion.scale` pop-in (`88 → 102`), slide-up UI takeover, or impact shake per `editing-motion` & `editing-effects`.
+   - `command_batch` to place staggered layers on the timeline synced to `words_tight.json` (never force a rigid 2-column left-character/right-text split):
+     - **`V2` (Full-Stage Scene / Backdrop / Base Term)**: Steady full-stage `scene_svg` (`stick_scene`, `dialogue_scene`, `diagram_scene`, zero `drop_shadow` on ink drawings) or blurred B-roll backdrop (`gaussian_blur`). No `0.25–0.35s` boil/blink frame loops.
+     - **`V3` (Centered Memes / Insets / Props)**: Full-focus centered `60–65%` `meme_cutaway` MP4s (`[960, 470]`, `drop_shadow`, `audio: false`), `30–40%` `inset_reaction` photos (`drop_shadow`), real `book_cover`s, `stat_counter`, or diagram connectors.
+     - **`V4` (Additive Text / Captions / Labels)**: Centered `text_punch` (`[960, 540]`), word-by-word `additive_text` (`0.16–0.4s` steps), centered `meme_caption` underlays (`[960, 895]`), and prop labels (`+0.3–0.6s`).
+     - **`V5` (Markup & Impact Overlays)**: Hand-drawn `red_x` slam (`+0.35–0.6s`) centered directly over the rejected `V2`/`V3` subject.
+     - **FilmCraft Motion & Effects**: Use `effects.setParam(..., keyframe: true, time: ticks)` for `motion.scale` drift (`98 → 103`), snappy pop-ins (`88 → 102`), `gaussian_blur` (`22 → 0`), `drop_shadow` on `V3`, and `lumetri` vignette on night/stuck beats per `editing-motion` & `editing-effects`.
      - **`A2` (SFX)**: Place `pop.wav`, `whoosh.wav`, `thud.wav` on ~40–60% of key cuts per `editing-sound`.
    - Save `.fcproj` and mark batch scenes `status: "assembled"` in `manifest.json`.
 3. **Live Review & Correction Gate**:

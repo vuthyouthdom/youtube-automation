@@ -1,0 +1,40 @@
+{
+  "scene_type": "inset_reaction",
+  "style": "thought_bubble_meme",
+  "description": "Character thinking with a real photo/meme nested inside a thought cloud.",
+  "source_refs": [
+    "hCSHuvDejGA/sheet_011"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "stick_thinker",
+      "position": [
+        960,
+        540
+      ]
+    },
+    {
+      "track": "V3",
+      "role": "inset_meme",
+      "delay_s": 0.3,
+      "position": [
+        780,
+        310
+      ],
+      "target_height_pct": 0.34,
+      "effects": [
+        "drop_shadow"
+      ],
+      "audio": false
+    }
+  ],
+  "sfx": [
+    {
+      "file": "pop.wav",
+      "offset_s": 0.3
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "blur_to_crisp_pop"
+}

@@ -1,0 +1,53 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <ellipse cx="230" cy="160" rx="42" ry="44" stroke-width="4.5"/>
+    <circle cx="216" cy="154" r="3.2" fill="{{ink}}" stroke="none"/>
+    <circle cx="244" cy="154" r="3.2" fill="{{ink}}" stroke="none"/>
+    <path d="M218 178 Q230 188 242 178" stroke-width="3.2"/>
+    <path d="M230 204 L230 366" stroke-width="4.8"/>
+    <path d="M228 240 C198 274, 202 312, 212 332" stroke-width="4.2"/>
+    <path d="M232 240 C278 236, 314 230, 344 226" stroke-width="4.2"/>
+    <path d="M230 366 C216 412, 206 450, 200 482" stroke-width="4.8"/>
+    <path d="M230 366 C244 412, 254 450, 260 482" stroke-width="4.8"/>
+    <ellipse cx="192" cy="485" rx="11" ry="4.5" stroke-width="3.8"/>
+    <ellipse cx="268" cy="485" rx="11" ry="4.5" stroke-width="3.8"/>
+        <g transform="translate(320 45) scale(0.82)">
+    <ellipse cx="280" cy="160" rx="42" ry="44" stroke-width="4.5"/>
+    <circle cx="266" cy="154" r="3.2" fill="{{ink}}" stroke="none"/>
+    <circle cx="294" cy="154" r="3.2" fill="{{ink}}" stroke="none"/>
+    <path d="M268 178 Q280 188 292 178" stroke-width="3.2"/>
+    <path d="M280 204 L280 366" stroke-width="4.8"/>
+    <path d="M278 240 C248 274, 252 312, 262 332" stroke-width="4.2"/>
+    <path d="M282 240 C308 272, 304 308, 296 330" stroke-width="4.2"/>
+    <path d="M280 366 C266 412, 256 450, 250 482" stroke-width="4.8"/>
+    <path d="M280 366 C294 412, 304 450, 310 482" stroke-width="4.8"/>
+    <ellipse cx="242" cy="485" rx="11" ry="4.5" stroke-width="3.8"/>
+    <ellipse cx="318" cy="485" rx="11" ry="4.5" stroke-width="3.8"/>
+    <ellipse cx="410" cy="160" rx="42" ry="44" stroke-width="4.5"/>
+    <circle cx="396" cy="154" r="3.2" fill="{{ink}}" stroke="none"/>
+    <circle cx="424" cy="154" r="3.2" fill="{{ink}}" stroke="none"/>
+    <path d="M398 182 Q410 176 422 182" stroke-width="3.2"/>
+    <path d="M410 204 L410 366" stroke-width="4.8"/>
+    <path d="M408 240 C378 274, 382 312, 392 332" stroke-width="4.2"/>
+    <path d="M412 240 C438 272, 434 308, 426 330" stroke-width="4.2"/>
+    <path d="M410 366 C396 412, 386 450, 380 482" stroke-width="4.8"/>
+    <path d="M410 366 C424 412, 434 450, 440 482" stroke-width="4.8"/>
+    <ellipse cx="372" cy="485" rx="11" ry="4.5" stroke-width="3.8"/>
+    <ellipse cx="448" cy="485" rx="11" ry="4.5" stroke-width="3.8"/>
+    <ellipse cx="540" cy="160" rx="42" ry="44" stroke-width="4.5"/>
+    <circle cx="526" cy="154" r="3.2" fill="{{ink}}" stroke="none"/>
+    <circle cx="554" cy="154" r="3.2" fill="{{ink}}" stroke="none"/>
+    <path d="M528 178 Q540 188 552 178" stroke-width="3.2"/>
+    <path d="M540 204 L540 366" stroke-width="4.8"/>
+    <path d="M538 240 C508 274, 512 312, 522 332" stroke-width="4.2"/>
+    <path d="M542 240 C568 272, 564 308, 556 330" stroke-width="4.2"/>
+    <path d="M540 366 C526 412, 516 450, 510 482" stroke-width="4.8"/>
+    <path d="M540 366 C554 412, 564 450, 570 482" stroke-width="4.8"/>
+    <ellipse cx="502" cy="485" rx="11" ry="4.5" stroke-width="3.8"/>
+    <ellipse cx="578" cy="485" rx="11" ry="4.5" stroke-width="3.8"/></g>
+        <text x="585" y="110" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="28" fill="{{purple}}" stroke="none" text-anchor="middle">EVERYONE ELSE ON STAGE</text>
+    
+  </g>
+</svg>

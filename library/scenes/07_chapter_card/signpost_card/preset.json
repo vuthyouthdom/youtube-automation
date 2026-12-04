@@ -1,0 +1,26 @@
+{
+  "scene_type": "chapter_card",
+  "style": "signpost_card",
+  "description": "Character standing beside a 2-arrow wooden signpost pointing into the next chapter.",
+  "source_refs": [
+    "bB6sNC0-e1k/sheet_025"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "signpost_svg",
+      "position": [
+        960,
+        540
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh.wav",
+      "offset_s": 0.0
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "vibration_flash_bridge"
+}

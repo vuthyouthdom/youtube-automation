@@ -1,0 +1,63 @@
+{
+  "description": "Reusable FilmCraft easing and transition bridge presets distilled from BEOGncyhwNo + r/NewTubers.",
+  "easings": {
+    "cubic_ease_out": {
+      "interpolation": "easeOut",
+      "inInfluence": 0.25,
+      "outInfluence": 0.75,
+      "notes": "Snappy pop-in or slide settling smoothly without robotic linear speed."
+    },
+    "overshoot_pop": {
+      "interpolation": "easeOut",
+      "keyframes": [
+        {"offset_s": 0.0, "scale": 70},
+        {"offset_s": 0.23, "scale": 110},
+        {"offset_s": 0.39, "scale": 100}
+      ],
+      "notes": "Sensei Finzar bounce pop (ciAywjey0cY): 70 -> 110 overshoot -> 100 settle."
+    },
+    "gentle_bezier_drift": {
+      "interpolation": "bezier",
+      "inInfluence": 0.4,
+      "outInfluence": 0.4,
+      "notes": "Smooth continuous scale drift (98 -> 103) across steady 2-4s stick_scene beats."
+    }
+  },
+  "bridges": {
+    "vibration_flash_bridge": {
+      "duration_s": 0.12,
+      "sfx": "whoosh.wav",
+      "effects": [
+        {"id": "brightness_contrast", "param": "brightness", "from": 65, "to": 0},
+        {"id": "directional_blur", "param": "length", "from": 30, "to": 0, "direction": 0},
+        {"id": "camera_shake", "param": "amount", "from": 18, "to": 0, "frequency": 14, "motion_blur": 0.5}
+      ],
+      "use_on": ["chapter_card", "major_scene_reset", "meme_cutaway"]
+    },
+    "directional_blur_pop": {
+      "duration_s": 0.15,
+      "sfx": "whoosh.wav",
+      "effects": [
+        {"id": "directional_blur", "param": "length", "from": 35, "to": 0, "direction": 90},
+        {"id": "motion", "param": "scale_offset", "from": -8, "to": 0, "easing": "cubic_ease_out"}
+      ],
+      "use_on": ["meme_cutaway", "diagram_scene", "dialogue_scene"]
+    },
+    "blur_to_crisp_pop": {
+      "duration_s": 0.15,
+      "sfx": "pop.wav",
+      "effects": [
+        {"id": "gaussian_blur", "param": "blurriness", "from": 22, "to": 0},
+        {"id": "motion", "param": "scale_offset", "from": -10, "to": 2, "easing": "cubic_ease_out"}
+      ],
+      "use_on": ["text_punch", "inset_reaction", "red_x_slam"]
+    },
+    "rounded_meme_card": {
+      "effects": [
+        {"id": "rounded_crop", "params": {"radius": 32, "feather": 0}},
+        {"id": "drop_shadow", "params": {"opacity": 45, "direction": 135, "distance": 8, "softness": 20}}
+      ],
+      "use_on": ["meme_cutaway/centered_framed", "meme_cutaway/labeled_meme", "inset_reaction"]
+    }
+  }
+}

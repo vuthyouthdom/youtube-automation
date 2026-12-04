@@ -1,0 +1,1141 @@
+{
+  "scene_count": 32,
+  "prop_count": 26,
+  "props": [
+    "fitness_life/barbell",
+    "fitness_life/bleachers",
+    "fitness_life/flag",
+    "fitness_life/punching_bag",
+    "fitness_life/sports_car",
+    "fitness_life/stairs_flag",
+    "fitness_life/trophy",
+    "markup/bracket_vertical",
+    "markup/brick_wall",
+    "markup/curved_arrow",
+    "markup/pie_80_20",
+    "markup/red_x",
+    "markup/signpost_2way",
+    "mind_devices/alarm_clock",
+    "mind_devices/brain_pink",
+    "mind_devices/broken_mirror",
+    "mind_devices/hourglass",
+    "mind_devices/smartphone_glow",
+    "mind_devices/thought_cloud",
+    "rooms/armchair_tv",
+    "rooms/bed",
+    "rooms/couch_messy",
+    "rooms/desk_monitor",
+    "rooms/door",
+    "rooms/moon_window",
+    "rooms/nightstand_clock"
+  ],
+  "bridges_ref": "library/scenes/_bridges.json",
+  "easings": [
+    "cubic_ease_out",
+    "overshoot_pop",
+    "gentle_bezier_drift"
+  ],
+  "bridges": [
+    "vibration_flash_bridge",
+    "directional_blur_pop",
+    "blur_to_crisp_pop",
+    "rounded_meme_card"
+  ],
+  "scenes": [
+    {
+      "scene_type": "stick_scene",
+      "style": "crowd_audience",
+      "folder": "library/scenes/01_stick_scene/crowd_audience",
+      "description": "One speaker/brain facing a crowd of 3-4 stick figures or distracted viewers.",
+      "easing": "gentle_bezier_drift",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "bB6sNC0-e1k/sheet_010",
+        "MGXwxwYMgfU/sheet_025"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "scene_svg",
+          "position": [
+            960,
+            540
+          ],
+          "motion": {
+            "scale_drift": [
+              98,
+              102
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "scene_type": "stick_scene",
+      "style": "environment_room",
+      "folder": "library/scenes/01_stick_scene/environment_room",
+      "description": "Character anchored inside a full room environment (bed+moon+clock, desk+monitor, armchair+TV).",
+      "easing": "gentle_bezier_drift",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "ex1YT5C5Fvw/sheet_001",
+        "8atK0pF4oJY/sheet_001",
+        "MGXwxwYMgfU/sheet_025"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "scene_svg",
+          "position": [
+            960,
+            540
+          ],
+          "motion": {
+            "scale_drift": [
+              98,
+              103
+            ]
+          }
+        },
+        {
+          "track": "V4",
+          "role": "prop_label",
+          "delay_s": 0.4,
+          "position": [
+            960,
+            120
+          ]
+        }
+      ]
+    },
+    {
+      "scene_type": "stick_scene",
+      "style": "metaphor_action",
+      "folder": "library/scenes/01_stick_scene/metaphor_action",
+      "description": "Character physically acting out a literal metaphor (bleachers vs field, stairs+flag, pushing/pulling weight).",
+      "easing": "gentle_bezier_drift",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "MGXwxwYMgfU/sheet_002",
+        "bB6sNC0-e1k/sheet_010",
+        "KyxYdicOzTg/sheet_015"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "scene_svg",
+          "position": [
+            960,
+            540
+          ],
+          "motion": {
+            "scale_drift": [
+              98,
+              103
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "scene_type": "stick_scene",
+      "style": "mirror_self",
+      "folder": "library/scenes/01_stick_scene/mirror_self",
+      "description": "Character facing a standing/cracked mirror confronting inner critic, gears, or future self.",
+      "easing": "gentle_bezier_drift",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "bB6sNC0-e1k/sheet_025",
+        "8atK0pF4oJY/sheet_002",
+        "8atK0pF4oJY/sheet_005"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "scene_svg",
+          "position": [
+            960,
+            540
+          ],
+          "motion": {
+            "scale_drift": [
+              100,
+              105
+            ]
+          }
+        },
+        {
+          "track": "V4",
+          "role": "reflection_text",
+          "delay_s": 0.45
+        }
+      ]
+    },
+    {
+      "scene_type": "dialogue_scene",
+      "style": "mentor_helper",
+      "folder": "library/scenes/02_dialogue_scene/mentor_helper",
+      "description": "Calm figure handing a prop/tool (or pointing to an exit) to an overwhelmed seated/standing figure.",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "MGXwxwYMgfU/sheet_002",
+        "bB6sNC0-e1k/sheet_025"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "helper_svg",
+          "position": [
+            960,
+            540
+          ]
+        }
+      ]
+    },
+    {
+      "scene_type": "dialogue_scene",
+      "style": "presenter_whiteboard",
+      "folder": "library/scenes/02_dialogue_scene/presenter_whiteboard",
+      "description": "Character holding pointer stick beside a large crisp board displaying the core rule or question.",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "MGXwxwYMgfU/sheet_025",
+        "Qg1nFGl-YZc/sheet_002"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "presenter_svg",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V4",
+          "role": "board_text",
+          "delay_s": 0.35
+        }
+      ]
+    },
+    {
+      "scene_type": "dialogue_scene",
+      "style": "thought_bubble_clash",
+      "folder": "library/scenes/02_dialogue_scene/thought_bubble_clash",
+      "description": "Two figures facing off with alternating thought clouds (comfort excuse vs reality check).",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "ex1YT5C5Fvw/sheet_002",
+        "bB6sNC0-e1k/sheet_010"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "dialogue_svg",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V4",
+          "role": "bubble_b",
+          "delay_s": 0.9
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "additive_bracket_list",
+      "folder": "library/scenes/03_diagram_scene/additive_bracket_list",
+      "description": "Stacked list items grouped by a hand-drawn vertical bracket summing to a punchline outcome.",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "hCSHuvDejGA/sheet_011"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "rows",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "bracket",
+          "delay_s": 0.6
+        },
+        {
+          "track": "V4",
+          "role": "total",
+          "delay_s": 1.0
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "blurred_box_zoom",
+      "folder": "library/scenes/03_diagram_scene/blurred_box_zoom",
+      "description": "Flowchart of blurred boxes connected by arrows; camera zooms into one box as its text snaps crisp (ciAywjey0cY).",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "ciAywjey0cY/transcript"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "blurred_flowchart",
+          "position": [
+            960,
+            540
+          ],
+          "effects": [
+            "gaussian_blur"
+          ],
+          "blurriness": 14,
+          "motion": {
+            "dolly_zoom": [
+              100,
+              145
+            ]
+          }
+        },
+        {
+          "track": "V3",
+          "role": "sharp_target_box",
+          "delay_s": 0.35,
+          "position": [
+            960,
+            540
+          ],
+          "effects": [
+            "drop_shadow",
+            "gaussian_blur"
+          ],
+          "blur_pop": [
+            22,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "chart_or_pie",
+      "folder": "library/scenes/03_diagram_scene/chart_or_pie",
+      "description": "Hand-drawn rising streak bars, downward control curve, or 80/20 pie diagram next to character.",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "ex1YT5C5Fvw/sheet_010",
+        "MGXwxwYMgfU/sheet_007",
+        "MGXwxwYMgfU/sheet_025"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "chart_svg",
+          "position": [
+            960,
+            540
+          ],
+          "motion": {
+            "scale_drift": [
+              98,
+              103
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "equation_compare",
+      "folder": "library/scenes/03_diagram_scene/equation_compare",
+      "description": "Visual equation comparing two concepts/props side-by-side: [Left] = [Right] or [Left] \u2260 [Right].",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "MGXwxwYMgfU/sheet_006",
+        "MGXwxwYMgfU/sheet_003"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "left_term",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "operator",
+          "delay_s": 0.35
+        },
+        {
+          "track": "V4",
+          "role": "right_term",
+          "delay_s": 0.7
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "hub_and_spokes",
+      "folder": "library/scenes/03_diagram_scene/hub_and_spokes",
+      "description": "Central hero prop shooting hand-drawn arrows outward to 3 distinct outcomes or habits.",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "bB6sNC0-e1k/sheet_010",
+        "bB6sNC0-e1k/sheet_001"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "hub",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "spokes",
+          "delay_s": 0.4
+        },
+        {
+          "track": "V4",
+          "role": "outcomes",
+          "delay_s": 0.8
+        }
+      ]
+    },
+    {
+      "scene_type": "diagram_scene",
+      "style": "timeline_steps",
+      "folder": "library/scenes/03_diagram_scene/timeline_steps",
+      "description": "Horizontal progression cards (DAY 1 -> DAY 2 -> DAY 3 or AGE 20 -> 24 -> 28) linked by arrows.",
+      "easing": "cubic_ease_out",
+      "bridge": "directional_blur_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "MGXwxwYMgfU/sheet_007",
+        "Qg1nFGl-YZc/sheet_002"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "step_1",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "step_2",
+          "delay_s": 0.4
+        },
+        {
+          "track": "V4",
+          "role": "step_3",
+          "delay_s": 0.8
+        }
+      ]
+    },
+    {
+      "scene_type": "inset_reaction",
+      "style": "ken_burns_archival",
+      "folder": "library/scenes/04_inset_reaction/ken_burns_archival",
+      "description": "Documentary/archival photo, newspaper clipping, or study card with subtle Ken Burns scale drift and rounded shadow.",
+      "easing": "gentle_bezier_drift",
+      "bridge": "rounded_meme_card",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "bB6sNC0-e1k/sheet_002",
+        "web_faceless_taxonomy/documentary"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "blurred_doc_backdrop",
+          "position": [
+            960,
+            540
+          ],
+          "effects": [
+            "gaussian_blur"
+          ],
+          "blurriness": 28
+        },
+        {
+          "track": "V3",
+          "role": "archival_cutout",
+          "position": [
+            960,
+            480
+          ],
+          "target_height_pct": 0.6,
+          "effects": [
+            "rounded_crop",
+            "drop_shadow"
+          ],
+          "motion": {
+            "scale_drift": [
+              100,
+              108
+            ]
+          }
+        },
+        {
+          "track": "V4",
+          "role": "source_citation_label",
+          "delay_s": 0.3,
+          "position": [
+            960,
+            895
+          ]
+        }
+      ]
+    },
+    {
+      "scene_type": "inset_reaction",
+      "style": "presenter_plus_card",
+      "folder": "library/scenes/04_inset_reaction/presenter_plus_card",
+      "description": "Character pointing directly at a small 35-45% real photo, book cover, or webpage snap.",
+      "easing": "cubic_ease_out",
+      "bridge": "blur_to_crisp_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "bB6sNC0-e1k/sheet_002",
+        "hCSHuvDejGA/sheet_011"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "stick_pointer",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "inset_card",
+          "delay_s": 0.25,
+          "position": [
+            1280,
+            460
+          ],
+          "target_height_pct": 0.48,
+          "effects": [
+            "drop_shadow"
+          ]
+        },
+        {
+          "track": "V4",
+          "role": "caption",
+          "delay_s": 0.45,
+          "position": [
+            1280,
+            810
+          ]
+        }
+      ]
+    },
+    {
+      "scene_type": "inset_reaction",
+      "style": "screen_recording_zoom",
+      "folder": "library/scenes/04_inset_reaction/screen_recording_zoom",
+      "description": "Browser/app screen recording or screenshot with smart zoom-in to the active UI button/stat + click highlight.",
+      "easing": "cubic_ease_out",
+      "bridge": "rounded_meme_card",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "hCSHuvDejGA/sheet_006",
+        "web_faceless_taxonomy/screen_recording"
+      ],
+      "layers": [
+        {
+          "track": "V3",
+          "role": "ui_screen_capture",
+          "position": [
+            960,
+            540
+          ],
+          "target_height_pct": 0.72,
+          "effects": [
+            "rounded_crop",
+            "drop_shadow"
+          ],
+          "motion": {
+            "smart_zoom": [
+              100,
+              145
+            ]
+          }
+        },
+        {
+          "track": "V4",
+          "role": "click_ring_or_callout",
+          "delay_s": 0.45
+        }
+      ]
+    },
+    {
+      "scene_type": "inset_reaction",
+      "style": "shrug_plus_float",
+      "folder": "library/scenes/04_inset_reaction/shrug_plus_float",
+      "description": "Expressive shrugging character center-left with small 35% square photo/meme tucked near gesture.",
+      "easing": "cubic_ease_out",
+      "bridge": "blur_to_crisp_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "MGXwxwYMgfU/sheet_006"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "stick_shrug",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "inset_meme",
+          "delay_s": 0.25,
+          "position": [
+            1230,
+            355
+          ],
+          "target_height_pct": 0.36,
+          "effects": [
+            "drop_shadow"
+          ],
+          "audio": false
+        },
+        {
+          "track": "V4",
+          "role": "caption",
+          "delay_s": 0.45,
+          "position": [
+            1230,
+            595
+          ]
+        }
+      ]
+    },
+    {
+      "scene_type": "inset_reaction",
+      "style": "thought_bubble_meme",
+      "folder": "library/scenes/04_inset_reaction/thought_bubble_meme",
+      "description": "Character thinking with a real photo/meme nested inside a thought cloud.",
+      "easing": "cubic_ease_out",
+      "bridge": "blur_to_crisp_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "hCSHuvDejGA/sheet_011"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "stick_thinker",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V3",
+          "role": "inset_meme",
+          "delay_s": 0.3,
+          "position": [
+            780,
+            310
+          ],
+          "target_height_pct": 0.34,
+          "effects": [
+            "drop_shadow"
+          ],
+          "audio": false
+        }
+      ]
+    },
+    {
+      "scene_type": "meme_cutaway",
+      "style": "blurred_broll_overlay",
+      "folder": "library/scenes/05_meme_cutaway/blurred_broll_overlay",
+      "description": "Full-bleed B-roll / photo blurred via gaussian_blur (30) behind crisp centered kinetic text.",
+      "easing": "cubic_ease_out",
+      "bridge": "rounded_meme_card",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "hCSHuvDejGA/sheet_011",
+        "hCSHuvDejGA/sheet_002"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "broll_bg",
+          "position": [
+            960,
+            540
+          ],
+          "scale": 100,
+          "effects": [
+            "gaussian_blur"
+          ],
+          "blurriness": 30
+        },
+        {
+          "track": "V4",
+          "role": "sharp_overlay_text",
+          "delay_s": 0.2,
+          "position": [
+            960,
+            540
+          ]
+        }
+      ]
+    },
+    {
+      "scene_type": "meme_cutaway",
+      "style": "centered_framed",
+      "folder": "library/scenes/05_meme_cutaway/centered_framed",
+      "description": "Full-focus centered meme MP4 @ 62% frame height with drop_shadow + optional bottom caption (zero stickman).",
+      "easing": "cubic_ease_out",
+      "bridge": "rounded_meme_card",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "MGXwxwYMgfU/sheet_006",
+        "MGXwxwYMgfU/sheet_007"
+      ],
+      "layers": [
+        {
+          "track": "V3",
+          "role": "meme_video",
+          "position": [
+            960,
+            470
+          ],
+          "target_height_pct": 0.62,
+          "audio": false,
+          "effects": [
+            "rounded_crop",
+            "drop_shadow"
+          ],
+          "motion": {
+            "scale_drift": [
+              0,
+              6
+            ]
+          }
+        },
+        {
+          "track": "V4",
+          "role": "meme_caption",
+          "delay_s": 0.3,
+          "position": [
+            960,
+            895
+          ],
+          "scale": 85
+        }
+      ]
+    },
+    {
+      "scene_type": "meme_cutaway",
+      "style": "labeled_meme",
+      "folder": "library/scenes/05_meme_cutaway/labeled_meme",
+      "description": "Full-frame meme cutaway with 1-2 superimposed role tags (e.g. 'YOU' vs 'THE FEED').",
+      "easing": "cubic_ease_out",
+      "bridge": "rounded_meme_card",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "hCSHuvDejGA/sheet_001"
+      ],
+      "layers": [
+        {
+          "track": "V3",
+          "role": "meme_video",
+          "position": [
+            960,
+            520
+          ],
+          "target_height_pct": 0.65,
+          "audio": false,
+          "effects": [
+            "rounded_crop",
+            "drop_shadow"
+          ]
+        },
+        {
+          "track": "V4",
+          "role": "floating_tags",
+          "delay_s": 0.35
+        }
+      ]
+    },
+    {
+      "scene_type": "text_punch",
+      "style": "additive_word_build",
+      "folder": "library/scenes/06_text_punch/additive_word_build",
+      "description": "Word-by-word accumulation synced tightly to words_tight.json (0.16-0.4s steps).",
+      "easing": "cubic_ease_out",
+      "bridge": "blur_to_crisp_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "hCSHuvDejGA/sheet_002"
+      ],
+      "layers": [
+        {
+          "track": "V4",
+          "role": "additive_steps",
+          "position": [
+            960,
+            540
+          ],
+          "step_s": 0.35
+        }
+      ]
+    },
+    {
+      "scene_type": "text_punch",
+      "style": "blunt_center",
+      "folder": "library/scenes/06_text_punch/blunt_center",
+      "description": "Centered 1-4 word contrarian punch on clean whitespace with 0.15s gaussian_blur pop.",
+      "easing": "cubic_ease_out",
+      "bridge": "blur_to_crisp_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "ex1YT5C5Fvw/sheet_002",
+        "ex1YT5C5Fvw/sheet_010",
+        "MGXwxwYMgfU/sheet_001"
+      ],
+      "layers": [
+        {
+          "track": "V4",
+          "role": "text_punch",
+          "position": [
+            960,
+            540
+          ],
+          "effects": [
+            "gaussian_blur"
+          ],
+          "motion": {
+            "scale_pop": [
+              92,
+              102
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "scene_type": "text_punch",
+      "style": "callout_pointer",
+      "folder": "library/scenes/06_text_punch/callout_pointer",
+      "description": "Stickman peeking or leaning in from left-center pointing toward a bold rhetorical question.",
+      "easing": "cubic_ease_out",
+      "bridge": "blur_to_crisp_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "MGXwxwYMgfU/sheet_015"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "callout_svg",
+          "position": [
+            960,
+            540
+          ],
+          "motion": {
+            "scale_pop": [
+              94,
+              102
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "scene_type": "text_punch",
+      "style": "sticky_header_stage",
+      "folder": "library/scenes/06_text_punch/sticky_header_stage",
+      "description": "Persistent small top-center heading anchoring 2-3 quick mini-scenes swapping underneath.",
+      "easing": "cubic_ease_out",
+      "bridge": "blur_to_crisp_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "ex1YT5C5Fvw/sheet_006",
+        "ex1YT5C5Fvw/sheet_010"
+      ],
+      "layers": [
+        {
+          "track": "V4",
+          "role": "sticky_header",
+          "position": [
+            960,
+            130
+          ]
+        },
+        {
+          "track": "V2",
+          "role": "stage_scene",
+          "position": [
+            960,
+            620
+          ]
+        }
+      ]
+    },
+    {
+      "scene_type": "chapter_card",
+      "style": "held_sign_card",
+      "folder": "library/scenes/07_chapter_card/held_sign_card",
+      "description": "Character sitting/reading or standing while holding up a big overhead chapter placard.",
+      "easing": "cubic_ease_out",
+      "bridge": "vibration_flash_bridge",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "bB6sNC0-e1k/sheet_010",
+        "MGXwxwYMgfU/sheet_006"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "held_sign_svg",
+          "position": [
+            960,
+            540
+          ]
+        }
+      ]
+    },
+    {
+      "scene_type": "chapter_card",
+      "style": "hero_prop_card",
+      "folder": "library/scenes/07_chapter_card/hero_prop_card",
+      "description": "Chapter heading top, large custom hero prop SVG center, subtitle bottom on clean reset canvas.",
+      "easing": "cubic_ease_out",
+      "bridge": "vibration_flash_bridge",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "MGXwxwYMgfU/sheet_006",
+        "MGXwxwYMgfU/sheet_025"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "hero_prop_card",
+          "position": [
+            960,
+            540
+          ],
+          "motion": {
+            "scale_pop": [
+              92,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "scene_type": "chapter_card",
+      "style": "minimal_text_card",
+      "folder": "library/scenes/07_chapter_card/minimal_text_card",
+      "description": "Ultra-clean centered typography reset on bare background canvas.",
+      "easing": "cubic_ease_out",
+      "bridge": "vibration_flash_bridge",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "hCSHuvDejGA/sheet_002",
+        "ex1YT5C5Fvw/sheet_010"
+      ],
+      "layers": [
+        {
+          "track": "V4",
+          "role": "chapter_text",
+          "position": [
+            960,
+            540
+          ],
+          "motion": {
+            "scale_pop": [
+              92,
+              100
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "scene_type": "chapter_card",
+      "style": "signpost_card",
+      "folder": "library/scenes/07_chapter_card/signpost_card",
+      "description": "Character standing beside a 2-arrow wooden signpost pointing into the next chapter.",
+      "easing": "cubic_ease_out",
+      "bridge": "vibration_flash_bridge",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "bB6sNC0-e1k/sheet_025"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "signpost_svg",
+          "position": [
+            960,
+            540
+          ]
+        }
+      ]
+    },
+    {
+      "scene_type": "red_x_slam",
+      "style": "slam_over_scene",
+      "folder": "library/scenes/08_red_x_slam/slam_over_scene",
+      "description": "Giant #EF4444 Red X slammed directly on top of the active V2/V3 scene or prop + thud.wav.",
+      "easing": "cubic_ease_out",
+      "bridge": "blur_to_crisp_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "MGXwxwYMgfU/sheet_006",
+        "ex1YT5C5Fvw/sheet_002"
+      ],
+      "layers": [
+        {
+          "track": "V5",
+          "role": "red_x",
+          "delay_s": 0.4,
+          "position": [
+            960,
+            540
+          ],
+          "motion": {
+            "scale_pop": [
+              84,
+              104
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "scene_type": "red_x_slam",
+      "style": "strikethrough_text",
+      "folder": "library/scenes/08_red_x_slam/strikethrough_text",
+      "description": "Horizontal #EF4444 marker strike slashing directly through a false clich\u00e9 or excuse.",
+      "easing": "cubic_ease_out",
+      "bridge": "blur_to_crisp_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "bB6sNC0-e1k/sheet_002"
+      ],
+      "layers": [
+        {
+          "track": "V4",
+          "role": "text_phrase",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V5",
+          "role": "strike_line",
+          "delay_s": 0.35,
+          "position": [
+            960,
+            540
+          ]
+        }
+      ]
+    },
+    {
+      "scene_type": "red_x_slam",
+      "style": "thought_bubble_crossed",
+      "folder": "library/scenes/08_red_x_slam/thought_bubble_crossed",
+      "description": "Character imagining a fake goal/shortcut inside a thought cloud crossed out by a Red X.",
+      "easing": "cubic_ease_out",
+      "bridge": "blur_to_crisp_pop",
+      "has_template_svg": true,
+      "has_preview": true,
+      "source_refs": [
+        "MGXwxwYMgfU/sheet_025"
+      ],
+      "layers": [
+        {
+          "track": "V2",
+          "role": "scene_svg",
+          "position": [
+            960,
+            540
+          ]
+        },
+        {
+          "track": "V5",
+          "role": "red_x_bubble",
+          "delay_s": 0.45
+        }
+      ]
+    }
+  ]
+}

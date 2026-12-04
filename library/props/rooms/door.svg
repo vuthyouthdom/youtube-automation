@@ -1,0 +1,9 @@
+<svg viewBox="0 0 140 240" width="140" height="240" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <rect x="16" y="14" width="108" height="214" rx="3" stroke-width="4.5"/>
+    <rect x="30" y="30" width="80" height="82" stroke-width="2.8"/>
+    <rect x="30" y="128" width="80" height="82" stroke-width="2.8"/>
+    <circle cx="106" cy="126" r="5" stroke-width="3"/>
+  </g>
+</svg>

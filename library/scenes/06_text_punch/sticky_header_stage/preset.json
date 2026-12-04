@@ -1,0 +1,35 @@
+{
+  "scene_type": "text_punch",
+  "style": "sticky_header_stage",
+  "description": "Persistent small top-center heading anchoring 2-3 quick mini-scenes swapping underneath.",
+  "source_refs": [
+    "ex1YT5C5Fvw/sheet_006",
+    "ex1YT5C5Fvw/sheet_010"
+  ],
+  "layers": [
+    {
+      "track": "V4",
+      "role": "sticky_header",
+      "position": [
+        960,
+        130
+      ]
+    },
+    {
+      "track": "V2",
+      "role": "stage_scene",
+      "position": [
+        960,
+        620
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "file": "pop.wav",
+      "offset_s": 0.0
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "blur_to_crisp_pop"
+}

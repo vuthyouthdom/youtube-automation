@@ -1,0 +1,22 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <ellipse cx="250" cy="162" rx="42" ry="44" stroke-width="4.5"/>
+    <circle cx="236" cy="156" r="3.2" fill="{{ink}}" stroke="none"/>
+    <circle cx="264" cy="156" r="3.2" fill="{{ink}}" stroke="none"/>
+    <path d="M238 180 Q250 190 262 180" stroke-width="3.2"/>
+    <path d="M250 206 L250 368" stroke-width="4.8"/>
+    <path d="M248 242 C218 276, 222 314, 232 334" stroke-width="4.2"/>
+    <path d="M252 242 C298 238, 334 232, 364 228" stroke-width="4.2"/>
+    <path d="M250 368 C236 414, 226 452, 220 484" stroke-width="4.8"/>
+    <path d="M250 368 C264 414, 274 452, 280 484" stroke-width="4.8"/>
+    <ellipse cx="212" cy="487" rx="11" ry="4.5" stroke-width="3.8"/>
+    <ellipse cx="288" cy="487" rx="11" ry="4.5" stroke-width="3.8"/>
+        <line x1="364" y1="228" x2="438" y2="188" stroke-width="3.5"/>
+        <rect x="440" y="96" width="380" height="236" rx="8" stroke-width="4.5" fill="{{bg}}"/>
+        <text x="630" y="206" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="38" fill="{{purple}}" stroke="none" text-anchor="middle">THE TRUTH?</text>
+        <text x="630" y="256" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="30" fill="{{ink}}" stroke="none" text-anchor="middle">ONE UGLY REP TODAY.</text>
+    
+  </g>
+</svg>

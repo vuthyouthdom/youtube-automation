@@ -1,0 +1,45 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "timeline_steps",
+  "description": "Horizontal progression cards (DAY 1 -> DAY 2 -> DAY 3 or AGE 20 -> 24 -> 28) linked by arrows.",
+  "source_refs": [
+    "MGXwxwYMgfU/sheet_007",
+    "Qg1nFGl-YZc/sheet_002"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "step_1",
+      "position": [
+        960,
+        540
+      ]
+    },
+    {
+      "track": "V3",
+      "role": "step_2",
+      "delay_s": 0.4
+    },
+    {
+      "track": "V4",
+      "role": "step_3",
+      "delay_s": 0.8
+    }
+  ],
+  "sfx": [
+    {
+      "file": "pop.wav",
+      "offset_s": 0.0
+    },
+    {
+      "file": "pop.wav",
+      "offset_s": 0.4
+    },
+    {
+      "file": "thud.wav",
+      "offset_s": 0.8
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

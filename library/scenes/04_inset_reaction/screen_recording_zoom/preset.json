@@ -1,0 +1,29 @@
+{
+  "scene_type": "inset_reaction",
+  "style": "screen_recording_zoom",
+  "description": "Browser/app screen recording or screenshot with smart zoom-in to the active UI button/stat + click highlight.",
+  "source_refs": [
+    "hCSHuvDejGA/sheet_006",
+    "web_faceless_taxonomy/screen_recording"
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "rounded_meme_card",
+  "layers": [
+    {
+      "track": "V3",
+      "role": "ui_screen_capture",
+      "position": [960, 540],
+      "target_height_pct": 0.72,
+      "effects": ["rounded_crop", "drop_shadow"],
+      "motion": {"smart_zoom": [100, 145]}
+    },
+    {
+      "track": "V4",
+      "role": "click_ring_or_callout",
+      "delay_s": 0.45
+    }
+  ],
+  "sfx": [
+    {"file": "pop.wav", "offset_s": 0.45}
+  ]
+}

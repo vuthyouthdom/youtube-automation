@@ -1,0 +1,41 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "equation_compare",
+  "description": "Visual equation comparing two concepts/props side-by-side: [Left] = [Right] or [Left] \u2260 [Right].",
+  "source_refs": [
+    "MGXwxwYMgfU/sheet_006",
+    "MGXwxwYMgfU/sheet_003"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "left_term",
+      "position": [
+        960,
+        540
+      ]
+    },
+    {
+      "track": "V3",
+      "role": "operator",
+      "delay_s": 0.35
+    },
+    {
+      "track": "V4",
+      "role": "right_term",
+      "delay_s": 0.7
+    }
+  ],
+  "sfx": [
+    {
+      "file": "pop.wav",
+      "offset_s": 0.35
+    },
+    {
+      "file": "thud.wav",
+      "offset_s": 0.7
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

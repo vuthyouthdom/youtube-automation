@@ -1,0 +1,37 @@
+{
+  "scene_type": "inset_reaction",
+  "style": "ken_burns_archival",
+  "description": "Documentary/archival photo, newspaper clipping, or study card with subtle Ken Burns scale drift and rounded shadow.",
+  "source_refs": [
+    "bB6sNC0-e1k/sheet_002",
+    "web_faceless_taxonomy/documentary"
+  ],
+  "easing": "gentle_bezier_drift",
+  "bridge": "rounded_meme_card",
+  "layers": [
+    {
+      "track": "V2",
+      "role": "blurred_doc_backdrop",
+      "position": [960, 540],
+      "effects": ["gaussian_blur"],
+      "blurriness": 28
+    },
+    {
+      "track": "V3",
+      "role": "archival_cutout",
+      "position": [960, 480],
+      "target_height_pct": 0.6,
+      "effects": ["rounded_crop", "drop_shadow"],
+      "motion": {"scale_drift": [100, 108]}
+    },
+    {
+      "track": "V4",
+      "role": "source_citation_label",
+      "delay_s": 0.3,
+      "position": [960, 895]
+    }
+  ],
+  "sfx": [
+    {"file": "whoosh.wav", "offset_s": 0.0}
+  ]
+}

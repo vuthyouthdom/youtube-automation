@@ -1,0 +1,35 @@
+{
+  "scene_type": "red_x_slam",
+  "style": "strikethrough_text",
+  "description": "Horizontal #EF4444 marker strike slashing directly through a false clich\u00e9 or excuse.",
+  "source_refs": [
+    "bB6sNC0-e1k/sheet_002"
+  ],
+  "layers": [
+    {
+      "track": "V4",
+      "role": "text_phrase",
+      "position": [
+        960,
+        540
+      ]
+    },
+    {
+      "track": "V5",
+      "role": "strike_line",
+      "delay_s": 0.35,
+      "position": [
+        960,
+        540
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "file": "thud.wav",
+      "offset_s": 0.35
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "blur_to_crisp_pop"
+}

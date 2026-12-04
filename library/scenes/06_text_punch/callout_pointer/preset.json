@@ -1,0 +1,32 @@
+{
+  "scene_type": "text_punch",
+  "style": "callout_pointer",
+  "description": "Stickman peeking or leaning in from left-center pointing toward a bold rhetorical question.",
+  "source_refs": [
+    "MGXwxwYMgfU/sheet_015"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "callout_svg",
+      "position": [
+        960,
+        540
+      ],
+      "motion": {
+        "scale_pop": [
+          94,
+          102
+        ]
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "pop.wav",
+      "offset_s": 0.0
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "blur_to_crisp_pop"
+}

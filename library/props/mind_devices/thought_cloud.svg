@@ -1,0 +1,8 @@
+<svg viewBox="0 0 280 170" width="280" height="170" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <circle cx="26" cy="146" r="5" stroke-width="3"/>
+    <circle cx="44" cy="130" r="8" stroke-width="3"/>
+    <path d="M84 122 C48 122, 42 70, 80 60 C88 18, 168 14, 192 44 C224 20, 272 38, 266 78 C280 94, 268 134, 228 134 C204 152, 150 148, 130 136 C112 146, 90 136, 84 122 Z" stroke-width="4" fill="{{bg}}"/>
+  </g>
+</svg>

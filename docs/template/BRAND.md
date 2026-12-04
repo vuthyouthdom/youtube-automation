@@ -2,8 +2,9 @@
 
 ## 1. Format & Resolution
 - **Aspect & Canvas**: `16:9` (`3840x2160` 4K 60fps export for VP09/AV1 codec forcing)
-- **Visual Archetype**: <!-- 2D cutouts / Motion cards / Screen recordings / Slides / AI scenes -->
-- **Layout & Framing**: <!-- e.g., Full-bleed vs left-aligned X=-700 + right text zone; safe margins -->
+- **Visual Archetype**: <!-- Hand-drawn stick-man scenes | Dark-paper cutouts | Illustrated scenes | Motion cards -->
+- **Scene Grammar**: Uses the **8 Full-Stage Scene Types** (`stick_scene`, `dialogue_scene`, `diagram_scene`, `inset_reaction`, `meme_cutaway`, `text_punch`, `chapter_card`, `red_x_slam` — see `docs/scene-architecture.md`). Never glue a character to one side in a rigid 2-column split across the whole video.
+- **Layout & Framing**: Scene-driven full-stage framing (`x = 960` center for `meme_cutaway`, `text_punch`, `chapter_card`, and `stick_scene`; organic balance for `dialogue_scene`, `diagram_scene`, and `inset_reaction`).
 
 ## 2. Colors
 - **Background**: `#...` <!-- compound base layer so zero black gaps appear -->
@@ -17,9 +18,10 @@
 - **Caption Rule**: <!-- Synced word-by-word | key-phrase cards | bottom-third safe zone -->
 
 ## 4. Motion, Pacing & Camera
-- **Cut / Pattern-Interrupt Cadence**: Visual change every `3–6s`
-- **Camera / Easing**: <!-- Subtle zoom/pan defaults; zero seizure over-editing -->
-- **Visual Cues**: <!-- Arrows, highlights, reaction GIF rules (no back-to-back repeats) -->
+- **Cut / Pattern-Interrupt Cadence**: Small, unified full-stage scene every `1.5–4s` with additive layer entrances (`0.0s → +0.35s → +0.8s`).
+- **Character Liveness**: Steady per-beat scene PNGs with gentle FilmCraft `motion` scale/position drift (`100 → 104`); never cycle `0.25–0.35s` boil/blink frame loops or swap facial expressions every second.
+- **Camera / Easing**: `easeOut` pop-ins (`92 → 102` over `0.15s`), `gaussian_blur` (`22 → 0`), and `60–65%` centered `meme_cutaway` push-ins with `drop_shadow`.
+- **Visual Cues**: Build custom scene SVGs (`tools/visuals/render_scene.py`) with props/environments instead of relying only on sample expression poses; slam `#EF4444` Red `X` directly over rejected objects.
 
 ## 5. Sound & Audio
 - **Edge-TTS Voice**: `en-US-AndrewNeural` <!-- e.g., en-US-AndrewNeural, en-US-BrianNeural, en-US-AvaNeural -->

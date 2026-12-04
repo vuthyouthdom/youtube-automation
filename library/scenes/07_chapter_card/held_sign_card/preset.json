@@ -1,0 +1,27 @@
+{
+  "scene_type": "chapter_card",
+  "style": "held_sign_card",
+  "description": "Character sitting/reading or standing while holding up a big overhead chapter placard.",
+  "source_refs": [
+    "bB6sNC0-e1k/sheet_010",
+    "MGXwxwYMgfU/sheet_006"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "held_sign_svg",
+      "position": [
+        960,
+        540
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "file": "pop.wav",
+      "offset_s": 0.0
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "vibration_flash_bridge"
+}

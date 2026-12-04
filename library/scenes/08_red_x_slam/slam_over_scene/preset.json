@@ -1,0 +1,34 @@
+{
+  "scene_type": "red_x_slam",
+  "style": "slam_over_scene",
+  "description": "Giant #EF4444 Red X slammed directly on top of the active V2/V3 scene or prop + thud.wav.",
+  "source_refs": [
+    "MGXwxwYMgfU/sheet_006",
+    "ex1YT5C5Fvw/sheet_002"
+  ],
+  "layers": [
+    {
+      "track": "V5",
+      "role": "red_x",
+      "delay_s": 0.4,
+      "position": [
+        960,
+        540
+      ],
+      "motion": {
+        "scale_pop": [
+          84,
+          104
+        ]
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "thud.wav",
+      "offset_s": 0.4
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "blur_to_crisp_pop"
+}

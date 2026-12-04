@@ -1,0 +1,44 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "additive_bracket_list",
+  "description": "Stacked list items grouped by a hand-drawn vertical bracket summing to a punchline outcome.",
+  "source_refs": [
+    "hCSHuvDejGA/sheet_011"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "rows",
+      "position": [
+        960,
+        540
+      ]
+    },
+    {
+      "track": "V3",
+      "role": "bracket",
+      "delay_s": 0.6
+    },
+    {
+      "track": "V4",
+      "role": "total",
+      "delay_s": 1.0
+    }
+  ],
+  "sfx": [
+    {
+      "file": "pop.wav",
+      "offset_s": 0.2
+    },
+    {
+      "file": "pop.wav",
+      "offset_s": 0.6
+    },
+    {
+      "file": "thud.wav",
+      "offset_s": 1.0
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

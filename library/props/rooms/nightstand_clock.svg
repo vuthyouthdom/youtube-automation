@@ -1,0 +1,9 @@
+<svg viewBox="0 0 160 180" width="160" height="180" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <rect x="18" y="64" width="124" height="106" rx="4" stroke-width="4"/>
+    <path d="M34 110 L126 110" stroke-width="2.5"/>
+    <rect x="34" y="14" width="92" height="50" rx="6" stroke-width="3.5" fill="{{ink}}"/>
+    <text x="80" y="47" font-family="Courier New, monospace" font-size="23" font-weight="bold" fill="{{accent}}" stroke="none" text-anchor="middle">1:14</text>
+  </g>
+</svg>

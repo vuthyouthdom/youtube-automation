@@ -1,0 +1,33 @@
+{
+  "scene_type": "chapter_card",
+  "style": "hero_prop_card",
+  "description": "Chapter heading top, large custom hero prop SVG center, subtitle bottom on clean reset canvas.",
+  "source_refs": [
+    "MGXwxwYMgfU/sheet_006",
+    "MGXwxwYMgfU/sheet_025"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "hero_prop_card",
+      "position": [
+        960,
+        540
+      ],
+      "motion": {
+        "scale_pop": [
+          92,
+          100
+        ]
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh.wav",
+      "offset_s": 0.0
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "vibration_flash_bridge"
+}

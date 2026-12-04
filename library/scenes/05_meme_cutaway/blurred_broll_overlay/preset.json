@@ -1,0 +1,41 @@
+{
+  "scene_type": "meme_cutaway",
+  "style": "blurred_broll_overlay",
+  "description": "Full-bleed B-roll / photo blurred via gaussian_blur (30) behind crisp centered kinetic text.",
+  "source_refs": [
+    "hCSHuvDejGA/sheet_011",
+    "hCSHuvDejGA/sheet_002"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "broll_bg",
+      "position": [
+        960,
+        540
+      ],
+      "scale": 100,
+      "effects": [
+        "gaussian_blur"
+      ],
+      "blurriness": 30
+    },
+    {
+      "track": "V4",
+      "role": "sharp_overlay_text",
+      "delay_s": 0.2,
+      "position": [
+        960,
+        540
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh.wav",
+      "offset_s": 0.0
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "rounded_meme_card"
+}

@@ -1,0 +1,14 @@
+<svg viewBox="0 0 420 240" width="420" height="240" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- Armchair left -->
+    <path d="M30 84 L30 206 M124 134 L124 206 M30 154 L124 154 M30 112 L94 112 L106 154" stroke-width="4.5"/>
+    <!-- Stickman seated -->
+    <ellipse cx="74" cy="64" rx="28" ry="30" stroke-width="4"/>
+    <path d="M72 94 L72 152 M72 118 L120 124 M72 152 L116 152 L124 200" stroke-width="4"/>
+    <!-- TV stand + screen right -->
+    <rect x="276" y="42" width="110" height="120" rx="4" stroke-width="4"/>
+    <rect x="290" y="162" width="82" height="58" stroke-width="4"/>
+    <path d="M294 64 L366 64 M294 84 L366 84 M294 104 L366 104 M294 124 L366 124" stroke="{{purple}}" stroke-width="2.5"/>
+  </g>
+</svg>

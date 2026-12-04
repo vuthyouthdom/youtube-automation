@@ -1,0 +1,7 @@
+<svg viewBox="0 0 200 110" width="200" height="110" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M16 74 Q96 14 176 58" stroke="{{purple}}" stroke-width="4.5"/>
+    <polyline points="154,36 180,60 148,72" stroke="{{purple}}" stroke-width="4.5"/>
+  </g>
+</svg>

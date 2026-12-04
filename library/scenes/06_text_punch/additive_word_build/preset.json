@@ -1,0 +1,27 @@
+{
+  "scene_type": "text_punch",
+  "style": "additive_word_build",
+  "description": "Word-by-word accumulation synced tightly to words_tight.json (0.16-0.4s steps).",
+  "source_refs": [
+    "hCSHuvDejGA/sheet_002"
+  ],
+  "layers": [
+    {
+      "track": "V4",
+      "role": "additive_steps",
+      "position": [
+        960,
+        540
+      ],
+      "step_s": 0.35
+    }
+  ],
+  "sfx": [
+    {
+      "file": "thud.wav",
+      "offset_s": 0.7
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "blur_to_crisp_pop"
+}

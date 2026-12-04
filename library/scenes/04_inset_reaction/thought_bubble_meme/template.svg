@@ -1,0 +1,20 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <ellipse cx="660" cy="175" rx="42" ry="44" stroke-width="4.5"/>
+    <circle cx="646" cy="169" r="3.2" fill="{{ink}}" stroke="none"/>
+    <circle cx="674" cy="169" r="3.2" fill="{{ink}}" stroke="none"/>
+    <path d="M648 193 Q660 203 672 193" stroke-width="3.2"/>
+    <path d="M660 219 L660 381" stroke-width="4.8"/>
+    <path d="M658 255 C628 289, 632 327, 642 347" stroke-width="4.2"/>
+    <path d="M662 255 C688 287, 684 323, 676 345" stroke-width="4.2"/>
+    <path d="M660 381 C646 427, 636 465, 630 497" stroke-width="4.8"/>
+    <path d="M660 381 C674 427, 684 465, 690 497" stroke-width="4.8"/>
+    <ellipse cx="622" cy="500" rx="11" ry="4.5" stroke-width="3.8"/>
+    <ellipse cx="698" cy="500" rx="11" ry="4.5" stroke-width="3.8"/>
+        {{prop:mind_devices/thought_cloud@160,30,1.45}}
+        <text x="410" y="140" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="22" fill="{{purple}}" stroke="none" text-anchor="middle">MEME INSIDE THOUGHT</text>
+    
+  </g>
+</svg>

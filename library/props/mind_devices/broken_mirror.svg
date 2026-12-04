@@ -1,0 +1,9 @@
+<svg viewBox="0 0 150 240" width="150" height="240" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <ellipse cx="75" cy="110" rx="54" ry="96" stroke-width="4.5"/>
+    <ellipse cx="75" cy="218" rx="42" ry="10" stroke-width="4"/>
+    <path d="M75 14 L75 206" stroke="{{muted}}" stroke-width="2"/>
+    <path d="M44 64 L78 96 L58 130 L96 154 M78 96 L108 76" stroke="{{accent}}" stroke-width="3"/>
+  </g>
+</svg>

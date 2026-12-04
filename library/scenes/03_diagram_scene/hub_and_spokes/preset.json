@@ -1,0 +1,41 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "hub_and_spokes",
+  "description": "Central hero prop shooting hand-drawn arrows outward to 3 distinct outcomes or habits.",
+  "source_refs": [
+    "bB6sNC0-e1k/sheet_010",
+    "bB6sNC0-e1k/sheet_001"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "hub",
+      "position": [
+        960,
+        540
+      ]
+    },
+    {
+      "track": "V3",
+      "role": "spokes",
+      "delay_s": 0.4
+    },
+    {
+      "track": "V4",
+      "role": "outcomes",
+      "delay_s": 0.8
+    }
+  ],
+  "sfx": [
+    {
+      "file": "pop.wav",
+      "offset_s": 0.4
+    },
+    {
+      "file": "pop.wav",
+      "offset_s": 0.8
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

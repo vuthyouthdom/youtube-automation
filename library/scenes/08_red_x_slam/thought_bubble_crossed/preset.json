@@ -1,0 +1,31 @@
+{
+  "scene_type": "red_x_slam",
+  "style": "thought_bubble_crossed",
+  "description": "Character imagining a fake goal/shortcut inside a thought cloud crossed out by a Red X.",
+  "source_refs": [
+    "MGXwxwYMgfU/sheet_025"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "scene_svg",
+      "position": [
+        960,
+        540
+      ]
+    },
+    {
+      "track": "V5",
+      "role": "red_x_bubble",
+      "delay_s": 0.45
+    }
+  ],
+  "sfx": [
+    {
+      "file": "thud.wav",
+      "offset_s": 0.45
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "blur_to_crisp_pop"
+}

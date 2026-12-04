@@ -17,9 +17,17 @@ youtube-automation/
 │       ├── audio.md           # Phase 3: /audio (vo.txt + BRAND.md → edge-tts → transcribe + tighten)
 │       └── edit.md            # Phase 4: /edit (Batched 30–40s visuals + live FilmCraft timeline assembly)
 ├── docs/
+│   ├── editing-foundation.md  # Master 4-pillar glossary + 8-type × 32-style editing matrix
+│   ├── scene-architecture.md  # Quick-reference 8-type × 32-style architecture & positions (from tools/watch/)
 │   └── template/
 │       ├── ABOUT.md           # Reusable channel ABOUT template
 │       └── BRAND.md           # Reusable channel BRAND template (editing & visual guide)
+├── library/                   # Global Scene & Style Component Library (8 types × 32 styles + 26 SVG props)
+│   ├── catalog.json           # Machine-readable registry of all scene types, styles, and props
+│   ├── _catalog_sheet.png     # Visual contact sheet of all 29 style previews
+│   ├── themes/                # Palette tokens (stick_cream.json, stick_blue.json, dark_cutout.json)
+│   ├── props/                 # Theme-tokenized SVG props (rooms/, fitness_life/, mind_devices/, markup/)
+│   └── scenes/                # 01_stick_scene..08_red_x_slam/<style>/ (preset.json, template.svg, preview.png)
 ├── channels/
 │   └── <channel-slug>/        # e.g., channel-1/
 │       ├── ABOUT.md           # Purpose, direction, vision, mission, format, voice, POV, competitors (/input + /script)
@@ -39,7 +47,7 @@ youtube-automation/
     ├── yt.db                  # Local SQLite cache (videos, transcripts, comments)
     ├── watch/                 # Auto-created by yt.py watch (<=480p frames, 4x3 contact sheets, transcripts)
     ├── audio/                 # Phase 3 audio scripts from ytb-edit-kit (transcribe.py, tighten.py)
-    ├── visuals/               # Phase 4 visual helpers (manifest.py, snap.py, archival.py, check_visuals.py)
+    ├── visuals/               # Phase 4 visual helpers (manifest.py, library_tool.py, render_scene.py, render_shot.py, snap.py, archival.py, check_visuals.py)
     └── requirements.txt       # requests, youtube-transcript-api, yt-dlp
 ```
 

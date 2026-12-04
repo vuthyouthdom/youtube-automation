@@ -1,0 +1,14 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="70" y="185" width="210" height="150" rx="14" stroke="{{muted}}" stroke-width="3" fill="{{bg}}" opacity="0.45"/>
+    <text x="175" y="268" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="24" fill="{{muted}}" stroke="none" text-anchor="middle" opacity="0.45">STEP 1 (BLUR)</text>
+    <path d="M286 260 L356 260" stroke="{{purple}}" stroke-width="4"/>
+    <rect x="364" y="155" width="240" height="210" rx="16" stroke="{{accent}}" stroke-width="4.5" fill="{{bg}}"/>
+    <text x="484" y="250" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="30" fill="{{accent}}" stroke="none" text-anchor="middle">ZOOM + FOCUS</text>
+    <text x="484" y="292" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="22" fill="{{ink}}" stroke="none" text-anchor="middle">CRISP REVEAL</text>
+    <path d="M610 260 L674 260" stroke="{{purple}}" stroke-width="4"/>
+    <rect x="682" y="185" width="210" height="150" rx="14" stroke="{{muted}}" stroke-width="3" fill="{{bg}}" opacity="0.45"/>
+    <text x="787" y="268" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="24" fill="{{muted}}" stroke="none" text-anchor="middle" opacity="0.45">STEP 3 (BLUR)</text>
+  </g>
+</svg>

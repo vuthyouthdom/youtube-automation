@@ -1,0 +1,11 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="140" y="75" width="680" height="390" rx="18" stroke="{{ink}}" stroke-width="4" fill="{{bg}}"/>
+    <path d="M140 125 L820 125" stroke-width="3"/>
+    <circle cx="172" cy="100" r="7" fill="{{accent}}" stroke="none"/><circle cx="196" cy="100" r="7" fill="{{glow}}" stroke="none"/><circle cx="220" cy="100" r="7" fill="{{purple}}" stroke="none"/>
+    <rect x="260" y="205" width="280" height="84" rx="12" stroke="{{purple}}" stroke-width="4" fill="{{purple}}" fill-opacity="0.12"/>
+    <text x="400" y="257" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="28" fill="{{purple}}" stroke="none" text-anchor="middle">SMART UI ZOOM</text>
+    <circle cx="530" cy="285" r="24" stroke="{{accent}}" stroke-width="3.5" stroke-dasharray="6 5"/>
+  </g>
+</svg>

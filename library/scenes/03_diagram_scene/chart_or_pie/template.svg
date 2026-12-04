@@ -1,0 +1,14 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+        <!-- Axes -->
+        <path d="M180 410 L180 110 M180 410 L790 410" stroke-width="4.5"/>
+        <!-- Downward red curve (tolerance dropping) -->
+        <path d="M210 150 L330 220 L450 200 L570 300 L720 382" stroke="{{accent}}" stroke-width="5"/>
+        <polyline points="694,386 724,384 714,356" stroke="{{accent}}" stroke-width="5"/>
+        <text x="490" y="96" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="36" fill="{{ink}}" stroke="none" text-anchor="middle">COMFORT KILLS FRICTION TOLERANCE</text>
+        <text x="720" y="340" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="26" fill="{{accent}}" stroke="none" text-anchor="middle">TOLERANCE</text>
+    
+  </g>
+</svg>

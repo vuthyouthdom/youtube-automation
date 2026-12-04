@@ -1,0 +1,9 @@
+<svg viewBox="0 0 260 280" width="260" height="280" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M130 28 L130 266" stroke-width="5"/>
+    <path d="M110 266 L150 266" stroke-width="4"/>
+    <path d="M130 48 L236 48 L250 68 L236 88 L130 88 Z" stroke-width="3.8" fill="{{bg}}"/>
+    <path d="M130 104 L24 104 L10 124 L24 144 L130 144 Z" stroke-width="3.8" fill="{{bg}}"/>
+  </g>
+</svg>

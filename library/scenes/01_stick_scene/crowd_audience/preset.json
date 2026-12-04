@@ -1,0 +1,33 @@
+{
+  "scene_type": "stick_scene",
+  "style": "crowd_audience",
+  "description": "One speaker/brain facing a crowd of 3-4 stick figures or distracted viewers.",
+  "source_refs": [
+    "bB6sNC0-e1k/sheet_010",
+    "MGXwxwYMgfU/sheet_025"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "scene_svg",
+      "position": [
+        960,
+        540
+      ],
+      "motion": {
+        "scale_drift": [
+          98,
+          102
+        ]
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "pop.wav",
+      "offset_s": 0.2
+    }
+  ],
+  "easing": "gentle_bezier_drift",
+  "bridge": "directional_blur_pop"
+}

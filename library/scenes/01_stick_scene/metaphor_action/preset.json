@@ -1,0 +1,34 @@
+{
+  "scene_type": "stick_scene",
+  "style": "metaphor_action",
+  "description": "Character physically acting out a literal metaphor (bleachers vs field, stairs+flag, pushing/pulling weight).",
+  "source_refs": [
+    "MGXwxwYMgfU/sheet_002",
+    "bB6sNC0-e1k/sheet_010",
+    "KyxYdicOzTg/sheet_015"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "scene_svg",
+      "position": [
+        960,
+        540
+      ],
+      "motion": {
+        "scale_drift": [
+          98,
+          103
+        ]
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh.wav",
+      "offset_s": 0.0
+    }
+  ],
+  "easing": "gentle_bezier_drift",
+  "bridge": "directional_blur_pop"
+}

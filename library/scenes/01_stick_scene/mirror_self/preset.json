@@ -1,0 +1,39 @@
+{
+  "scene_type": "stick_scene",
+  "style": "mirror_self",
+  "description": "Character facing a standing/cracked mirror confronting inner critic, gears, or future self.",
+  "source_refs": [
+    "bB6sNC0-e1k/sheet_025",
+    "8atK0pF4oJY/sheet_002",
+    "8atK0pF4oJY/sheet_005"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "scene_svg",
+      "position": [
+        960,
+        540
+      ],
+      "motion": {
+        "scale_drift": [
+          100,
+          105
+        ]
+      }
+    },
+    {
+      "track": "V4",
+      "role": "reflection_text",
+      "delay_s": 0.45
+    }
+  ],
+  "sfx": [
+    {
+      "file": "thud.wav",
+      "offset_s": 0.4
+    }
+  ],
+  "easing": "gentle_bezier_drift",
+  "bridge": "directional_blur_pop"
+}

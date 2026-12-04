@@ -1,0 +1,8 @@
+<svg viewBox="0 0 440 200" width="440" height="200" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M20 46 L20 184 M420 20 L420 184 M20 144 L420 144 M20 108 L420 108" stroke-width="4.5"/>
+    <path d="M46 108 C82 54, 178 68, 266 62 L266 108" stroke-width="4"/>
+    <ellipse cx="352" cy="86" rx="48" ry="18" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <ellipse cx="480" cy="260" rx="42" ry="44" stroke-width="4.5"/>
+    <circle cx="466" cy="254" r="3.2" fill="{{ink}}" stroke="none"/>
+    <circle cx="494" cy="254" r="3.2" fill="{{ink}}" stroke="none"/>
+    <path d="M468 278 Q480 288 492 278" stroke-width="3.2"/>
+    <path d="M480 304 L480 466" stroke-width="4.8"/>
+    <path d="M478 340 C448 374, 452 412, 462 432" stroke-width="4.2"/>
+    <path d="M482 340 C508 372, 504 408, 496 430" stroke-width="4.2"/>
+    <path d="M480 466 C466 512, 456 550, 450 582" stroke-width="4.8"/>
+    <path d="M480 466 C494 512, 504 550, 510 582" stroke-width="4.8"/>
+    <ellipse cx="442" cy="585" rx="11" ry="4.5" stroke-width="3.8"/>
+    <ellipse cx="518" cy="585" rx="11" ry="4.5" stroke-width="3.8"/>
+        <rect x="270" y="58" width="420" height="128" rx="10" stroke-width="4.2" fill="{{bg}}"/>
+        <path d="M480 186 L480 216" stroke-width="4.5"/>
+        <text x="480" y="114" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="30" fill="{{purple}}" stroke="none" text-anchor="middle">CHAPTER 2:</text>
+        <text x="480" y="156" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="32" fill="{{ink}}" stroke="none" text-anchor="middle">STOP WAITING TO ARRIVE</text>
+    
+  </g>
+</svg>

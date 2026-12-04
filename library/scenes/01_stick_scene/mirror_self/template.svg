@@ -1,0 +1,22 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <ellipse cx="310" cy="148" rx="42" ry="44" stroke-width="4.5"/>
+    <circle cx="296" cy="142" r="3.2" fill="{{ink}}" stroke="none"/>
+    <circle cx="324" cy="142" r="3.2" fill="{{ink}}" stroke="none"/>
+    <path d="M298 170 Q310 164 322 170" stroke-width="3.2"/>
+    <path d="M310 192 L310 354" stroke-width="4.8"/>
+    <path d="M308 228 C278 262, 282 300, 292 320" stroke-width="4.2"/>
+    <path d="M312 228 C338 260, 334 296, 326 318" stroke-width="4.2"/>
+    <path d="M310 354 C296 400, 286 438, 280 470" stroke-width="4.8"/>
+    <path d="M310 354 C324 400, 334 438, 340 470" stroke-width="4.8"/>
+    <ellipse cx="272" cy="473" rx="11" ry="4.5" stroke-width="3.8"/>
+    <ellipse cx="348" cy="473" rx="11" ry="4.5" stroke-width="3.8"/>
+        {{prop:mind_devices/broken_mirror@510,165,1.25}}
+        <ellipse cx="604" cy="260" rx="28" ry="30" stroke="{{muted}}" stroke-width="3.5"/>
+        <path d="M604 290 L604 395 M590 256 L598 256 M610 256 L618 256" stroke="{{muted}}" stroke-width="3"/>
+        <text x="610" y="122" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="34" fill="{{accent}}" stroke="none" text-anchor="middle">YOU'RE STILL WAITING.</text>
+    
+  </g>
+</svg>

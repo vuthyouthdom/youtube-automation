@@ -1,0 +1,10 @@
+{
+  "name": "stick_cream",
+  "description": "Warm textured cream paper with crisp ink lines and purple/red/amber accents (at-your-edge default).",
+  "bg": "#FAF9F0",
+  "ink": "#111111",
+  "purple": "#5B4B8A",
+  "accent": "#EF4444",
+  "glow": "#F59E0B",
+  "muted": "#9CA3AF"
+}

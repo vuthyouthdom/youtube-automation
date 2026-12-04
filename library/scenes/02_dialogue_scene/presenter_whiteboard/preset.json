@@ -1,0 +1,32 @@
+{
+  "scene_type": "dialogue_scene",
+  "style": "presenter_whiteboard",
+  "description": "Character holding pointer stick beside a large crisp board displaying the core rule or question.",
+  "source_refs": [
+    "MGXwxwYMgfU/sheet_025",
+    "Qg1nFGl-YZc/sheet_002"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "presenter_svg",
+      "position": [
+        960,
+        540
+      ]
+    },
+    {
+      "track": "V4",
+      "role": "board_text",
+      "delay_s": 0.35
+    }
+  ],
+  "sfx": [
+    {
+      "file": "pop.wav",
+      "offset_s": 0.35
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

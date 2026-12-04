@@ -1,0 +1,33 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <ellipse cx="270" cy="178" rx="42" ry="44" stroke-width="4.5"/>
+    <circle cx="256" cy="172" r="3.2" fill="{{ink}}" stroke="none"/>
+    <circle cx="284" cy="172" r="3.2" fill="{{ink}}" stroke="none"/>
+    <path d="M258 196 Q270 206 282 196" stroke-width="3.2"/>
+    <path d="M270 222 L270 384" stroke-width="4.8"/>
+    <path d="M268 258 C238 292, 242 330, 252 350" stroke-width="4.2"/>
+    <path d="M272 258 C318 254, 354 248, 384 244" stroke-width="4.2"/>
+    <path d="M270 384 C256 430, 246 468, 240 500" stroke-width="4.8"/>
+    <path d="M270 384 C284 430, 294 468, 300 500" stroke-width="4.8"/>
+    <ellipse cx="232" cy="503" rx="11" ry="4.5" stroke-width="3.8"/>
+    <ellipse cx="308" cy="503" rx="11" ry="4.5" stroke-width="3.8"/>
+    <ellipse cx="690" cy="178" rx="42" ry="44" stroke-width="4.5"/>
+    <circle cx="676" cy="172" r="3.2" fill="{{ink}}" stroke="none"/>
+    <circle cx="704" cy="172" r="3.2" fill="{{ink}}" stroke="none"/>
+    <path d="M678 200 Q690 194 702 200" stroke-width="3.2"/>
+    <path d="M690 222 L690 384" stroke-width="4.8"/>
+    <path d="M688 258 C664 280, 708 292, 712 276" stroke-width="4.2"/>
+    <path d="M692 258 C714 280, 670 294, 666 278" stroke-width="4.2"/>
+    <path d="M690 384 C676 430, 666 468, 660 500" stroke-width="4.8"/>
+    <path d="M690 384 C704 430, 714 468, 720 500" stroke-width="4.8"/>
+    <ellipse cx="652" cy="503" rx="11" ry="4.5" stroke-width="3.8"/>
+    <ellipse cx="728" cy="503" rx="11" ry="4.5" stroke-width="3.8"/>
+        {{prop:mind_devices/thought_cloud@140,12,0.88}}
+        {{prop:mind_devices/thought_cloud@560,12,0.88}}
+        <text x="292" y="88" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="18" fill="{{ink}}" stroke="none" text-anchor="middle">WAIT UNTIL READY?</text>
+        <text x="712" y="88" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="18" fill="{{accent}}" stroke="none" text-anchor="middle">THAT'S JUST FEAR.</text>
+    
+  </g>
+</svg>

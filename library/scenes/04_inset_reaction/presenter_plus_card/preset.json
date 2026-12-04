@@ -1,0 +1,49 @@
+{
+  "scene_type": "inset_reaction",
+  "style": "presenter_plus_card",
+  "description": "Character pointing directly at a small 35-45% real photo, book cover, or webpage snap.",
+  "source_refs": [
+    "bB6sNC0-e1k/sheet_002",
+    "hCSHuvDejGA/sheet_011"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "stick_pointer",
+      "position": [
+        960,
+        540
+      ]
+    },
+    {
+      "track": "V3",
+      "role": "inset_card",
+      "delay_s": 0.25,
+      "position": [
+        1280,
+        460
+      ],
+      "target_height_pct": 0.48,
+      "effects": [
+        "drop_shadow"
+      ]
+    },
+    {
+      "track": "V4",
+      "role": "caption",
+      "delay_s": 0.45,
+      "position": [
+        1280,
+        810
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "file": "pop.wav",
+      "offset_s": 0.25
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "blur_to_crisp_pop"
+}

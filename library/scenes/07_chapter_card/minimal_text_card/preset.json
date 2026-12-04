@@ -1,0 +1,33 @@
+{
+  "scene_type": "chapter_card",
+  "style": "minimal_text_card",
+  "description": "Ultra-clean centered typography reset on bare background canvas.",
+  "source_refs": [
+    "hCSHuvDejGA/sheet_002",
+    "ex1YT5C5Fvw/sheet_010"
+  ],
+  "layers": [
+    {
+      "track": "V4",
+      "role": "chapter_text",
+      "position": [
+        960,
+        540
+      ],
+      "motion": {
+        "scale_pop": [
+          92,
+          100
+        ]
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh.wav",
+      "offset_s": 0.0
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "vibration_flash_bridge"
+}

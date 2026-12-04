@@ -1,0 +1,49 @@
+{
+  "scene_type": "meme_cutaway",
+  "style": "centered_framed",
+  "description": "Full-focus centered meme MP4 @ 62% frame height with drop_shadow + optional bottom caption (zero stickman).",
+  "source_refs": [
+    "MGXwxwYMgfU/sheet_006",
+    "MGXwxwYMgfU/sheet_007"
+  ],
+  "layers": [
+    {
+      "track": "V3",
+      "role": "meme_video",
+      "position": [
+        960,
+        470
+      ],
+      "target_height_pct": 0.62,
+      "audio": false,
+      "effects": [
+        "rounded_crop",
+        "drop_shadow"
+      ],
+      "motion": {
+        "scale_drift": [
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "track": "V4",
+      "role": "meme_caption",
+      "delay_s": 0.3,
+      "position": [
+        960,
+        895
+      ],
+      "scale": 85
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh.wav",
+      "offset_s": 0.0
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "rounded_meme_card"
+}

@@ -1,0 +1,12 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+        <rect x="200" y="80" width="560" height="360" rx="14" stroke="{{ink}}" stroke-width="4" fill="#1F2937" fill-opacity="0.1"/>
+        <rect x="255" y="180" width="130" height="48" rx="8" stroke="{{accent}}" stroke-width="3.5" fill="{{bg}}"/>
+        <text x="320" y="212" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="26" fill="{{accent}}" stroke="none" text-anchor="middle">"YOU"</text>
+        <rect x="555" y="180" width="160" height="48" rx="8" stroke="{{purple}}" stroke-width="3.5" fill="{{bg}}"/>
+        <text x="635" y="212" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="26" fill="{{purple}}" stroke="none" text-anchor="middle">"YEAR 5"</text>
+    
+  </g>
+</svg>

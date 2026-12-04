@@ -34,8 +34,10 @@ Draft according to `ABOUT.md`'s **Target Length**, **Narrator Persona/POV**, **S
    - **Purge "And Then"**: Connect every beat with **Therefore** (consequence/context) and **But** (conflict/complication) loops.
    - **Scene-Level Grounding**: Anchor stories/examples in concrete scenes (Location, Action, Thought, Emotion, Dialogue) using the Grill's `Human Story`.
    - **POV & Running Bits**: Weave in the narrator's unfiltered stance and recurring callbacks from `ABOUT.md`.
-4. **Inline Visual Markers (`≤15 Words` Beat Rule)**:
-   - Tag visual beat shifts in `script.md` with `[SCENE: brief visual/b-roll/text-card note]` every **10–15 spoken words (~3–6s)** so no single visual stagnates on screen (leaving exact colors/fonts/cut timings for `BRAND.md`).
+4. **Inline Scene Markers (`≤15 Words` Beat Rule & 8 Scene Types / Styles)**:
+   - Tag visual beat shifts in `script.md` with **`[SCENE (<scene_type>/<style>): concrete scene/prop/action note]`** (or `[SCENE (<scene_type>): ...]`) every **10–15 spoken words (~3–6s)** using the global library (`library/catalog.json` / `docs/scene-architecture.md`):
+     - `stick_scene` (`environment_room`, `metaphor_action`, `mirror_self`, `crowd_audience`), `dialogue_scene` (`thought_bubble_clash`, `presenter_whiteboard`, `mentor_helper`), `diagram_scene` (`equation_compare`, `additive_bracket_list`, `chart_or_pie`, `hub_and_spokes`, `timeline_steps`, `blurred_box_zoom`), `inset_reaction` (`shrug_plus_float`, `presenter_plus_card`, `thought_bubble_meme`, `ken_burns_archival`, `screen_recording_zoom`), `meme_cutaway` (`centered_framed`, `blurred_broll_overlay`, `labeled_meme`), `text_punch` (`blunt_center`, `additive_word_build`, `sticky_header_stage`, `callout_pointer`), `chapter_card` (`hero_prop_card`, `signpost_card`, `held_sign_card`, `minimal_text_card`), `red_x_slam` (`slam_over_scene`, `strikethrough_text`, `thought_bubble_crossed`).
+   - Describe **what happens inside the full scene** (never just a talking-head character expression or a split left/right layout; leave exact hex colors/fonts for `BRAND.md`).
 
 ---
 

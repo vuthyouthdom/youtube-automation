@@ -1,21 +1,68 @@
 #!/usr/bin/env python3
-"""Scaffold visuals/manifest.json from script.md [SCENE] cues and audio/words_tight.json."""
+"""Scaffold visuals/manifest.json from script.md [SCENE (type/style): cue] and audio/words_tight.json."""
 import argparse, difflib, json, os, re
+
+VALID_SCENE_TYPES = {
+    "stick_scene",
+    "dialogue_scene",
+    "diagram_scene",
+    "inset_reaction",
+    "meme_cutaway",
+    "text_punch",
+    "chapter_card",
+    "red_x_slam",
+}
+
 
 def norm(w):
     return re.sub(r"[^a-z0-9']", "", w.lower())
 
+
+def strip_non_spoken(text):
+    """Remove Claims & Sources, markdown headings, and horizontal rules before splitting scenes."""
+    body = text.split("## Claims & Sources")[0]
+    body = re.sub(r"^#+.*$", "", body, flags=re.M)
+    body = re.sub(r"^---+$", "", body, flags=re.M)
+    return body
+
+
+def parse_cue_tag(raw_tag):
+    """Parse '[SCENE (scene_type/style): cue]', '[SCENE (scene_type): cue]', or '[SCENE: cue]'."""
+    m = re.match(r"^\[SCENE(?:\s*\(([^)]+)\))?\s*:\s*([^\]]+)\]$", raw_tag.strip(), flags=re.I)
+    if not m:
+        return "TBD", "TBD", raw_tag.strip()
+    meta = (m.group(1) or "").strip().lower()
+    cue = m.group(2).strip()
+    if "/" in meta:
+        stype, sstyle = [x.strip() for x in meta.split("/", 1)]
+    else:
+        stype, sstyle = meta, "TBD"
+    if stype not in VALID_SCENE_TYPES:
+        stype = "TBD"
+    if not sstyle:
+        sstyle = "TBD"
+    return stype, sstyle, cue
+
+
 def parse_script(script_path):
-    text = open(script_path, encoding="utf8").read()
-    parts = re.split(r"\[SCENE:\s*([^\]]+)\]", text)
+    text = strip_non_spoken(open(script_path, encoding="utf8").read())
+    parts = re.split(r"(\[SCENE(?:\s*\([^)]+\))?\s*:[^\]]+\])", text)
     scenes = []
-    # parts = [preamble, cue1, spoken1, cue2, spoken2, ...]
+    # parts = [preamble, tag1, spoken1, tag2, spoken2, ...]
     for i in range(1, len(parts), 2):
-        cue = parts[i].strip()
-        spoken = re.sub(r"\*\*|__|#+\s*", "", parts[i + 1] if i + 1 < len(parts) else "").strip()
+        scene_type, scene_style, cue = parse_cue_tag(parts[i])
+        spoken = re.sub(r"\*\*|__|#+\s*|\*", "", parts[i + 1] if i + 1 < len(parts) else "").strip()
         words = [norm(w) for w in spoken.split() if norm(w)]
-        scenes.append({"scene_id": f"{(i // 2) + 1:02d}", "cue": cue, "spoken": spoken, "words": words})
+        scenes.append({
+            "scene_id": f"{(i // 2) + 1:02d}",
+            "scene_type": scene_type,
+            "scene_style": scene_style,
+            "cue": cue,
+            "spoken": spoken,
+            "words": words,
+        })
     return scenes
+
 
 def align_timestamps(scenes, words_path):
     if not os.path.exists(words_path):
@@ -50,6 +97,7 @@ def align_timestamps(scenes, words_path):
         sc["duration_s"] = round(max(0.0, sc["end_s"] - sc["start_s"]), 2)
     return scenes
 
+
 def assign_batches(manifest, target_s=35.0):
     batch = 1
     batch_start = manifest[0]["start_s"] if manifest else 0.0
@@ -59,6 +107,7 @@ def assign_batches(manifest, target_s=35.0):
             batch_start = item["start_s"]
         item["batch"] = batch
     return manifest
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -86,9 +135,11 @@ def main():
             "duration_s": dur,
             "word_count": wc,
             "beat_warning": ", ".join(warn) if warn else "",
+            "scene_type": sc["scene_type"],
+            "scene_style": sc["scene_style"],
             "cue": sc["cue"],
             "spoken_preview": sc["spoken"][:120],
-            "source_type": "TBD",  # asset | programmatic | screenshot | archival | ai_image | motion_card | manual
+            "source_type": "TBD",  # asset | scene_svg | programmatic | screenshot | archival | ai_image | motion_card | manual
             "spec": "",
             "file": "",
             "status": "pending",
@@ -99,6 +150,7 @@ def main():
     flagged = sum(1 for m in manifest if m["beat_warning"])
     total_batches = manifest[-1]["batch"] if manifest else 0
     print(f"Wrote {len(manifest)} scenes ({total_batches} batches @ ~{args.batch_seconds:.0f}s) to {args.out}" + (f" ({flagged} scenes exceed 15 words / 6s)" if flagged else ""))
+
 
 if __name__ == "__main__":
     main()

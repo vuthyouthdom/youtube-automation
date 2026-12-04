@@ -1,0 +1,10 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+        <rect x="210" y="65" width="540" height="335" rx="14" stroke="{{ink}}" stroke-width="4" fill="#1F2937" fill-opacity="0.12"/>
+        <text x="480" y="242" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="34" fill="{{ink}}" stroke="none" text-anchor="middle">62% CENTERED MEME MP4</text>
+        <text x="480" y="458" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="30" fill="{{purple}}" stroke="none" text-anchor="middle">BOTTOM CAPTION</text>
+    
+  </g>
+</svg>

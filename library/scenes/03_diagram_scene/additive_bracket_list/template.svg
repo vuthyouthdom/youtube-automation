@@ -1,0 +1,13 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+        <text x="150" y="158" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="36" fill="{{ink}}" stroke="none">• 100 UGLY WORDS</text>
+        <text x="150" y="232" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="36" fill="{{ink}}" stroke="none">• 1 AWKWARD REP</text>
+        <text x="150" y="306" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="36" fill="{{ink}}" stroke="none">• 20m NO PHONE</text>
+        <text x="150" y="380" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="36" fill="{{ink}}" stroke="none">• ZERO EXCUSES</text>
+        {{prop:markup/bracket_vertical@560,130,1.05}}
+        <text x="740" y="274" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="42" fill="{{accent}}" stroke="none" text-anchor="middle">= REAL DAY 1</text>
+    
+  </g>
+</svg>

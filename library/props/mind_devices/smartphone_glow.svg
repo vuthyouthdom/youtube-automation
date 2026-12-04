@@ -1,0 +1,7 @@
+<svg viewBox="0 0 100 120" width="100" height="120" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <rect x="24" y="22" width="42" height="68" rx="6" transform="rotate(-12 45 56)" stroke-width="4"/>
+    <path d="M64 38 L88 24 M68 54 L92 52 M64 70 L86 84" stroke="{{glow}}" stroke-width="3"/>
+  </g>
+</svg>

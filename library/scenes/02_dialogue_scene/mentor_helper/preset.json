@@ -1,0 +1,27 @@
+{
+  "scene_type": "dialogue_scene",
+  "style": "mentor_helper",
+  "description": "Calm figure handing a prop/tool (or pointing to an exit) to an overwhelmed seated/standing figure.",
+  "source_refs": [
+    "MGXwxwYMgfU/sheet_002",
+    "bB6sNC0-e1k/sheet_025"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "helper_svg",
+      "position": [
+        960,
+        540
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh.wav",
+      "offset_s": 0.0
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

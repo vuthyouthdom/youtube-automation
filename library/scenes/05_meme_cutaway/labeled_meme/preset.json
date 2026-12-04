@@ -1,0 +1,37 @@
+{
+  "scene_type": "meme_cutaway",
+  "style": "labeled_meme",
+  "description": "Full-frame meme cutaway with 1-2 superimposed role tags (e.g. 'YOU' vs 'THE FEED').",
+  "source_refs": [
+    "hCSHuvDejGA/sheet_001"
+  ],
+  "layers": [
+    {
+      "track": "V3",
+      "role": "meme_video",
+      "position": [
+        960,
+        520
+      ],
+      "target_height_pct": 0.65,
+      "audio": false,
+      "effects": [
+        "rounded_crop",
+        "drop_shadow"
+      ]
+    },
+    {
+      "track": "V4",
+      "role": "floating_tags",
+      "delay_s": 0.35
+    }
+  ],
+  "sfx": [
+    {
+      "file": "pop.wav",
+      "offset_s": 0.35
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "rounded_meme_card"
+}

@@ -1,0 +1,32 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "blurred_box_zoom",
+  "description": "Flowchart of blurred boxes connected by arrows; camera zooms into one box as its text snaps crisp (ciAywjey0cY).",
+  "source_refs": [
+    "ciAywjey0cY/transcript"
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop",
+  "layers": [
+    {
+      "track": "V2",
+      "role": "blurred_flowchart",
+      "position": [960, 540],
+      "effects": ["gaussian_blur"],
+      "blurriness": 14,
+      "motion": {"dolly_zoom": [100, 145]}
+    },
+    {
+      "track": "V3",
+      "role": "sharp_target_box",
+      "delay_s": 0.35,
+      "position": [960, 540],
+      "effects": ["drop_shadow", "gaussian_blur"],
+      "blur_pop": [22, 0]
+    }
+  ],
+  "sfx": [
+    {"file": "whoosh.wav", "offset_s": 0.0},
+    {"file": "pop.wav", "offset_s": 0.35}
+  ]
+}

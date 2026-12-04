@@ -1,0 +1,31 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <ellipse cx="280" cy="166" rx="42" ry="44" stroke-width="4.5"/>
+    <circle cx="266" cy="160" r="3.2" fill="{{ink}}" stroke="none"/>
+    <circle cx="294" cy="160" r="3.2" fill="{{ink}}" stroke="none"/>
+    <path d="M268 184 Q280 194 292 184" stroke-width="3.2"/>
+    <path d="M280 210 L280 372" stroke-width="4.8"/>
+    <path d="M278 246 C248 280, 252 318, 262 338" stroke-width="4.2"/>
+    <path d="M282 246 C328 242, 364 236, 394 232" stroke-width="4.2"/>
+    <path d="M280 372 C266 418, 256 456, 250 488" stroke-width="4.8"/>
+    <path d="M280 372 C294 418, 304 456, 310 488" stroke-width="4.8"/>
+    <ellipse cx="242" cy="491" rx="11" ry="4.5" stroke-width="3.8"/>
+    <ellipse cx="318" cy="491" rx="11" ry="4.5" stroke-width="3.8"/>
+        <rect x="396" y="196" width="84" height="106" rx="6" stroke="{{purple}}" stroke-width="3.5" fill="{{bg}}"/>
+        <path d="M412 222 L464 222 M412 246 L464 246 M412 270 L452 270" stroke="{{purple}}" stroke-width="3"/>
+    
+    <ellipse cx="660" cy="166" rx="42" ry="44" stroke-width="4.5"/>
+    <circle cx="646" cy="160" r="3.2" fill="{{ink}}" stroke="none"/>
+    <circle cx="674" cy="160" r="3.2" fill="{{ink}}" stroke="none"/>
+    <path d="M648 188 Q660 182 672 188" stroke-width="3.2"/>
+    <path d="M660 210 L660 372" stroke-width="4.8"/>
+    <path d="M658 246 C628 280, 632 318, 642 338" stroke-width="4.2"/>
+    <path d="M662 246 C688 278, 684 314, 676 336" stroke-width="4.2"/>
+    <path d="M660 372 C646 418, 636 456, 630 488" stroke-width="4.8"/>
+    <path d="M660 372 C674 418, 684 456, 690 488" stroke-width="4.8"/>
+    <ellipse cx="622" cy="491" rx="11" ry="4.5" stroke-width="3.8"/>
+    <ellipse cx="698" cy="491" rx="11" ry="4.5" stroke-width="3.8"/>
+  </g>
+</svg>

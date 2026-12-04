@@ -1,0 +1,43 @@
+{
+  "scene_type": "stick_scene",
+  "style": "environment_room",
+  "description": "Character anchored inside a full room environment (bed+moon+clock, desk+monitor, armchair+TV).",
+  "source_refs": [
+    "ex1YT5C5Fvw/sheet_001",
+    "8atK0pF4oJY/sheet_001",
+    "MGXwxwYMgfU/sheet_025"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "scene_svg",
+      "position": [
+        960,
+        540
+      ],
+      "motion": {
+        "scale_drift": [
+          98,
+          103
+        ]
+      }
+    },
+    {
+      "track": "V4",
+      "role": "prop_label",
+      "delay_s": 0.4,
+      "position": [
+        960,
+        120
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "file": "pop.wav",
+      "offset_s": 0.0
+    }
+  ],
+  "easing": "gentle_bezier_drift",
+  "bridge": "directional_blur_pop"
+}

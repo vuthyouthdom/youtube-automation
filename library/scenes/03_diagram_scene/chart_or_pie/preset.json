@@ -1,0 +1,34 @@
+{
+  "scene_type": "diagram_scene",
+  "style": "chart_or_pie",
+  "description": "Hand-drawn rising streak bars, downward control curve, or 80/20 pie diagram next to character.",
+  "source_refs": [
+    "ex1YT5C5Fvw/sheet_010",
+    "MGXwxwYMgfU/sheet_007",
+    "MGXwxwYMgfU/sheet_025"
+  ],
+  "layers": [
+    {
+      "track": "V2",
+      "role": "chart_svg",
+      "position": [
+        960,
+        540
+      ],
+      "motion": {
+        "scale_drift": [
+          98,
+          103
+        ]
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh.wav",
+      "offset_s": 0.0
+    }
+  ],
+  "easing": "cubic_ease_out",
+  "bridge": "directional_blur_pop"
+}

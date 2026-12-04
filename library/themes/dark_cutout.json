@@ -1,0 +1,10 @@
+{
+  "name": "dark_cutout",
+  "description": "Dark charcoal crumpled/grid background with crisp white cutouts and bright yellow/green accents (hCSHuvDejGA style).",
+  "bg": "#1A1A1A",
+  "ink": "#FFFFFF",
+  "purple": "#60A5FA",
+  "accent": "#FACC15",
+  "glow": "#22C55E",
+  "muted": "#9CA3AF"
+}

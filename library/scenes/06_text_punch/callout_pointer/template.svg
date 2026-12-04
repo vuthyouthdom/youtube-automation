@@ -1,0 +1,19 @@
+<svg viewBox="0 0 960 540" width="960" height="540" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="handDrawn" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g filter="url(#handDrawn)" fill="none" stroke="{{ink}}" stroke-linecap="round" stroke-linejoin="round">
+
+    <ellipse cx="300" cy="190" rx="42" ry="44" stroke-width="4.5"/>
+    <circle cx="286" cy="184" r="3.2" fill="{{ink}}" stroke="none"/>
+    <circle cx="314" cy="184" r="3.2" fill="{{ink}}" stroke="none"/>
+    <path d="M288 208 Q300 218 312 208" stroke-width="3.2"/>
+    <path d="M300 234 L300 396" stroke-width="4.8"/>
+    <path d="M298 270 C268 304, 272 342, 282 362" stroke-width="4.2"/>
+    <path d="M302 270 C348 266, 384 260, 414 256" stroke-width="4.2"/>
+    <path d="M300 396 C286 442, 276 480, 270 512" stroke-width="4.8"/>
+    <path d="M300 396 C314 442, 324 480, 330 512" stroke-width="4.8"/>
+    <ellipse cx="262" cy="515" rx="11" ry="4.5" stroke-width="3.8"/>
+    <ellipse cx="338" cy="515" rx="11" ry="4.5" stroke-width="3.8"/>
+        <text x="640" y="255" font-family="Marker Felt, Chalkboard SE, sans-serif" font-size="48" fill="{{purple}}" stroke="none" text-anchor="middle">THE REAL TRAP?</text>
+    
+  </g>
+</svg>
