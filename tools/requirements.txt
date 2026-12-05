@@ -4,7 +4,8 @@ youtube-transcript-api>=1.2.4
 yt-dlp
 
 # Audio Synthesis & Alignment (Phase 3)
-edge-tts
+kokoro
+soundfile
 faster-whisper
 numpy
 

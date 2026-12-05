@@ -13,9 +13,9 @@ Separate background, full-stage base scene, foreground memes/props, text/labels,
 | **`V1`** | **Textured Brand Canvas** | `00_canvas.png` (e.g. `#FAF9F0` + paper grain) spanning `0.0s → end`. |
 | **`V2`** | **Full-Stage Scene / Backdrop / Base Term** | Steady full-stage `stick_scene`, `dialogue_scene`, `diagram_scene` base, or blurred B-roll backdrop (`0.0s`, zero `drop_shadow` on ink drawings). |
 | **`V3`** | **Centered Memes / Insets / Props / Connectors** | Centered `60–65%` `meme_cutaway` MP4s (`[960, 470]`, `drop_shadow`, `audio: false`), `30–40%` `inset_reaction` photos (`drop_shadow`), real `book_cover`s, or diagram arrows. |
-| **`V4`** | **Additive Text / Labels / Captions** | Centered `text_punch` (`[960, 540]`), `additive_text` (`0.16–0.4s` steps), centered `meme_caption` underlays (`[960, 895]`), and prop labels (`+0.3–0.6s`). |
+| **`V4`** | **Additive Text / Labels / Captions** | Centered `text_punch` (`[960, 540]`), `additive_text` / `align_text.py --style additive` 1-word-at-a-time builds (`#111111` + `#8B1A1A`/`#EF4444`), centered `meme_caption` underlays (`[960, 895]`), and prop labels (`+0.3–0.6s`). |
 | **`V5`** | **Markup & Impact Overlays** | Hand-drawn `red_x` slam (`+0.35–0.6s`) centered directly over the rejected `V2`/`V3` subject. |
-| **`A1`** | **Primary Voiceover** | `audio/voice_tight.wav` at `0.0s` (`-14 LUFS`). |
+| **`A1`** | **Primary Voiceover** | Sequential Kokoro batch clips `audio/batches/b0N_tight.wav` placed at `offset_s` (`-14 LUFS` 2-pass; or legacy `voice_tight.wav` at `0.0s`). |
 | **`A2`** | **Sound Effects (SFX)** | `pop.wav`, `whoosh.wav`, `thud.wav` synced to key layer entrances (~40–60% of cuts). |
 | **`A3`** | **Background Music (BGM)** | Ducked to `-18dB` under VO; muted on blunt truth punches. |
 
@@ -35,7 +35,7 @@ Separate background, full-stage base scene, foreground memes/props, text/labels,
    - **Focal-Point Continuity**: Anchor the primary focal point consistently across consecutive cuts (Rule of Thirds / Center-Point) and preserve intentional **Space / Breathing Room** on story beats (`ciAywjey0cY`).
 3. **Full-Focus Centered Meme Card & Full-Bleed Meme Cutaway (`meme_cutaway` / `meme_full` on `V3`)**:
    - **Centered Meme Card** (`Fdc1E0VjbZc` / cream border): place centered at `[960, 540]` (or `[960, 470]` if `meme_caption` sits underneath) at `58–68%` height (`base_scale = (0.62 * 1080 / native_height) * 100`) with `drop_shadow` (and subtle `scale -> scale + 5` drift).
-   - **Full-Bleed Meme (`meme_full`)**: scale to full-bleed 16:9 cover `(max(1920/w, 1080/h))*100` so the reaction/Wojak/Pepe fills the frame cleanly; optionally add bold white `text_punch` with `shadow: true` on `V4`.
+   - **Full-Bleed Meme & Study Screenshot (`meme_full` / `study_paper_highlight`)**: scale to full-bleed 16:9 cover `(max(1920/w, 1080/h))*100` (no cream border) so the reaction or Wikipedia/study screenshot fills 100% of the frame; for `study_paper_highlight`, apply a subtle smooth zoom-in (`100% → 110%`) centered on the highlighted text; for `meme_full`, optionally add bold white `text_punch` with `shadow: true` on `V4`.
 4. **Inset Photo/Meme (`inset_reaction` on `V3`)**:
    - Place `V2` character slightly off-center (`x ≈ 740`) and tuck `V3` photo/meme (`30–40%` height, `drop_shadow`) right inside the gesture space (`x ≈ 1220, y ≈ 360`) so both read as one unified thought.
 5. **Additive Beat Build (3-Step Layering)**:

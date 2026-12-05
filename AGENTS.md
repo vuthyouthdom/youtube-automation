@@ -14,7 +14,7 @@ youtube-automation/
 │       ├── setup.md           # Channel Init: /setup (ABOUT.md + BRAND.md + YouTube Studio SEO + trust checklist)
 │       ├── input.md           # Phase 1: /input (Research → Angles → Grill → research.md + Sheets)
 │       ├── script.md          # Phase 2: /script (research.md + ABOUT.md → script.md + vo.txt)
-│       ├── audio.md           # Phase 3: /audio (vo.txt + BRAND.md → edge-tts → transcribe + tighten)
+│       ├── audio.md           # Phase 3: /audio (script.md + BRAND.md → batch_vo → kokoro_tts + transcribe + tighten)
 │       └── edit.md            # Phase 4: /edit (Batched 30–40s visuals + live FilmCraft timeline assembly)
 ├── docs/
 │   ├── editing-foundation.md  # Master 4-pillar glossary + 10-type × 68-style editing matrix
@@ -38,7 +38,7 @@ youtube-automation/
 │               ├── research.md # Full /input research, yt.py proof, comments, ref beats, Grill
 │               ├── script.md   # Full script with [SCENE] visual cues
 │               ├── vo.txt      # Clean spoken-only text for TTS/reading
-│               ├── audio/      # Phase 3 audio outputs (voice.mp3, voice_tight.wav, words_tight.json, cuts.json)
+│               ├── audio/      # Phase 3 batched audio (batches/b0N.txt, b0N_tight.wav, b0N_words_tight.json, index.json, words_tight.json)
 │               ├── visuals/    # Phase 4 batched visual assets + manifest.json
 │               └── edit/       # Phase 4 FilmCraft project
 ├── assets/                    # Global shared media assets (memes/, refs/, clips/, bgm/, sfx/) fallback
@@ -46,7 +46,7 @@ youtube-automation/
     ├── yt.py                  # Unified YouTube CLI (outliers, search, suggest, transcript, comments, watch)
     ├── yt.db                  # Local SQLite cache (videos, transcripts, comments)
     ├── watch/                 # Auto-created by yt.py watch (<=480p frames, 4x3 contact sheets, transcripts)
-    ├── audio/                 # Phase 3 audio scripts from ytb-edit-kit (transcribe.py, tighten.py)
+    ├── audio/                 # Phase 3 audio scripts (batch_vo.py, synth_batch.py, kokoro_tts.py, transcribe.py, tighten.py)
     ├── visuals/               # Phase 4 visual helpers (manifest.py, library_tool.py, render_scene.py, render_shot.py, snap.py, archival.py, check_visuals.py)
     └── requirements.txt       # requests, youtube-transcript-api, yt-dlp
 ```
@@ -75,5 +75,5 @@ youtube-automation/
 | **Setup** | `/setup` | Scaffold `channels/<slug>/` + YouTube Studio SEO & trust checklist | [`.agents/workflows/setup.md`](.agents/workflows/setup.md) |
 | **Ideate** | `/input` | `/input` $\to$ 5-stage research $\to$ angles $\to$ grill $\to$ `research.md` + Sheets | [`.agents/workflows/input.md`](.agents/workflows/input.md) |
 | **Script** | `/script` | `research.md` + `ABOUT.md` $\to$ retention script $\to$ `script.md` + `vo.txt` | [`.agents/workflows/script.md`](.agents/workflows/script.md) |
-| **Audio** | `/audio` | `vo.txt` + `BRAND.md` $\to$ `edge-tts` $\to$ `transcribe.py` + `tighten.py` | [`.agents/workflows/audio.md`](.agents/workflows/audio.md) |
+| **Audio** | `/audio` | `script.md` + `BRAND.md` $\to$ `batch_vo.py` + `kokoro_tts.py` + `transcribe.py` + `tighten.py` | [`.agents/workflows/audio.md`](.agents/workflows/audio.md) |
 | **Edit** | `/edit` | Batched 30–40s visuals + live `filmcraft` timeline assembly + review loop | [`.agents/workflows/edit.md`](.agents/workflows/edit.md) |

@@ -24,9 +24,9 @@
 - **Visual Cues**: Build custom scene SVGs (`tools/visuals/render_scene.py`) with props/environments instead of relying only on sample expression poses; slam `#EF4444` Red `X` directly over rejected objects.
 
 ## 5. Sound & Audio
-- **Edge-TTS Voice**: `en-US-AndrewNeural` <!-- e.g., en-US-AndrewNeural, en-US-BrianNeural, en-US-AvaNeural -->
-- **Edge-TTS Rate / Pitch**: `+0%` / `+0Hz` <!-- e.g., +5%, -2Hz -->
-- **Voiceover Processing**: Trim dead-air silences (`>0.30s` → `0.22s`) via `tighten.py`; normalize to `-14 LUFS`
+- **Kokoro Voice**: `am_liam` <!-- e.g., am_liam, am_michael, am_adam, af_heart, af_bella -->
+- **Kokoro Speed**: `1.08` <!-- e.g., 1.00–1.15 -->
+- **Voiceover Processing**: Synthesize batch-by-batch (~35s scene-aligned chunks) with `kokoro_tts.py`, trim silences (`>0.30s` → `0.22s`), and 2-pass linear normalize to `-14 LUFS` via `synth_batch.py` / `tighten.py`
 - **BGM**: <!-- Genre/mood, ducked to -15dB to -20dB under VO (Phase 4) -->
 - **SFX**: <!-- Subtle transition/whoosh/pop only on key beats (Phase 4) -->
 

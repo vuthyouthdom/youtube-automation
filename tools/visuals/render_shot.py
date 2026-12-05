@@ -263,14 +263,14 @@ def file_to_data_uri(path_str):
 
 
 def build_split_card(spec):
-    """50/50 editorial split pairing a rounded photo/book with crisp stacked copy on Cream/Navy/Dark mood."""
-    mood = spec.get("mood", "navy")
+    """50/50 editorial split pairing a rounded photo/book with crisp stacked copy on Cream/Dark mood."""
+    mood = spec.get("mood", "cream")
     palettes = {
         "cream": ("#FAF9F0", "#111111", "#8B1A1A"),
-        "navy": ("#232D47", "#FFFFFF", "#E6B84C"),
+        "navy": ("#FAF9F0", "#111111", "#8B1A1A"),
         "dark": ("#121214", "#FFFFFF", "#EF4444"),
     }
-    bg_hex, ink_hex, acc_hex = palettes.get(mood, palettes["navy"])
+    bg_hex, ink_hex, acc_hex = palettes.get(mood, palettes["cream"])
     side = spec.get("side", "left")
     lines = spec.get("lines", ["Your brain wires", "*every* shortcut."])
     accent = spec.get("accent_color", acc_hex)
@@ -388,34 +388,60 @@ def build_drawn_cycle(spec):
 
 
 def build_drawn_calendar(spec):
-    """Render a hand-drawn 28-day grid calendar highlighting key days in crimson."""
+    """Render an editorial 28-day calendar card with weekday headers, shadow depth, and crimson stamp cells."""
     title = html.escape(spec.get("title", 'MONTH OF "TOMORROW"'))
+    badge = html.escape(spec.get("badge", "REPEAT CYCLE"))
     ink = spec.get("ink", "#111111")
     highlights = spec.get("highlights", {"2": "new plan", "5": "reset day 1", "8": "binged reels", "17": "next Monday"})
-    cells = []
-    for r in range(4):
-        for c in range(7):
-            day = r * 7 + c + 1
-            x, y = 120 + c * 150, 140 + r * 135
-            note = highlights.get(str(day))
-            if note:
-                cells.append(f'<rect x="{x+6}" y="{y+6}" width="138" height="123" rx="8" fill="rgba(239,68,68,0.14)" stroke="#EF4444" stroke-width="4"/>')
-                cells.append(f'<text x="{x+75}" y="{y+78}" font-size="22" font-weight="800" fill="#8B1A1A" text-anchor="middle">{html.escape(note)}</text>')
-            cells.append(f'<text x="{x+18}" y="{y+32}" font-size="20" font-weight="600" fill="{ink}">{day}</text>')
+    active_days = spec.get("active_days")
+    if active_days is not None:
+        active_set = {str(d) for d in active_days}
+    else:
+        active_set = set(highlights.keys())
 
-    svg = f"""
-    <svg width="1290" height="720" viewBox="0 0 1290 720" xmlns="http://www.w3.org/2000/svg">
-      <defs><filter id="hd"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/></filter></defs>
-      <g filter="url(#hd)">
-        <text x="645" y="84" font-size="44" font-weight="800" fill="{ink}" text-anchor="middle">{title}</text>
-        <rect x="120" y="140" width="1050" height="540" fill="#FFFFFF" stroke="{ink}" stroke-width="4"/>
-        <path d="M270 140 V680 M420 140 V680 M570 140 V680 M720 140 V680 M870 140 V680 M1020 140 V680" stroke="{ink}" stroke-width="3"/>
-        <path d="M120 275 H1170 M120 410 H1170 M120 545 H1170" stroke="{ink}" stroke-width="3"/>
-        {"".join(cells)}
-      </g>
-    </svg>
+    weekdays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
+    hdr_html = "".join(f'<div class="wd">{d}</div>' for d in weekdays)
+
+    cells_html = []
+    for day in range(1, 29):
+        note = highlights.get(str(day)) if str(day) in active_set else None
+        if note:
+            cells_html.append(
+                f'<div class="cell hit">'
+                f'<span class="dnum">{day}</span>'
+                f'<span class="note">{html.escape(note)}</span>'
+                f'</div>'
+            )
+        else:
+            cells_html.append(f'<div class="cell"><span class="dnum">{day}</span></div>')
+
+    css = f"""
+    .cal-card {{
+      width: 1320px; background: #FFFFFF; border: 5px solid {ink}; border-radius: 28px;
+      padding: 34px 40px 40px; box-shadow: 0 26px 64px rgba(0,0,0,0.14);
+      display: flex; flex-direction: column; gap: 18px;
+    }}
+    .cal-top {{ display: flex; align-items: center; justify-content: space-between; padding: 0 6px 8px; border-bottom: 3px solid #E4E4E7; }}
+    .cal-title {{ font-size: 46px; font-weight: 800; letter-spacing: -0.03em; color: {ink}; }}
+    .cal-badge {{ background: #EF4444; color: #FFFFFF; font-size: 22px; font-weight: 800; letter-spacing: 0.06em; padding: 10px 20px; border-radius: 999px; }}
+    .wd-row {{ display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }}
+    .wd {{ text-align: center; font-size: 20px; font-weight: 800; letter-spacing: 0.08em; color: #52525B; }}
+    .grid {{ display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }}
+    .cell {{
+      height: 118px; border: 2.5px solid #D4D4D8; border-radius: 14px; background: #FAFAFA;
+      padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between;
+    }}
+    .cell.hit {{
+      background: rgba(239,68,68,0.12); border: 4px solid #EF4444;
+      box-shadow: 0 8px 20px rgba(239,68,68,0.16);
+    }}
+    .dnum {{ font-size: 20px; font-weight: 700; color: {ink}; line-height: 1; }}
+    .cell.hit .dnum {{ color: #EF4444; font-weight: 800; }}
+    .note {{ font-size: 23px; font-weight: 800; color: #8B1A1A; line-height: 1.15; text-align: center; margin: auto 0; }}
     """
-    return svg, ""
+    badge_el = f'<div class="cal-badge">{badge}</div>' if badge else ""
+    body = f'<div class="cal-card"><div class="cal-top"><div class="cal-title">{title}</div>{badge_el}</div><div class="wd-row">{hdr_html}</div><div class="grid">{"".join(cells_html)}</div></div>'
+    return body, css
 
 
 def build_study_bar_chart(spec):
@@ -493,7 +519,7 @@ def build_clip_overlay(spec):
 
 
 def build_battery_meter(spec):
-    """Segmented capacity battery meter with STOP badge and unused reserve callout (fyKwMeAQpnc)."""
+    """Segmented capacity battery meter with dashed threshold line, pointer badge, and unused reserve callout."""
     title = html.escape(spec.get("title", "WILLPOWER THRESHOLD"))
     total = max(4, min(12, int(spec.get("total", 10))))
     filled = max(1, min(total, int(spec.get("filled", 4))))
@@ -501,29 +527,38 @@ def build_battery_meter(spec):
     unused_lbl = html.escape(spec.get("unused_label", f"{round((total - filled) / total * 100)}% STILL UNUSED"))
     fill_col = spec.get("fill_color", "#EF4444")
     segs = "".join(
-        f'<div class="seg" style="background:{fill_col if i < filled else "#E4E4E7"}"></div>'
+        f'<div class="seg{" active" if i < filled else ""}" style="background:{"linear-gradient(180deg, " + fill_col + " 0%, #B91C1C 100%)" if i < filled else "#E4E4E7"}"></div>'
         for i in range(total)
     )
     stop_pct = (filled / total) * 100
     css = f"""
-    .wrap {{ display:flex; flex-direction:column; align-items:center; gap:44px; }}
-    .title {{ font-size:54px; font-weight:800; letter-spacing:-0.02em; color:#111111; margin-bottom:58px; }}
+    .wrap {{ display:flex; flex-direction:column; align-items:center; gap:36px; }}
+    .title {{ font-size:56px; font-weight:800; letter-spacing:-0.03em; color:#111111; margin-bottom:76px; }}
     .meter-stage {{ position:relative; display:flex; align-items:center; }}
     .stop-tag {{
-      position:absolute; top:-92px; left:calc({stop_pct}% - 52px);
-      background:#EF4444; color:#FFFFFF; font-size:28px; font-weight:800; padding:12px 22px;
+      position:absolute; top:-108px; left:calc({stop_pct}% - 76px); width:152px; text-align:center;
+      background:#EF4444; color:#FFFFFF; font-size:26px; font-weight:800; padding:12px 16px;
       border-radius:14px; box-shadow:0 10px 24px rgba(239,68,68,0.35);
+    }}
+    .stop-tag::after {{
+      content:""; position:absolute; left:50%; bottom:-10px; transform:translateX(-50%);
+      border-left:10px solid transparent; border-right:10px solid transparent; border-top:10px solid #EF4444;
+    }}
+    .thresh-line {{
+      position:absolute; top:-34px; bottom:-18px; left:calc({stop_pct}% - 2px);
+      border-left:4px dashed #EF4444; pointer-events:none; z-index:2;
     }}
     .shell {{
       width:1080px; padding:22px; border:8px solid #111111; border-radius:28px; background:#FFFFFF;
       display:grid; grid-template-columns:repeat({total}, 1fr); gap:14px;
-      box-shadow:0 24px 60px rgba(0,0,0,0.14);
+      box-shadow:0 24px 60px rgba(0,0,0,0.14); position:relative;
     }}
-    .seg {{ height:160px; border-radius:12px; }}
-    .cap {{ width:32px; height:96px; background:#111111; border-radius:0 12px 12px 0; }}
-    .unused {{ font-size:38px; font-weight:800; color:#8B1A1A; letter-spacing:0.02em; }}
+    .seg {{ height:164px; border-radius:12px; }}
+    .seg.active {{ box-shadow: inset 0 2px 0 rgba(255,255,255,0.28); }}
+    .cap {{ width:34px; height:96px; background:#111111; border-radius:0 12px 12px 0; }}
+    .unused {{ font-size:40px; font-weight:800; color:#8B1A1A; letter-spacing:0.01em; }}
     """
-    return f'<div class="wrap"><div class="title">{title}</div><div class="meter-stage"><div class="stop-tag">{stop_lbl}</div><div class="shell">{segs}</div><div class="cap"></div></div><div class="unused">{unused_lbl}</div></div>', css
+    return f'<div class="wrap"><div class="title">{title}</div><div class="meter-stage"><div class="stop-tag">{stop_lbl}</div><div class="shell"><div class="thresh-line"></div>{segs}</div><div class="cap"></div></div><div class="unused">{unused_lbl}</div></div>', css
 
 
 def build_trio_cards(spec):
@@ -566,7 +601,7 @@ def build_lock_chapter(spec):
     title = html.escape(spec.get("title", "Why Focus Breaks"))
     unlocked = bool(spec.get("unlocked", True))
     mood = spec.get("mood", "cream")
-    palettes = {"cream": ("#FAF9F0", "#111111", "#8B1A1A"), "navy": ("#232D47", "#FFFFFF", "#E6B84C"), "dark": ("#121214", "#FFFFFF", "#EF4444")}
+    palettes = {"cream": ("#FAF9F0", "#111111", "#8B1A1A"), "navy": ("#FAF9F0", "#111111", "#8B1A1A"), "dark": ("#121214", "#FFFFFF", "#EF4444")}
     bg, ink, acc = palettes.get(mood, palettes["cream"])
     blur_style = "" if unlocked else "filter: blur(10px); opacity: 0.45;"
     shackle = "M18 22 V14 A10 10 0 0 1 38 14" if unlocked else "M18 24 V14 A10 10 0 0 1 38 14 V24"
@@ -581,19 +616,15 @@ def build_lock_chapter(spec):
 
 
 def build_kinetic_block(spec):
-    """Solid editorial canvas with scattered micro words and one bold hero punch (2sHqutl8Pmk)."""
-    mood = spec.get("mood", "navy")
-    palettes = {"cream": ("#FAF9F0", "#111111", "#8B1A1A"), "navy": ("#232D47", "#FFFFFF", "#E6B84C"), "burgundy": ("#4C1118", "#FFFFFF", "#FDE68A"), "dark": ("#121214", "#FFFFFF", "#EF4444")}
-    bg, ink, acc = palettes.get(mood, palettes["navy"])
+    """Editorial canvas with centered/additive punch copy in strict black + red (no blue background)."""
+    mood = spec.get("mood", "cream")
+    palettes = {"cream": ("#FAF9F0", "#111111", "#8B1A1A"), "navy": ("#FAF9F0", "#111111", "#8B1A1A"), "dark": ("#121214", "#FFFFFF", "#EF4444")}
+    bg, ink, acc = palettes.get(mood, palettes["cream"])
     micro = spec.get("micro", ["What", "they", "know", "is"])
     hero = format_inline_accents(spec.get("hero", "*connected.*"), acc)
-    coords = [(320, 220), (680, 260), (1120, 210), (1490, 270)]
-    m_html = "".join(
-        f'<div style="position:absolute;left:{coords[i % 4][0]}px;top:{coords[i % 4][1]}px;font-size:44px;font-weight:700;color:{ink};opacity:0.86;">{html.escape(w)}</div>'
-        for i, w in enumerate(micro)
-    )
-    css = f"body {{ background:{bg}; position:relative; }} .hero {{ font-size:148px; font-weight:800; letter-spacing:-0.04em; color:{ink}; margin-top:70px; }}"
-    return f'{m_html}<div class="hero">{hero}</div>', css
+    phrase = " ".join(micro) + " " + hero if micro else hero
+    css = f"body {{ background:{bg}; }} .hero {{ max-width:1480px; text-align:center; font-size:108px; font-weight:800; letter-spacing:-0.03em; line-height:1.18; color:{ink}; }}"
+    return f'<div class="hero">{phrase}</div>', css
 
 
 def build_headline_stack(spec):
@@ -666,6 +697,32 @@ def main():
             batch.append((f'<div class="wrap"><div class="val">{lbl}</div>{sub_html}</div>', css, out_file))
         render_batch_html_to_pngs(batch)
         print(f"Rendered {len(batch)} stat_counter frame(s)")
+        return
+
+    if args.type == "drawn_calendar" and spec.get("progressive"):
+        highlights = spec.get("highlights", {"2": "new plan", "5": "reset day 1", "8": "binged reels", "17": "next Monday"})
+        keys = list(highlights.keys())
+        stem, ext = os.path.splitext(args.out)
+        batch = []
+        for idx in range(1, len(keys) + 1):
+            step_spec = dict(spec)
+            step_spec["active_days"] = keys[:idx]
+            body_html, css = build_drawn_calendar(step_spec)
+            batch.append((body_html, css, f"{stem}_{idx:02d}{ext}"))
+        render_batch_html_to_pngs(batch)
+        print(f"Rendered {len(batch)} progressive drawn_calendar frames -> {stem}_01..{len(batch):02d}{ext}")
+        return
+
+    if args.type == "battery_meter" and spec.get("steps"):
+        steps = spec["steps"]
+        stem, ext = os.path.splitext(args.out)
+        batch = []
+        for idx, st in enumerate(steps, 1):
+            step_spec = {**spec, **st}
+            body_html, css = build_battery_meter(step_spec)
+            batch.append((body_html, css, f"{stem}_{idx:02d}{ext}"))
+        render_batch_html_to_pngs(batch)
+        print(f"Rendered {len(batch)} progressive battery_meter frames -> {stem}_01..{len(batch):02d}{ext}")
         return
 
     builders = {

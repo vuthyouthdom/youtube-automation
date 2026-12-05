@@ -31,7 +31,7 @@ channels/<channel-slug>/
 └── videos/      # Per-video folders created by /input
 ```
 - Fill out `ABOUT.md` first (Purpose, Direction, Vision, Mission, Format, Narrator POV, Competitors).
-- Fill out `BRAND.md` (Resolution, Colors, Fonts, Edge-TTS Voice/Rate/Pitch, Thumbnail System).
+- Fill out `BRAND.md` (Resolution, Colors, Fonts, Kokoro Voice/Speed, Thumbnail System).
 
 ---
 

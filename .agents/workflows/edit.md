@@ -22,7 +22,7 @@ description: Batched visual collection + live FilmCraft timeline assembly (30–
    - `.agents/skills/editing-effects/SKILL.md` (FilmCraft `drop_shadow`, `gaussian_blur`, `directional_blur`, `lumetri` vignette, incremental text, sequential checklists)
    - `.agents/skills/editing-sound/SKILL.md` (`A2` SFX mapping + `A3` ducked BGM)
 2. Read `channels/<channel-slug>/BRAND.md` (Format/Resolution, Colors, Typography, Visual Archetype, BGM/SFX rules, Reference Channels, and **Section 8 Self-Learning Dated Rules**).
-3. Select the target `<video-slug>` (`Status = Audio Ready` or `Editing` in Master Sheet `GOOGLE_SHEET_ID` from `.env` if configured, or folder with `script.md` + `audio/voice_tight.wav` + `audio/words_tight.json`).
+3. Select the target `<video-slug>` (`Status = Audio Ready` or `Editing` in Master Sheet `GOOGLE_SHEET_ID` from `.env` if configured, or folder with `script.md` + `audio/batches/index.json` or legacy `audio/voice_tight.wav`).
 
 ---
 
@@ -33,8 +33,9 @@ description: Batched visual collection + live FilmCraft timeline assembly (30–
    cd "$ROOT/channels/<channel-slug>/videos/<video-slug>/visuals"
    "$ROOT/.venv/bin/python" \
      "$ROOT/tools/visuals/manifest.py" \
-     --script ../script.md --words ../audio/words_tight.json --out manifest.json --batch-seconds 35
+     --script ../script.md --batches-index ../audio/batches/index.json --preserve-existing --out manifest.json --batch-seconds 35
    ```
+   *(If `audio/batches/index.json` does not exist yet on an unsplit script, run `tools/audio/batch_vo.py --script ../script.md --out-dir ../audio/batches` first, or fall back to `--words ../audio/words_tight.json` on legacy single-file audio videos.)*
 2. Route every scene's `source_type` in `manifest.json` using the **8 Full-Stage Scene Types** (`docs/scene-architecture.md`) and this source priority tree:
    1. **`asset`**: Exact meme/photo/clip already exists in global `assets/memes/`, `assets/refs/`, or `assets/clips/` (check channel `assets/` first for SFX/BGM).
    2. **`scene_svg` / `drawn_graph`**: Check `library/catalog.json` (`library_tool.py list/search`) or render parametric diagrams (`split_card`, `drawn_pyramid`, `drawn_cycle`, `drawn_calendar`, `study_bar_chart`, `clip_overlay`) via `tools/visuals/render_shot.py`. **Always inspect rendered PNGs via `read_file` before placing.**
@@ -68,14 +69,25 @@ description: Batched visual collection + live FilmCraft timeline assembly (30–
 
 ## Step 3: Initialize FilmCraft Project (Once Per Video)
 1. Ensure `FilmCraft.app` is open (`/Applications/FilmCraft.app`) and create/open the `1920x1080`, `30 fps` sequence (`video: 5, audio: 3`).
-2. Render the continuous textured brand canvas (`render_shot.py --type canvas --spec '{"color":"#FAF9F0","grain":true}' --out visuals/00_canvas.png`) using `BRAND.md` hex color and place it on **`V1`** spanning `0.0s → end` of the voiceover.
-3. Import `audio/voice_tight.wav` (plus `sfx/` and `bgm/` from `channels/<channel-slug>/assets/` or `assets/`) and place `voice_tight.wav` on **`A1`** at `0.0s` (with optional ducked BGM on **`A3`** at `-18dB`).
+2. Render the continuous textured brand canvas (`render_shot.py --type canvas --spec '{"color":"#FAF9F0","grain":true}' --out visuals/00_canvas.png`) using `BRAND.md` hex color and place it on **`V1`** spanning `0.0s → estimated end` (extend as needed on final polish).
+3. Import `sfx/` and `bgm/` (plus `audio/batches/b01_tight.wav` or legacy `audio/voice_tight.wav` if present) and place optional ducked BGM on **`A3`** at `-18dB`. Under Option A batched audio, each batch's `audio/batches/b0N_tight.wav` is synthesized & placed sequentially on **`A1`** inside Step 4 so downstream timing never ripples earlier edits.
 
 ---
 
 ## Step 4: Batch Loop (~30–40s per Batch)
 Process one `batch` at a time (`Batch 1`, `Batch 2`, ...), skipping batches already marked `done` in `manifest.json` so interrupted sessions resume cleanly:
 
+0. **Ensure Batch `N` Audio Is Ready (`Kokoro-82M` Batched VO)**:
+   - Check `audio/batches/index.json`: if Batch `N` (`b0N_tight.wav`) is `pending` (and this video is not using legacy `voice_tight.wav`), synthesize it right now and refresh `manifest.json` timestamps:
+     ```bash
+     ROOT="$(pwd)"
+     cd "$ROOT/channels/<channel-slug>/videos/<video-slug>/audio"
+     "$ROOT/.venv/bin/python" "$ROOT/tools/audio/synth_batch.py" --batch <N>
+     cd ../visuals
+     "$ROOT/.venv/bin/python" "$ROOT/tools/visuals/manifest.py" \
+       --script ../script.md --batches-index ../audio/batches/index.json --preserve-existing --out manifest.json
+     ```
+   - `media_import` `audio/batches/b0N_tight.wav` and place it on **`A1`** at `offset_s` from `batches/index.json` (skip if legacy `voice_tight.wav` already spans the full track).
 1. **Collect / Generate Batch Visuals** (`visuals/<scene_id>_<slug>.<ext>`):
    - Execute only the current batch's scenes (`programmatic`, `screenshot`, `archival`, `asset`, or `manual`).
    - Run `check_visuals.py` or verify every non-`motion_card` file in the batch exists and is `1920x1080` (or valid aspect).
